@@ -2,7 +2,7 @@ function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f)
 
     % boost converter constant parameters
     C = 20e-6;
-    L = 100e-6;
+    L = varL(i0);
     vD = 0;
     RL = 0;
     Ts = 1/f;
