@@ -89,7 +89,7 @@ for i = 1 : nt
 
     startingPoint = shiftOpt(opt, nu);
 
-    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i)] = preciseBoost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T);
+    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i)] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true);
 
 end
 
@@ -128,12 +128,12 @@ xlabel('t [s]');
 ylabel('d');
 
 % plot parameters
-figure
-subplot(2, 1, 1);
-plot(0:T:T*(nt-1), par(1, :), 'b');
-xlabel('t [s]');
-ylabel('v_{in} [V]');
-subplot(2, 1, 2);
-plot(0:T:T*(nt-1), par(2, :), 'b');
-xlabel('t [s]');
-ylabel('R_{load} [\Omega]');
+% figure
+% subplot(2, 1, 1);
+% plot(0:T:T*(nt-1), par(1, :), 'b');
+% xlabel('t [s]');
+% ylabel('v_{in} [V]');
+% subplot(2, 1, 2);
+% plot(0:T:T*(nt-1), par(2, :), 'b');
+% xlabel('t [s]');
+% ylabel('R_{load} [\Omega]');

@@ -21,7 +21,7 @@ function [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, R, f, dutyLis
         if k <= Nc
             d = dutyList((k-1)*nu+1 : k*nu);
         end
-        [i(k+1), iPeak(k), vOut(k+1), vOutPeak(k)] = boost(i(k), vOut(k), vIn, R, d, f);
+        [i(k+1), iPeak(k), vOut(k+1), vOutPeak(k)] = boost(i(k), vOut(k), vIn, R, d, f, false);
     end
 
 end
