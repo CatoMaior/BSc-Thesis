@@ -1,4 +1,4 @@
-function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, precise)
+function [i, iPeak, vOut, vOutPeak, denseX] = boost(i0, vOut0, vIn, R, d, f, precise, nSamples)
 
     % boost converter constant parameters
     C = 20e-6;
@@ -24,6 +24,14 @@ function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, precise)
         x = expm(A1*(1-d)*Ts)*xPeak + integral(@(t) expm(A1*t)*b1, 0, (1-d)*Ts, 'ArrayValued', true);
         i = x(1);
         vOut = x(2);
+        % dense values calculation
+        for j=1:nSamples
+            if j/nSamples < d
+                denseX(:, j) = expm(A0*j/nSamples*Ts)*x0 + integral(@(t) expm(A0*t)*b0, 0, j/nSamples*Ts, 'ArrayValued', true);
+            else
+                denseX(:, j) = expm(A1*(1 - j/nSamples)*Ts)*xPeak + integral(@(t) expm(A1*t)*b1, 0, (1 - j/nSamples)*Ts, 'ArrayValued', true);
+            end
+        end
     else
         % ON
         Ad0 = eye(size(A0)) + A0*d*Ts + (A0*d*Ts)^2/2;

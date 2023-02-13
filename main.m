@@ -16,7 +16,7 @@ npar = 2;
 nref = 1;
 
 % index of reference states
-refIdx = [2];
+refIdx = 2;
 
 % prediction horizon
 Np = 2;
@@ -34,7 +34,7 @@ x0 = [0; 0];
 par0 = [10; 4];
 
 % initial reference states
-ref0 = [15];
+ref0 = 15;
 
 % simulation time
 tf = 2e-3;
@@ -72,9 +72,15 @@ tau = 1;
 % number of iteration
 K = 7;
 
+% cost at starting position
 cost = 0;
 
+% number of samples every T seconds
+nSamples = 20;
+
 xPeak = zeros(nx, nt);
+
+xForPlot = zeros(2, nSamples*nt);
 
 for i = 1 : nt
 
@@ -89,34 +95,31 @@ for i = 1 : nt
 
     startingPoint = shiftOpt(opt, nu);
 
-    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i)] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true);
+    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i), denseX] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true, nSamples);
+    xForPlot(:, (i-1)*nSamples + 1:i*nSamples) = denseX;
 
 end
 
 %% Plot
 
 % plot states
-j = 1;
-for i = 1 : nt
-    tx(j) = (i-1)*T;
-    tx(j+1) = tx(j) + u(i)*T;
-    iSwitch(j) = x(1, i);
-    iSwitch(j+1) = xPeak(1, i);
-    vSwitch(j) = x(2, i);
-    vSwitch(j+1) = xPeak(2, i);
-    refx(j) = ref(i);
-    refx(j+1) = ref(i);
-    j = j+2;
+% j = 1;
+tx = zeros(1, nt*nSamples);
+refx = zeros(1, nt*nSamples);
+for i = 1 : nt*nSamples
+    tx(i) = T*i/nSamples;
+    refx(i) = ref(floor((i-1)/nSamples) + 1);
 end
 figure
 subplot(3, 1, 1);
 hold on;
-plot(tx, iSwitch, 'b');
+% plot(tx, iSwitch, 'b');
+plot(tx, xForPlot(1, :), 'b');
 xlabel('t [s]');
 ylabel('i [A]');
 subplot(3, 1, 2);
 hold on;
-plot(tx, vSwitch, 'b');
+plot(tx, xForPlot(2, :), 'b');
 stairs(tx, refx, 'r--');
 xlabel('t [s]');
 ylabel('v_{out} [V]');
