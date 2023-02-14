@@ -80,7 +80,7 @@ nSamples = 20;
 
 xPeak = zeros(nx, nt);
 
-xForPlot = zeros(2, nSamples*nt);
+denseX = zeros(2, nSamples*nt);
 
 for i = 1 : nt
 
@@ -95,32 +95,29 @@ for i = 1 : nt
 
     startingPoint = shiftOpt(opt, nu);
 
-    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i), denseX] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true, nSamples);
-    xForPlot(:, (i-1)*nSamples + 1:i*nSamples) = denseX;
+    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i), denseX(:, (i-1)*nSamples + 1:i*nSamples)] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true, nSamples);
 
 end
 
 %% Plot
 
 % plot states
-% j = 1;
-tx = zeros(1, nt*nSamples);
+denseTx = zeros(1, nt*nSamples);
 refx = zeros(1, nt*nSamples);
 for i = 1 : nt*nSamples
-    tx(i) = T*i/nSamples;
+    denseTx(i) = T*i/nSamples;
     refx(i) = ref(floor((i-1)/nSamples) + 1);
 end
 figure
 subplot(3, 1, 1);
 hold on;
-% plot(tx, iSwitch, 'b');
-plot(tx, xForPlot(1, :), 'b');
+plot(denseTx, denseX(1, :), 'b');
 xlabel('t [s]');
 ylabel('i [A]');
 subplot(3, 1, 2);
 hold on;
-plot(tx, xForPlot(2, :), 'b');
-stairs(tx, refx, 'r--');
+plot(denseTx, denseX(2, :), 'b');
+stairs(denseTx, refx, 'r--');
 xlabel('t [s]');
 ylabel('v_{out} [V]');
 
