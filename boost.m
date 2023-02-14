@@ -15,6 +15,11 @@ function [i, iPeak, vOut, vOutPeak, denseX] = boost(i0, vOut0, vIn, R, d, f, pre
     A1 = [0, -1/L; 1/C, -1/(R*C)];
     b1 = [vIn/L; 0];
     
+    persistent initialT;
+    if isempty(initialT)
+        initialT = 0;
+    end
+
     if precise
         % ON
         xPeak = expm(A0*d*Ts)*x0 + integral(@(t) expm(A0*t)*b0, 0, d*Ts, 'ArrayValued', true);
@@ -25,13 +30,21 @@ function [i, iPeak, vOut, vOutPeak, denseX] = boost(i0, vOut0, vIn, R, d, f, pre
         i = x(1);
         vOut = x(2);
         % dense values calculation
-        for j=1:nSamples
+        denseX = zeros(3, nSamples);
+        for j=1:nSamples - 2
             if j/nSamples < d
-                denseX(:, j) = expm(A0*j/nSamples*Ts)*x0 + integral(@(t) expm(A0*t)*b0, 0, j/nSamples*Ts, 'ArrayValued', true);
+                denseX(1:2, j) = expm(A0*j/nSamples*Ts)*x0 + integral(@(t) expm(A0*t)*b0, 0, j/nSamples*Ts, 'ArrayValued', true);
+                % denseX(:, j) = [0; 0];
             else
-                denseX(:, j) = expm(A1*(1 - j/nSamples)*Ts)*xPeak + integral(@(t) expm(A1*t)*b1, 0, (1 - j/nSamples)*Ts, 'ArrayValued', true);
+                denseX(1:2, j) = expm(A1*Ts*(j/nSamples - d))*xPeak + integral(@(t) expm(A1*t)*b1, 0, Ts*(j/nSamples - d), 'ArrayValued', true);
+                % denseX(:, j) = [0; 0];
             end
+            denseX(3, j) = (j/nSamples + initialT)*Ts;
         end
+        denseX(:, end - 1) = [iPeak; vOutPeak; (d + initialT)*Ts];
+        denseX(:, end) = [i; vOut; (initialT + 1)*Ts];
+        denseX = transpose(sortrows(transpose(denseX), 3));
+        initialT = initialT + 1;
     else
         % ON
         Ad0 = eye(size(A0)) + A0*d*Ts + (A0*d*Ts)^2/2;

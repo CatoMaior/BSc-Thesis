@@ -76,11 +76,11 @@ K = 7;
 cost = 0;
 
 % number of samples every T seconds
-nSamples = 20;
+nSamples = 15;
 
 xPeak = zeros(nx, nt);
 
-denseX = zeros(2, nSamples*nt);
+denseXandT = zeros(3, nSamples*nt);
 
 for i = 1 : nt
 
@@ -95,7 +95,7 @@ for i = 1 : nt
 
     startingPoint = shiftOpt(opt, nu);
 
-    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i), denseX(:, (i-1)*nSamples + 1:i*nSamples)] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true, nSamples);
+    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i), denseXAndT(:, (i-1)*nSamples + 1:i*nSamples)] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true, nSamples);
 
 end
 
@@ -105,18 +105,17 @@ end
 denseTx = zeros(1, nt*nSamples);
 refx = zeros(1, nt*nSamples);
 for i = 1 : nt*nSamples
-    denseTx(i) = T*i/nSamples;
+    denseTx(i) = denseXAndT(3, i);
     refx(i) = ref(floor((i-1)/nSamples) + 1);
 end
-figure
 subplot(3, 1, 1);
 hold on;
-plot(denseTx, denseX(1, :), 'b');
+plot(denseTx, denseXAndT(1, :), 'b');
 xlabel('t [s]');
 ylabel('i [A]');
 subplot(3, 1, 2);
 hold on;
-plot(denseTx, denseX(2, :), 'b');
+plot(denseTx, denseXAndT(2, :), 'b');
 stairs(denseTx, refx, 'r--');
 xlabel('t [s]');
 ylabel('v_{out} [V]');
