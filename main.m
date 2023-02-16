@@ -1,4 +1,5 @@
 close all
+clear boost
 clear
 
 %% Initialization
@@ -80,7 +81,7 @@ nSamples = 15;
 
 xPeak = zeros(nx, nt);
 
-denseXandT = zeros(3, nSamples*nt);
+denseXAndT = zeros(3, nSamples*nt);
 
 for i = 1 : nt
 
