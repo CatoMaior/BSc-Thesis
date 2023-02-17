@@ -93,7 +93,7 @@ for i = 1 : nt
 
     startingPoint = shiftOpt(opt, nu);
 
-    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i), simResult] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true, nSamples);
+    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i), simResult] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true);
     denseXAndT = [denseXAndT, simResult];
 end
 
