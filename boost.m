@@ -1,19 +1,11 @@
 function [i, iPeak, vOut, vOutPeak, denseX] = boost(i0, vOut0, vIn, R, d, f, precise)
 
-    % boost converter constant parameters
-    C = 20e-6;
-    L = @(i) varL(i);
-    vD = 0;
-    RL = 0;
-    Ts = 1/f;
-
     x0 = [i0; vOut0];
 
-    % Matrices
-    A0 = [0, 0; 0, -1/(R*C)];
-    b0 = @(i) [vIn/L(i); 0];
-    A1 = @(i) [0, -1/L(i); 1/C, -1/(R*C)];
-    b1 = @(i) [vIn/L(i); 0];
+    Ts = 1/f;
+
+    % Matrices TODO
+    [A0, b0, A1, b1] = matrices(vIn, R);
 
     persistent initialTOn;
     if isempty(initialTOn)
@@ -26,7 +18,7 @@ function [i, iPeak, vOut, vOutPeak, denseX] = boost(i0, vOut0, vIn, R, d, f, pre
         iPeak = xOn(end, 1);
         vOutPeak = xOn(end, 2);
         % OFF
-        [tOff, xOff] = ode45(@(t, x) A1(x(1))*[iPeak; vOutPeak] + b1(x(1)), [0, (1 - d)*Ts], [iPeak; vOutPeak]);
+        [tOff, xOff] = ode45(@(t, x) A1(x(1))*x + b1(x(1)), [0, (1 - d)*Ts], [iPeak; vOutPeak]);
         i = xOff(end, 1);
         vOut = xOff(end, 2);
         denseX = [transpose(xOn(:, 1)), transpose(xOff(:, 1));
@@ -47,6 +39,13 @@ function [i, iPeak, vOut, vOutPeak, denseX] = boost(i0, vOut0, vIn, R, d, f, pre
         x = Ad1*xPeak + bd1;
         i = x(1);
         vOut = x(2);
+        % [~, xOn] = ode45(@(t, x) A0*x + b0(x(1)), [0, d*Ts], x0);
+        % iPeak = xOn(end, 1);
+        % vOutPeak = xOn(end, 2);
+        % % OFF
+        % [~, xOff] = ode45(@(t, x) A1(x(1))*x + b1(x(1)), [0, (1 - d)*Ts], [iPeak; vOutPeak]);
+        % i = xOff(end, 1);
+        % vOut = xOff(end, 2);
     end
 
 end
