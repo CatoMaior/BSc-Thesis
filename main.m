@@ -1,5 +1,5 @@
 close all
-clear boost
+clear simulateBoost
 clear
 
 %% Initialization
@@ -78,7 +78,7 @@ cost = 0;
 
 xPeak = zeros(nx, nt);
 
-denseXAndT = [];
+simResult = [];
 
 for i = 1 : nt
 
@@ -93,8 +93,8 @@ for i = 1 : nt
 
     startingPoint = shiftOpt(opt, nu);
 
-    [x(1, i+1), xPeak(1, i), x(2, i+1), xPeak(2, i), simResult] = boost(x(1, i), x(2, i), par(1, i), par(2, i), u(:, i), 1/T, true);
-    denseXAndT = [denseXAndT, simResult];
+    simResult = [simResult, simulateBoost(x(:, i), par(:, i), u(i), T)];
+    x(:, i + 1) = simResult(1:2, end);
 end
 
 %% Plot
@@ -102,12 +102,12 @@ end
 % plot states
 subplot(3, 1, 1);
 hold on;
-plot(denseXAndT(3, :), denseXAndT(1, :), 'b');
+plot(simResult(3, :), simResult(1, :), 'b');
 xlabel('t [s]');
 ylabel('i [A]');
 subplot(3, 1, 2);
 hold on;
-plot(denseXAndT(3, :), denseXAndT(2, :), 'b');
+plot(simResult(3, :), simResult(2, :), 'b');
 stairs(linspace(0, tf), ref, 'r--');
 xlabel('t [s]');
 ylabel('v_{out} [V]');
