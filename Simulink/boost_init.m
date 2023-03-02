@@ -1,3 +1,4 @@
+%% Converter parameters
 f = 50e3; % Hz
 sim_step = 1e-3/f; % s
 
@@ -15,3 +16,13 @@ IL = 2.3285; % A
 
 Rs = 0.0191; % ohm
 Rp = 450; % ohm
+
+%% Controller parameters
+startingPoint = 0.5;
+ref = 8;
+refIdx = 2;
+delta0 = -8;
+Np = 2;
+Nc = 2;
+tau = 1;
+K = 7;
