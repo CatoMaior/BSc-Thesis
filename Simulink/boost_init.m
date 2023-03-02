@@ -18,11 +18,13 @@ Rs = 0.0191; % ohm
 Rp = 450; % ohm
 
 %% Controller parameters
-startingPoint = 0.5;
+nu = 1;
 ref = 8;
 refIdx = 2;
-delta0 = -8;
 Np = 2;
 Nc = 2;
+n = Nc*nu;
+delta0 = -8*ones(1, n);
+startingPoint = 0.5*ones(n, 1);
 tau = 1;
 K = 7;
