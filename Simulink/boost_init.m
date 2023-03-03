@@ -19,7 +19,7 @@ Rp = 450; % ohm
 
 %% Controller parameters
 nu = 1;
-ref = 8;
+ref = 20;
 refIdx = 2;
 Np = 2;
 Nc = 2;

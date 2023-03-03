@@ -1,16 +1,23 @@
-function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, Lparams)
+function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, Lparams, boostParams)
 
     x = [i0; vOut0];
 
     Ts = 1/f;
     
-    % boost converter parameters   
-    iout = 1; % A
-    C = 330e-6; % F
-    Rmos = 250e-3; % ohm
-    vD = 0.7; % V
-    Rs = 0.0191; % ohm
-    Rp = 450; % ohm
+    % boost converter parameters
+    iout = boostParams(1);
+    C = boostParams(2);
+    Rmos = boostParams(3);
+    vD = boostParams(4);
+    Rs = boostParams(5);
+    Rp = boostParams(6);
+
+    % iout = 1; % A
+    % C = 330e-6; % F
+    % Rmos = 250e-3; % ohm
+    % vD = 0.7; % V
+    % Rs = 0.0191; % ohm
+    % Rp = 450; % ohm
     L = @(i) varL(i, Lparams);
 
     % ON
