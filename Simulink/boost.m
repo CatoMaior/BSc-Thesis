@@ -1,4 +1,4 @@
-function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f)
+function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, Lparams)
 
     x0 = [i0; vOut0];
 
@@ -8,7 +8,7 @@ function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f)
     
     % boost converter parameters
     C = 20e-6;
-    L = @(i) varL(i);
+    L = @(i) varL(i, Lparams);
     vD = 0;
     RL = 0;
 

@@ -1,11 +1,11 @@
-function [newPoint, newFrameSize] = progressiveBarrierPoll(currentPoint, pollMatrix, currentFrameSize, x, par, ref, refIdx, f, Np, Nc, tau)
+function [newPoint, newFrameSize] = progressiveBarrierPoll(currentPoint, pollMatrix, currentFrameSize, x, par, ref, refIdx, f, Np, Nc, tau, Lparams)
 
     % number of optimization variables
     n = numel(currentPoint);
 
     % cost function in current point
-    fOpt = costFunction(currentPoint, x, par, ref, refIdx, f, Np, Nc);
-    viol = constraintsViolation(currentPoint, x, par, ref, refIdx, f, Np, Nc);
+    fOpt = costFunction(currentPoint, x, par, ref, refIdx, f, Np, Nc, Lparams);
+    viol = constraintsViolation(currentPoint, x, par, ref, refIdx, f, Np, Nc, Lparams);
 
     % flag indicating if a better point is found
     success = 0;
@@ -13,12 +13,12 @@ function [newPoint, newFrameSize] = progressiveBarrierPoll(currentPoint, pollMat
     for i = 1 : 2*n
         testPoint = pollMatrix(:, i);
 
-        violationTest = constraintsViolation(testPoint, x, par, ref, refIdx, f, Np, Nc);
+        violationTest = constraintsViolation(testPoint, x, par, ref, refIdx, f, Np, Nc, Lparams);
         if violationTest > viol
             continue
         end
         
-        fTest = costFunction(testPoint, x, par, ref, refIdx, f, Np, Nc);
+        fTest = costFunction(testPoint, x, par, ref, refIdx, f, Np, Nc, Lparams);
         if violationTest < viol || (violationTest == viol && fTest < fOpt)
             currentPoint = testPoint;
             fOpt = fTest;

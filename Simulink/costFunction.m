@@ -1,4 +1,4 @@
-function cost = costFunction(point, x, par, ref, refIdx, f, Np, Nc)
+function cost = costFunction(point, x, par, ref, refIdx, f, Np, Nc, Lparams)
 
     % MPC weights
     Q = [5, 0; 0, 1];
@@ -15,7 +15,7 @@ function cost = costFunction(point, x, par, ref, refIdx, f, Np, Nc)
     % initial output voltage
     vOut0 = x(2);
 
-    [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, RLoad, f, point, Nc, Np);
+    [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, RLoad, f, point, Nc, Np, Lparams);
 
     vAvg = (vOut(2:end) + vOutPeak)/2;
     iAvg = (i(2:end) + iPeak)/2;
