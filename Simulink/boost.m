@@ -12,12 +12,6 @@ function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, Lparams, bo
     Rs = boostParams(5);
     Rp = boostParams(6);
 
-    % iout = 1; % A
-    % C = 330e-6; % F
-    % Rmos = 250e-3; % ohm
-    % vD = 0.7; % V
-    % Rs = 0.0191; % ohm
-    % Rp = 450; % ohm
     L = @(i) varL(i, Lparams);
 
     % ON

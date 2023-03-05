@@ -18,7 +18,7 @@ function [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, R, f, dutyLis
     vOutPeak = zeros(1, Np);
 
     for k = 1 : Np
-        d = 0.5;
+        d = dutyList(end);
         if k <= Nc
             d = dutyList(k);
         end

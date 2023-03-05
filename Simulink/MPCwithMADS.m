@@ -30,6 +30,9 @@ function [opt, frameSize, currCost] = MPCwithMADS(startingPoint, x, par, ref, re
 
     currCost = costFunction(currentPoint, x, par, ref, refIdx, f, Np, Nc, Lparams, boostParams);
 
+    disp([0, currentPoint(1), currentPoint(2), currCost]);
+    disp("########################");
+
     opt = currentPoint;
 
 end
