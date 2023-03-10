@@ -2,7 +2,7 @@
 f = 50e3; % Hz
 sim_step = 1e-3/f; % s
 
-vin = 5; % V
+vin = 2; % V
 iout = 1; % A
 
 C = 330e-6; % F
@@ -19,7 +19,7 @@ Rp = 450; % ohm
 
 %% Controller parameters
 nu = 1;
-ref = 15;
+ref = 3;
 refIdx = 2;
 Np = 2;
 Nc = 2;
