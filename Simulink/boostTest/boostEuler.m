@@ -1,7 +1,5 @@
-function [simResult, L] = boostTest(i0, vOut0, vIn, R, d, f, Lparams, boostParams)
-
-    x0 = [i0; vOut0];
-
+function [simResult, L] = boostEuler(nPoints, i0, vOut0, vIn, R, d, f, Lparams, boostParams)
+    
     Ts = 1/f;
     
     persistent initialTOn;
@@ -16,8 +14,6 @@ function [simResult, L] = boostTest(i0, vOut0, vIn, R, d, f, Lparams, boostParam
     vD = boostParams(4);
     Rs = boostParams(5);
     Rp = boostParams(6);
-
-    nPoints = 20;
 
     nOn = floor(nPoints*d);
     xOn = zeros(3, nOn + 1);
@@ -45,14 +41,13 @@ function [simResult, L] = boostTest(i0, vOut0, vIn, R, d, f, Lparams, boostParam
     xOff = zeros(3, nOff + 1);
     xOff(1:2, 1) = xOn(1:2, end);
     for i=1:nOff
-        vL = vIn - xOn(2, i) - vD - Rs*xOn(1, i);
+        vL = vIn - xOff(2, i) - vD - Rs*xOff(1, i);
         L = @(i) varL(i - vL/Rp, Lparams);
         LOff(i) = L(xOff(1, i));
         A1 = [
             -Rs*Rp/L(xOff(1, i)), -Rp/L(xOff(1, i));
             Rp/C, -1/C
         ]/(Rs + Rp);
-
         b1 = [Rp*(vIn - vD)/L(xOff(1, i)); (vIn - vD - iout*(Rs + Rp))/C]/(Rs + Rp);
         
         % Ad1 = eye(size(A1)) + A1.*(1-d)*Ts/nOff + (A1.*(1-d)*Ts/nOff)^2/2;
