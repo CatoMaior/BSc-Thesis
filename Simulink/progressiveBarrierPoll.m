@@ -39,7 +39,6 @@ function [newPoint, newFrameSize] = progressiveBarrierPoll(currentPoint, pollMat
     end
 
     newPoint = currentPoint;
-    disp([1, newPoint(1), newPoint(2), fOpt]);
 
 end
 

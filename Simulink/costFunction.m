@@ -15,12 +15,13 @@ function cost = costFunction(point, x, par, ref, refIdx, f, Np, Nc, Lparams, boo
     % initial output voltage
     vOut0 = x(2);
 
+    lastD = x(3);
+
     [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, RLoad, f, point, Nc, Np, Lparams, boostParams);
 
     vAvg = (vOut(2:end) + vOutPeak)/2;
     iAvg = (i(2:end) + iPeak)/2;
 
-    dRef = 1 - vIn / ref;
     iRef = ref^2 / (vIn*RLoad);
 
     cost = 0;
@@ -32,7 +33,7 @@ function cost = costFunction(point, x, par, ref, refIdx, f, Np, Nc, Lparams, boo
     cost = cost + P(1,1)*(iAvg(Np) - iRef)^2;
 
     for k = 1 : Nc
-        cost = cost + R*(point(k) - dRef)^2;
+        cost = cost + R*(point(k) - lastD)^2;
     end
 
 end
