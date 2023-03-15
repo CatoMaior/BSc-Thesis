@@ -24,16 +24,10 @@ function violation = constraintsViolation(point, x, par, ref, refIdx, f, Np, Nc,
 
     [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, RLoad, f, point, Nc, Np, Lparams, boostParams);
 
+    violation = sum((i(i>iMax)-iMax).^2)+sum((iPeak(iPeak>iMax)-iMax).^2);
+    violation = violation + sum(iMin-(i(i<iMin)).^2) + sum(iMin-(iPeak(iPeak<iMin)).^2);
     if any (point < dMin) || any(point > dMax)
         violation = Inf;
-    elseif any(iPeak > iMax)
-        violation = max(iPeak) - iMax;
-    elseif any(i > iMax)
-        violation = max(i) - iMax;
-    elseif any(i < iMin)
-        violation = iMin - min(i);
-    else
-        violation = 0;
     end
 
 end
