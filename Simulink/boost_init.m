@@ -1,6 +1,5 @@
 %% Converter parameters
 f = 50e3; % Hz
-sim_step = 1e-3/f; % s
 
 vin = 2; % V
 iout = 1; % A
