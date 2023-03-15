@@ -11,7 +11,7 @@ function violation = constraintsViolation(point, x, par, ref, refIdx, f, Np, Nc,
     dMin = 0;
 
     % maximum current
-    iMax = Inf;
+    iMax = 4;
 
     % minimum current
     iMin = -Inf;
