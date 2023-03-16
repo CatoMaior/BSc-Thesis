@@ -1,4 +1,4 @@
-function [opt, frameSize, currCost] = MPCwithMADS(startingPoint, x, par, ref, refIdx, f, Np, Nc, delta0, tau, K, Lparams, boostParams)
+function [opt, frameSize, currCost, violation] = MPCwithMADS(startingPoint, x, par, ref, refIdx, f, Np, Nc, delta0, tau, K, Lparams, boostParams)
 
     % frame size update
     frameSize = delta0;
@@ -6,6 +6,7 @@ function [opt, frameSize, currCost] = MPCwithMADS(startingPoint, x, par, ref, re
 
     % current point
     currentPoint = startingPoint;
+    violation = 0;
 
     for i = 1 : K
 
@@ -24,7 +25,7 @@ function [opt, frameSize, currCost] = MPCwithMADS(startingPoint, x, par, ref, re
         P = generatePollMatrix(frameSize, meshSize, currentPoint);
 
         % polling
-        [currentPoint, frameSize] = progressiveBarrierPoll(currentPoint, P, frameSize, x, par, ref, refIdx, f, Np, Nc, tau, Lparams, boostParams);
+        [currentPoint, frameSize, violation] = progressiveBarrierPoll(currentPoint, P, frameSize, x, par, ref, refIdx, f, Np, Nc, tau, Lparams, boostParams);
         
     end
 

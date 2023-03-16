@@ -1,4 +1,4 @@
-function [newPoint, newFrameSize] = progressiveBarrierPoll(currentPoint, pollMatrix, currentFrameSize, x, par, ref, refIdx, f, Np, Nc, tau, Lparams, boostParams)
+function [newPoint, newFrameSize, viol] = progressiveBarrierPoll(currentPoint, pollMatrix, currentFrameSize, x, par, ref, refIdx, f, Np, Nc, tau, Lparams, boostParams)
 
     % number of optimization variables
     n = numel(currentPoint);
