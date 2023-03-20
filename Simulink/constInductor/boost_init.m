@@ -1,5 +1,3 @@
-clear;
-
 %% Converter parameters
 f = 50e3; % Hz
 
@@ -18,6 +16,8 @@ IL = 2.3285; % A
 Rs = 0.0191; % ohm
 Rp = 450; % ohm
 
+tc = 1e-3;
+
 %% Controller parameters
 nu = 1;
 ref = 5;
@@ -27,6 +27,6 @@ Nc = 2;
 n = Nc*nu;
 delta0 = -8*ones(1, n);
 startingPoint = 0.5*ones(n, 1);
-nPoints = 10;
+nPoints = 20;
 tau = 1;
 K = 10;
