@@ -20,7 +20,7 @@ tc = 1e-3;
 
 %% Controller parameters
 nu = 1;
-ref = 5;
+ref = 3;
 refIdx = 2;
 Np = 3;
 Nc = 2;
