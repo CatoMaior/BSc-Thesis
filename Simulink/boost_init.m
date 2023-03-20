@@ -16,6 +16,8 @@ IL = 2.3285; % A
 Rs = 0.0191; % ohm
 Rp = 450; % ohm
 
+tc = 1e-3;
+
 %% Controller parameters
 nu = 1;
 ref = 5;
