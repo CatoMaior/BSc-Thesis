@@ -18,9 +18,13 @@ Rp = 450; % ohm
 
 tc = 1e-3;
 
+%% Simulation parameters
+ts = 5e-2;
+
 %% Controller parameters
 nu = 1;
 ref = 5;
+ref2 = 7.5;
 refIdx = 2;
 Np = 3;
 Nc = 2;

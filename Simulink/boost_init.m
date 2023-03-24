@@ -18,15 +18,19 @@ Rp = 450; % ohm
 
 tc = 1e-3;
 
+%% Simulation parameters
+ts = 5e-2;
+
 %% Controller parameters
 nu = 1;
 ref = 5;
+ref2 = 7.5;
 refIdx = 2;
 Np = 3;
 Nc = 2;
 n = Nc*nu;
 delta0 = -8*ones(1, n);
 startingPoint = 0.5*ones(n, 1);
-nPoints = 10;
+nPoints = 20;
 tau = 1;
 K = 10;

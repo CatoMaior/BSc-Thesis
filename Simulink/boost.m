@@ -16,9 +16,8 @@ function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, Lparams, bo
     % ON
     nOn = floor(nPoints*d);
     for i  = 1:nOn
-        % vL = vIn - Rs*x(1);
-        % L = @(i) varL(i - vL/Rp, Lparams);
-        L = @(i) varL(i, Lparams);
+        vL = vIn - Rs*x(1);
+        L = @(i) varL(i - vL/Rp, Lparams);
         A0 = [-Rp*(Rs + Rmos)/(L(x(1))*(Rp + Rs + Rmos)), 0; 0, 0];
         b0 = [Rp*vIn/(L(x(1))*(Rp + Rs + Rmos)); -iout/C];
         Ad0 = eye(size(A0)) + A0.*d*Ts/nOn;
@@ -30,9 +29,8 @@ function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, Lparams, bo
     % OFF
     nOff = nPoints - nOn;
     for i=1:nOff
-        % vL = vIn - x(2) - vD - Rs*x(1);
-        % L = @(i) varL(i - vL/Rp, Lparams);
-        L = @(i) varL(i, Lparams);
+        vL = vIn - x(2) - vD - Rs*x(1);
+        L = @(i) varL(i - vL/Rp, Lparams);
         A1 = [
             -Rs*Rp/L(x(1)), -Rp/L(x(1));
             Rp/C, -1/C
