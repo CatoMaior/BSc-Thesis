@@ -4,14 +4,14 @@ function [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, R, f, dutyLis
     nu = numel(dutyList) / Nc;
 
     % current prediction
-    i = zeros(1, Np + 1);
+    i = zeros(1, Np+1);
     i(1) = i0;
 
     % peak current prediction
     iPeak = zeros(1, Np);
 
     % output voltage prediction
-    vOut = zeros(1, Np + 1);
+    vOut = zeros(1, Np+1);
     vOut(1) = vOut0;
 
     % peak output voltage prediction

@@ -2,13 +2,13 @@ function [point, currCost, flag] = MPC(x, par, ref, f, Np, Nc, Lparams, boostPar
 
     iMax = 4;
 
-    point0 = 0.5*ones(Nc + 1, 1);
+    point0 = 0.5*ones(Nc, 1);
     A = [];
     b = [];
-    Aeq = [1, zeros(1, Nc)];
-    beq = x(3);
-    lb = zeros(Nc + 1, 1);
-    ub = ones(Nc + 1, 1);
+    Aeq = [];
+    beq = [];
+    lb = zeros(Nc, 1);
+    ub = ones(Nc, 1);
 
     function [c, ceq] = mycon(point)
         ceq = [];

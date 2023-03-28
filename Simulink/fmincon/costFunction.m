@@ -22,10 +22,10 @@ function cost = costFunction(point, x, par, ref, f, Np, Nc, Lparams, boostParams
     vAvg = (vOut(2:end) + vOutPeak)/2;
 
     cost = 0;
-    for k = 1 : Np
+    for k = 1 : Np-1
         cost = cost + Q(2,2)*(vAvg(k) - ref)^2;
     end
-    cost = cost + P(2,2)*(vAvg(Np) - ref)^2; % ERRORE QUA
+    cost = cost + P(2,2)*(vAvg(Np) - ref)^2;
 
     for k = 1 : Nc
         cost = cost + R*(point(k) - lastD)^2;
