@@ -8,13 +8,6 @@ C = 330e-6; % F
 Rmos = 250e-3; % ohm
 vD = 0.7; % V
 
-% Lnom = 29.5; % uH
-% Lsat = 4.2; % uH
-% sigmaL = 6.3649; % A^-1
-% IL = 2.3285; % A
-% Rs = 0.0191; % ohm
-% Rp = 450; % ohm
-
 % new inductor parameters
 Lnom = 35.9848; % uH
 Lsat = 0.5340; % uH
@@ -32,7 +25,7 @@ ts = 5e-2;
 %% Controller parameters
 nu = 1;
 ref = 5;
-ref2 = 7.5;
+ref2 = 7;
 refIdx = 2;
 Np = 3;
 Nc = 2;
