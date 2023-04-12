@@ -11,7 +11,6 @@ vD = 0.7; % V
 % new inductor parameters
 Lnom = 35.9848; % uH
 Lsat = 0.5340; % uH
-% Lsat = 35.9848; % uH
 sigmaL = 1.1704; % A^-1
 IL = 2.0973; % A
 Lparams = [Lnom Lsat sigmaL IL];
@@ -27,8 +26,5 @@ tStep = 0.8e-2;
 %% Controller parameters
 ref = 5;
 ref2 = 7;
-Kp = 0.35;
-Ki = 1000;
-
-% u0 = 0.5047375
-% A = 0.1449
+Kp = 0.6300;
+Ki = 2.4387e+03;
