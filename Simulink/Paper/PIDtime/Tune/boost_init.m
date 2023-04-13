@@ -1,0 +1,34 @@
+%% Converter parameters
+f = 50e3; % Hz
+
+vin = 3; % V
+iout = 0.5; % A
+
+C = 330e-6; % F
+Rmos = 250e-3; % ohm
+vD = 0.7; % V
+
+% new inductor parameters
+Lnom = 35.9848; % uH
+Lsat = 0.5340; % uH
+sigmaL = 1.1704; % A^-1
+IL = 2.0973; % A
+Lparams = [Lnom Lsat sigmaL IL];
+Rs = 0.0462; % ohm
+Rp = 1.7722e3; % ohm
+
+tc = 1e-3;
+
+%% Simulation parameters
+ts = 1.5e-2;
+tStep = 0.8e-2;
+
+%% Controller parameters
+ref = 5;
+ref2 = 7;
+% Kp = 0.25;
+% Ki = 1e4;
+Kd = 0;
+
+Kp = 0.3100;
+Ki = 1.5e+03;
