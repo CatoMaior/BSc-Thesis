@@ -26,6 +26,6 @@ tStep = 0.8e-2;
 %% Controller parameters
 ref = 5;
 ref2 = 7;
-Kp = 0.3100;
+Kp = 0.3400;
 Ki = 1.5e+03;
 Kd = 0;

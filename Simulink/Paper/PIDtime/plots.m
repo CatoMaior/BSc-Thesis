@@ -1,5 +1,5 @@
 figure;
-plot(simResult.vout);
+plot(out.vout);
 hold;
 load('mpcRes.mat');
 plot(out.voutMPC, "r")
