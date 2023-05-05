@@ -20,7 +20,7 @@ Rp = 1.7722e3; % ohm
 tc = 1e-3;
 
 %% Simulation parameters
-ts = 0.14; %2.2/1.5 = 0.14/x    1.5*0.14/2.2
+ts = 0.15; %2.2/1.5 = 0.14/x    1.5*0.14/2.2
 tStep = 0.0955;
 
 %% Controller parameters
