@@ -17,11 +17,11 @@ Lparams = [Lnom Lsat sigmaL IL];
 Rs = 0.0462; % ohm
 Rp = 1.7722e3; % ohm
 
-tc = 1e-3;
+tc = 1.2e-3;
 
 %% Simulation parameters
-ts = 2.2e-2;
-tStep = 1.5e-2;
+ts = 1.5e-2;
+tStep = 0.6e-2;
 
 %% Controller parameters
 nu = 1;
