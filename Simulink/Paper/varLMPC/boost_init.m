@@ -21,8 +21,8 @@ RL = [Rs, Rp];
 tc = 1.2e-3;
 
 %% Simulation parameters
-ts = 15e-3;
-tStep = 0.6e-2;
+ts = 40e-3;
+tStep = 12e-3;
 
 %% Controller parameters
 nu = 1;
