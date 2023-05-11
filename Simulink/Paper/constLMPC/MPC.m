@@ -11,9 +11,18 @@ function [point, currCost] = MPC(x, par, ref, f, Np, Nc, Lparams, boostParams)
     ub = 0.8*ones(Nc, 1);
 
     function [c, ceq] = mycon(point)
+
+        vin = par(1);
+        Rmos = boostParams(3);
+        vD = boostParams(4);
+        Rs = boostParams(5);
+        Rp = boostParams(6);
+
         ceq = [];
-        [i, iPeak, ~, ~] = predictBoost(x(1), x(2), par(1), 0, f, point, ...
+        [iL, iLPeak, vout, voutPeak] = predictBoost(x(1), x(2), par(1), 0, f, point, ...
             Nc, Np, Lparams, boostParams);
+        i = (Rp*iL + vin + vD - vout)/(Rp + Rs);
+        iPeak = (Rp*iLPeak + vin)/(Rp + Rs + Rmos);
         c = [
                 i(2:end) - iMax*ones(size(i(2:end)))
                 iPeak - iMax*ones(size(iPeak));
