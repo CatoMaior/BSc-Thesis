@@ -1,4 +1,4 @@
-function cost = costFunction(point, x, par, ref, refIdx, f, Np, Nc, Lparams, boostParams)
+function cost = costFunction(point, x, par, ref, ~, f, Np, Nc, Lparams, boostParams)
 
     % MPC weights
     Q = [0, 0; 0, 5];
