@@ -1,6 +1,7 @@
 # ==============================================================
-# Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2020.2 (64-bit)
-# Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+# Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2022.2 (64-bit)
+# Tool Version Limit: 2019.12
+# Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 # ==============================================================
 CSIM_DESIGN = 1
 
@@ -16,31 +17,34 @@ __SIM_DDS__ = 1
 
 ObjDir = obj
 
-HLS_SOURCES = ../../../testMain.cpp ../../../shiftOpt.cpp ../../../pseudoRand.cpp ../../../progressiveBarrierPolling.cpp ../../../generatePollMatrix.cpp ../../../generatePollDirections.cpp ../../../costFunction.cpp ../../../MPCwithMADS.cpp ../../../MADS.cpp
+HLS_SOURCES = ../../../testMain.cpp ../../../MADS.cpp ../../../MPCwithMADS.cpp ../../../costFunction.cpp ../../../generatePollDirections.cpp ../../../generatePollMatrix.cpp ../../../progressiveBarrierPolling.cpp ../../../pseudoRand.cpp ../../../shiftOpt.cpp
 
 override TARGET := csim.exe
 
-AUTOPILOT_ROOT := C:/Xilinx/Vitis_HLS/2020.2
+AUTOPILOT_ROOT := D:/Xilinx/Vitis_HLS/2022.2
 AUTOPILOT_MACH := win64
 ifdef AP_GCC_M32
   AUTOPILOT_MACH := Linux_x86
   IFLAG += -m32
 endif
 ifndef AP_GCC_PATH
-  AP_GCC_PATH := C:/Xilinx/Vitis_HLS/2020.2/tps/win64/msys64/mingw64/bin
+  AP_GCC_PATH := D:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/bin
 endif
 AUTOPILOT_TOOL := ${AUTOPILOT_ROOT}/${AUTOPILOT_MACH}/tools
 AP_CLANG_PATH := ${AUTOPILOT_ROOT}/tps/win64/msys64/mingw64/bin
 AUTOPILOT_TECH := ${AUTOPILOT_ROOT}/common/technology
 
 
-IFLAG += -I "${AUTOPILOT_TOOL}/systemc/include"
 IFLAG += -I "${AUTOPILOT_ROOT}/include"
 IFLAG += -I "${AUTOPILOT_ROOT}/include/ap_sysc"
 IFLAG += -I "${AUTOPILOT_TECH}/generic/SystemC"
 IFLAG += -I "${AUTOPILOT_TECH}/generic/SystemC/AESL_FP_comp"
 IFLAG += -I "${AUTOPILOT_TECH}/generic/SystemC/AESL_comp"
 IFLAG += -I "${AUTOPILOT_TOOL}/auto_cc/include"
+IFLAG += -D__HLS_COSIM__
+
+IFLAG += -D__HLS_CSIM__
+
 IFLAG += -D__VITIS_HLS__
 
 IFLAG += -D__SIM_FPO__
@@ -58,6 +62,7 @@ IFLAG += -DNT
 LFLAG += -Wl,--enable-auto-import 
 DFLAG += -D__xilinx_ip_top= -DAESL_TB
 CCFLAG += -Werror=return-type
+CCFLAG += -Wno-abi
 TOOLCHAIN += 
 
 
@@ -70,45 +75,15 @@ all: $(TARGET)
 
 $(ObjDir)/testMain.o: ../../../testMain.cpp $(ObjDir)/.dir
 	$(Echo) "   Compiling ../../../testMain.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/testMain.d
 
-$(ObjDir)/shiftOpt.o: ../../../shiftOpt.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../shiftOpt.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/MADS.o: ../../../MADS.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../MADS.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/shiftOpt.d
-
-$(ObjDir)/pseudoRand.o: ../../../pseudoRand.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../pseudoRand.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/pseudoRand.d
-
-$(ObjDir)/progressiveBarrierPolling.o: ../../../progressiveBarrierPolling.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../progressiveBarrierPolling.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/progressiveBarrierPolling.d
-
-$(ObjDir)/generatePollMatrix.o: ../../../generatePollMatrix.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../generatePollMatrix.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/generatePollMatrix.d
-
-$(ObjDir)/generatePollDirections.o: ../../../generatePollDirections.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../generatePollDirections.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/generatePollDirections.d
-
-$(ObjDir)/costFunction.o: ../../../costFunction.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../costFunction.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/costFunction.d
+-include $(ObjDir)/MADS.d
 
 $(ObjDir)/MPCwithMADS.o: ../../../MPCwithMADS.cpp $(ObjDir)/.dir
 	$(Echo) "   Compiling ../../../MPCwithMADS.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
@@ -116,8 +91,38 @@ $(ObjDir)/MPCwithMADS.o: ../../../MPCwithMADS.cpp $(ObjDir)/.dir
 
 -include $(ObjDir)/MPCwithMADS.d
 
-$(ObjDir)/MADS.o: ../../../MADS.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../MADS.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/costFunction.o: ../../../costFunction.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../costFunction.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/MADS.d
+-include $(ObjDir)/costFunction.d
+
+$(ObjDir)/generatePollDirections.o: ../../../generatePollDirections.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../generatePollDirections.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/generatePollDirections.d
+
+$(ObjDir)/generatePollMatrix.o: ../../../generatePollMatrix.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../generatePollMatrix.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/generatePollMatrix.d
+
+$(ObjDir)/progressiveBarrierPolling.o: ../../../progressiveBarrierPolling.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../progressiveBarrierPolling.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/progressiveBarrierPolling.d
+
+$(ObjDir)/pseudoRand.o: ../../../pseudoRand.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../pseudoRand.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/pseudoRand.d
+
+$(ObjDir)/shiftOpt.o: ../../../shiftOpt.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../shiftOpt.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/shiftOpt.d

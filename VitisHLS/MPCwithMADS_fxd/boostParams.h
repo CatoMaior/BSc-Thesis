@@ -38,12 +38,8 @@ typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
 // reference output voltage
 #define NREF 1
 
-// state element to track
-// second state element --> 1
-#define REFIDX 1
-
 // prediction horizon
-#define HORP 2
+#define HORP 5
 
 // control horizon
 #define HORC 2
@@ -55,16 +51,19 @@ typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
 static const ap_ufixed<1, 0, AP_TRN, AP_WRAP> expC = 0.5; //2^-c
 
 // MPC state weights
-static const ap_ufixed<3, 3, AP_TRN, AP_WRAP> Q[NX][NX] = { { 5, 0 }, { 0, 1 } };
+static const ap_ufixed<3, 3, AP_TRN, AP_WRAP> Q[NX][NX] = { { 0, 0 }, { 0, 5 } };
 
-// MPC input weight
+// MPC input weight TODO eliminate once updated everything
 static const ap_ufixed<13, 0, AP_TRN, AP_WRAP> R = 0.1;
 
 
 // MADS PARAMETERS:
 
 // number of MADS iterations
-#define K 7
+#define K 10
+
+// number of integration points per period
+#define N_POINTS 20
 
 // initial frame size
 static const data_meshExp D[N] = { -8, -8 };
@@ -83,22 +82,35 @@ static const data_u startingPoint[N] = { 0.5, 0.5 };
 
 // capacitance
 //#define C 20e-6f
-static const ap_fixed<17, 17, AP_TRN, AP_WRAP> invC = 5e4;
+static const ap_fixed<17, 17, AP_TRN, AP_WRAP> invC = 330e-6;
 
-// inductance
+// inductance TODO choose right type
 //#define L 100e-6f
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lnom = 35.9848e-6;
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lsat = 0.5340e-6;
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> sigmaL = 1.1704;
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> IL = 2.0973;
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rs = 0.0462;
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rp = 1.7722e3;
+// TODO delete after updating everything
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> invL = 1e4;
+
+// diode TODO choose right type
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> vD = 0.7;
+
+// MOS TODO choose right type
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rmos = 250e-3;
 
 // PWM period (1/f, with f = 50 kHz)
 static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> T  = 2e-5;
 
 // duty cycle constraints
-static const data_out DMIN = 0;
-static const data_out DMAX = 1;
+static const data_out DMIN = 0.2;
+static const data_out DMAX = 0.8;
 
 // current constraints
-//static const data_in IMIN = 0;
-//static const data_in IMAX = 15;
+static const data_in IMIN = 0;
+static const data_in IMAX = 2.5;
 
 // BOOST CONVERTER DYNAMICS:
 // x = [iL; vOut]

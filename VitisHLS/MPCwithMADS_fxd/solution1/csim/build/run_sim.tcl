@@ -1,12 +1,13 @@
 # ==============================================================
-# Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2020.2 (64-bit)
-# Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+# Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2022.2 (64-bit)
+# Tool Version Limit: 2019.12
+# Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 # ==============================================================
-set ::env(PATH) "$::env(PATH);C:/Xilinx/Vitis_HLS/2020.2/win64/tools/fpo_v7_0"
-set ::env(PATH) "$::env(PATH);C:/Xilinx/Vitis_HLS/2020.2/win64/tools/fft_v9_1"
-set ::env(PATH) "$::env(PATH);C:/Xilinx/Vitis_HLS/2020.2/win64/tools/fir_v7_0"
-set ::env(PATH) "$::env(PATH);C:/Xilinx/Vitis_HLS/2020.2/win64/tools/dds_v6_0"
-set ::env(PATH) "$::env(PATH);C:/Xilinx/Vitis_HLS/2020.2/win64/csim"
+set ::env(PATH) "$::env(PATH);D:/Xilinx/Vitis_HLS/2022.2/win64/tools/fpo_v7_1"
+set ::env(PATH) "$::env(PATH);D:/Xilinx/Vitis_HLS/2022.2/win64/tools/fft_v9_1"
+set ::env(PATH) "$::env(PATH);D:/Xilinx/Vitis_HLS/2022.2/win64/tools/fir_v7_0"
+set ::env(PATH) "$::env(PATH);D:/Xilinx/Vitis_HLS/2022.2/win64/tools/dds_v6_0"
+set ::env(PATH) "$::env(PATH);D:/Xilinx/Vitis_HLS/2022.2/win64/csim"
 ### C sim ###
 if {![file exists csim.exe]} {
   puts "@E C-simulation is not set up properly. Please re-run csim."
@@ -31,13 +32,6 @@ if {$ret || $err != ""} {
         } else {
             puts "@E Simulation failed."
         }
-        return -code error
-    }
-}
-if {[file exists $logfile]} {
-    set cmdret [catch {eval exec "grep \"Error:\" $logfile"} err]
-    if {$cmdret == 0} {
-        puts "@E Simulation failed."
         return -code error
     }
 }

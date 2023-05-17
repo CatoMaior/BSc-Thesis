@@ -15,7 +15,7 @@ add_files MPCwithMADS_fxd/costFunction.cpp
 add_files MPCwithMADS_fxd/boostParams.h
 add_files MPCwithMADS_fxd/MPCwithMADS.cpp
 add_files MPCwithMADS_fxd/MADS.cpp
-add_files -tb MPCwithMADS_fxd/testMain.cpp -cflags "-Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
+add_files -tb MPCwithMADS_fxd/testMain.cpp -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
 open_solution "solution1" -flow_target vivado
 set_part {xc7z020-clg484-1}
 create_clock -period 10 -name default
