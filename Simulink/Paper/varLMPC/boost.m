@@ -1,4 +1,4 @@
-function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, R, d, f, Lparams, boostParams)
+function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, ~, d, f, Lparams, boostParams)
 
     x0 = [i0; vOut0];
 

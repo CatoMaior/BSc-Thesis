@@ -102,7 +102,7 @@ block.RegBlockMethod('Terminate', @Terminate); % Required
 %%   Required         : No
 %%   C MEX counterpart: mdlSetWorkWidths
 %%
-function DoPostPropSetup(block)
+function DoPostPropSetup(block) %#ok<*INUSD>
 % block.NumDworks = 1;
 %   
 %   block.Dwork(1).Name            = 'x1';

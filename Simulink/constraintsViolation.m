@@ -1,4 +1,4 @@
-function violation = constraintsViolation(point, x, par, ref, refIdx, f, Np, Nc, Lparams, boostParams)
+function violation = constraintsViolation(point, x, par, ~, ~, f, Np, Nc, Lparams, boostParams)
 
     % boost converter variable parameters
     vIn = par(1);
@@ -11,7 +11,7 @@ function violation = constraintsViolation(point, x, par, ref, refIdx, f, Np, Nc,
     dMin = 0;
 
     % maximum current
-    iMax = 3;
+    iMax = 2.5;
 
     % minimum current
     iMin = -Inf;
@@ -22,7 +22,7 @@ function violation = constraintsViolation(point, x, par, ref, refIdx, f, Np, Nc,
     % initial output voltage
     vOut0 = x(2);
 
-    [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, RLoad, f, point, Nc, Np, Lparams, boostParams);
+    [i, iPeak, ~, ~] = predictBoost(i0, vOut0, vIn, RLoad, f, point, Nc, Np, Lparams, boostParams);
 
     violation = sum((i(i>iMax)-iMax).^2)+sum((iPeak(iPeak>iMax)-iMax).^2);
     violation = violation + sum(iMin-(i(i<iMin)).^2) + sum(iMin-(iPeak(iPeak<iMin)).^2);

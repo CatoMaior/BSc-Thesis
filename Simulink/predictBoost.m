@@ -1,8 +1,5 @@
 function [i, iPeak, vOut, vOutPeak] = predictBoost(i0, vOut0, vIn, R, f, dutyList, Nc, Np, Lparams, boostParams)
 
-    % number of input variables
-    nu = numel(dutyList) / Nc;
-
     % current prediction
     i = zeros(1, Np+1);
     i(1) = i0;
