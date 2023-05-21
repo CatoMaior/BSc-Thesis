@@ -53,8 +53,8 @@ static const ap_ufixed<1, 0, AP_TRN, AP_WRAP> expC = 0.5; //2^-c
 // MPC state weights
 static const ap_ufixed<3, 3, AP_TRN, AP_WRAP> Q[NX][NX] = { { 0, 0 }, { 0, 5 } };
 
-// MPC input weight TODO eliminate once updated everything
-static const ap_ufixed<13, 0, AP_TRN, AP_WRAP> R = 0.1;
+// MPC input weight
+static const ap_ufixed<13, 0, AP_TRN, AP_WRAP> R = 1;
 
 
 // MADS PARAMETERS:
@@ -80,28 +80,30 @@ static const data_u startingPoint[N] = { 0.5, 0.5 };
 
 // BOOST CONVERTER PARAMETERS:
 
-// capacitance
-//#define C 20e-6f
-static const ap_fixed<17, 17, AP_TRN, AP_WRAP> invC = 330e-6;
-
-// inductance TODO choose right type
-//#define L 100e-6f
+// inductance TODO choose right type for every entry
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lnom = 35.9848e-6;
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lsat = 0.5340e-6;
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> sigmaL = 1.1704;
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> IL = 2.0973;
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rs = 0.0462;
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rp = 1.7722e3;
+
 // TODO delete after updating everything
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> invL = 1e4;
 
-// diode TODO choose right type
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> vD = 0.7;
+// iout TODO choose right type
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> iout = 0.5;
+
+// capacitance TODO choose right type
+static const ap_fixed<17, 17, AP_TRN, AP_WRAP> invC = 330e-6;
 
 // MOS TODO choose right type
 static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rmos = 250e-3;
 
-// PWM period (1/f, with f = 50 kHz)
+// diode TODO choose right type
+static const ap_fixed<15, 15, AP_TRN, AP_WRAP> vD = 0.7;
+
+// PWM period (1/f, with f = 50 kHz) (note: this type is right)
 static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> T  = 2e-5;
 
 // duty cycle constraints
@@ -134,11 +136,5 @@ static const data_in IMAX = 2.5;
 //static data_mat Ad1[NX][NX] = { { 0, 0 }, { 0, 0 } };
 //static data_mat bd0[NX] = { 0, 0 };
 //static data_mat bd1[NX] = { 0, 0 };
-
-
-// FUNCTION DEFINITIONS
-
-void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_x par[NP], data_x ref[NREF]);
-
 
 #endif
