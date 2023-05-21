@@ -1,7 +1,7 @@
 #include "boostParams.h"
 #include "hls_math.h"
 
-void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_x par[NP], data_x ref[NREF]) {
+void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
 
 	// cost function computed in the current point
 	data_cost costFunction = 0;
@@ -12,21 +12,11 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_x par[N
 	// input voltage
 	data_x vIn = par[0];
 
-	// load resistance
-	data_x res = par[1];
+	// output current
+	data_x iout = par[0];
 
 	// voltage reference
 	data_x vOutRef = ref[0];
-
-	data_u dTmp = vIn / vOutRef;
-
-	// input reference
-	data_u dRef = 1 - dTmp;
-
-	data_x vTmp = vIn*res;
-
-	// current reference
-	data_x iLRef = vOutRef*vOutRef / vTmp;
 
 	// BOOST CONVERTER DYNAMICS (continuous time):
 	// x = [iL; vOut]
@@ -51,10 +41,10 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_x par[N
 	data_u dOff2;
 
 	// every iL_(min,k), for k = 0,...,HORP
-	data_x iLMin[HORP+1];
+	data_x iLMin[HORP + 1];
 
 	// every vOut_(max,k), for k = 0,...,HORP
-	data_x vOutMax[HORP+1];
+	data_x vOutMax[HORP + 1];
 
 	// every iL_(max,k), for k = 0,...,HORP-1
 	data_x iLMax[HORP];
@@ -68,144 +58,173 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_x par[N
 	// vOut_(avg,k), for k = for k = 1,...,HORP
 	data_x vOutAvg[HORP];
 
-	data_u dList[N];
-
-	data_u dErr;
-	data_x iErr;
-	data_x vErr;
-
-	data_mat Ad0_int[NX][NX];
-	data_mat Ad1_int[NX][NX];
-	data_mat bd0_int[NX];
-	data_mat bd1_int[NX];
-
-	data_mat A0T = -invC*T/res;
-	data_mat A0T2 = (A0T * A0T) >> 1;
-	data_mat A1T[NX][NX];
-	data_mat A1T2[NX][NX];
-	data_mat bT = vIn*T*invL;
-	data_mat A1bT;
-
-	A1T[0][0] = 0;
-	A1T[0][1] = -invL * T;
-	A1T[1][0] = invC * T;
-	A1T[1][1] = A0T;
-	A1T2[0][0] = (A1T[0][1]*A1T[1][0]) >> 1;
-	A1T2[0][1] = (A1T[0][1]*A1T[1][1]) >> 1;
-	A1T2[1][0] = (A1T[1][0]*A1T[1][1]) >> 1;
-	A1T2[1][1] = (A1T[0][1]*A1T[1][0] + A1T[1][1]*A1T[1][1]) >> 1;
-	A1bT = (A1T[1][0]*bT) >> 1;
-
-	Ad0_int[0][0] = 1;
+	data_u dList[N + 1];
+	dList[0] = lastD;
 
 	for (int i = 0; i < N; i++) {
-		#pragma HLS UNROLL
-		dList[i] = point[i];
+#pragma HLS UNROLL
+		dList[i + 1] = point[i];
 	}
+
+	data_x vErr;
+	data_u deltaU;
+
+	data_mat A0[NX][NX], Ad0[NX][NX];
+	data_mat A1[NX][NX], Ad1[NX][NX];
+	data_mat b0[NX], bd0[NX];
+	data_mat b1[NX], bd1[NX];
+
+	A0[NX][NX] = {0};
+	b0[1] = -iout / invC;
+
+	A1[1][0] = Rp / (invC * (Rs + Rp));
+	A1[1][1] = -1 / (invC * (Rs + Rp));
+	b1[1] = (vIn - vD - iout * (Rs + Rp)) / (C * (Rs + Rp));
+
+	// TODO choose right type
+	data_mat vL;
+	data_mat L;
 
 	// iL_(min,k) is the current measured current
 	iLMin[0] = x[0];
 
-	// iL_(min,k) is the current measured current
+	// vOut_(max,k) is the current measured voltage
 	vOutMax[0] = x[1];
 
-	// integrate the system along the control horizon
+	// NEW integrate the system along the control horizon
 	for (int i = 0; i < HORC; i++) {
-		#pragma HLS PIPELINE
+#pragma HLS PIPELINE
 
-		dOn = dList[i];
-		dOn2 = dOn*dOn;
+		dOn = dList[i + 1];
 		dOff = 1 - dOn;
-		dOff2 = 1 + dOn2 - (dOn << 1);
+
+		iLMax[i] = iLMin[i];
+		vOutMin[i] = vOutMax[i];
 
 		// discretize the system model
-		Ad0_int[1][1] = 1 + A0T*dOn + A0T2*dOn2;
-		bd0_int[0] = bT*dOn;
-		Ad1_int[0][0] = 1 + A1T2[0][0]*dOff2;
-		Ad1_int[0][1] = A1T[0][1]*dOff + A1T2[0][1]*dOff2;
-		Ad1_int[1][0] = A1T[1][0]*dOff + A1T2[1][0]*dOff2;
-		Ad1_int[1][1] = 1 + A1T[1][1]*dOff + A1T2[1][1]*dOff2;
-		bd1_int[0] = bT*dOff;
-		bd1_int[1] = A1bT*dOff2;
+		// ON phase
+		for (int j = 0; j < N_POINTS * dOn; j++) {
+			vL = vIn - Rs * iLMax[j];
+			L = Lnom; // TODO return right value (function of i - vL/Rp, Lparams)
 
-		// predict the system behavior
-		iLMax[i] = Ad0_int[0][0]*iLMin[i] + bd0_int[0];
-		vOutMin[i] = Ad0_int[1][1]*vOutMax[i];
-		iLMin[i+1] = Ad1_int[0][0]*iLMax[i] + Ad1_int[0][1]*vOutMin[i] + bd1_int[0];
-		vOutMax[i+1] = Ad1_int[1][0]*iLMax[i] + Ad1_int[1][1]*vOutMin[i] + bd1_int[1];
-		iLAvg[i] = ((iLMax[i] + iLMin[i+1]) >> 1);
-		vOutAvg[i] = ((vOutMin[i] + vOutMax[i+1]) >> 1);
+			// discretize the system model step by step
+			A0[0][0] = -Rp * (Rs + Rmos) / (L * (Rp + Rs + Rmos));
+			b0[0] = Rp * vIn / (L * (Rp + Rs + Rmos));
+			Ad0[0][0] = 1 + A0[0][0] * dOn * T / (N_POINTS * dOn);
+			bd0[0] = b0[0] * dOn * T / (N_POINTS * dOn);
+			bd0[0] = b0[1] * dOn * T / (N_POINTS * dOn);
 
-		// add cost terms for current prediction
-		iErr = iLAvg[i] - iLRef;
+			// predict system behavior
+			iLMax[i] = Ad0[0][0] * iLMin[i] + bd0[0];
+			vOutMin[i] = Ad0[1][1] * vOutMax[i];
+		}
+
+		iLMin[i + 1] = iLMax[i];
+		vOutMax[i + 1] = vOutMin[i];
+
+		// OFF phase
+		for (int j = 0; j < N_POINTS * dOff; j++) {
+			vL = vIn - vOutMin[i] - vD - Rs * iLMin[i];
+			L = Lnom; // TODO return right value (function of i - vL/Rp, Lparams)
+
+			// discretize the system model step by step
+			A1[0][0] = -Rs * Rp / L;
+			A1[0][1] = -Rp / L;
+			b1[0] = Rp * (vIn - vD) / L;
+			Ad1[0][0] = 1 + A1[0][0] * dOff * T / (N_POINTS * dOff);
+			Ad1[0][1] = A1[0][1] * dOff * T / (N_POINTS * dOff);
+			Ad1[1][0] = A1[1][0] * dOff * T / (N_POINTS * dOff);
+			Ad1[1][1] = 1 + A1[1][1] * dOff * T / (N_POINTS * dOff);
+			bd1[0] = b1[0] * dOff * T / (N_POINTS * dOff);
+			bd1[1] = b1[1] * dOff * T / (N_POINTS * dOff);
+
+			// predict the system behavior
+			iLMin[i + 1] = Ad1[0][0] * iLMax[i] + Ad1[0][1] * vOutMin[i] + bd1[0];
+			vOutMax[i + 1] = Ad1[1][0] * iLMax[i] + Ad1[1][1] * vOutMin[i] + bd1[1];
+		}
+
+		iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
+		vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
+
+		// add cost terms for current prediction and duty cycle
 		vErr = vOutAvg[i] - vOutRef;
-		dErr = dList[i] - dRef;
-		costFunction += iErr * iErr * Q[0][0];
 		costFunction += vErr * vErr * Q[1][1];
-		costFunction += dErr * dErr * R;
+		deltaU = dOn - dList[i];
+		costFunction += deltaU * deltaU * R;
 
-//		// add violation terms for current prediction
-//		if (iLMax[i] > IMAX) {
-//			violFunction += iLMax[i] - IMAX;
-//		}
-//		if (iLMin[i+1] < IMIN) {
-//			violFunction += IMIN - iLMin[i+1];
-//		}
-
+		// add violation terms for current prediction
+		if (iLMax[i] > IMAX)
+			violFunction += iLMax[i] - IMAX;
+		if (iLMin[i + 1] < IMIN)
+			violFunction += IMIN - iLMin[i + 1];
 	}
 
 	// if the prediction horizon is longer than the control horizon, use the
-	// last predicted control for the rest of the horizon --> the system
-	// matrices remain constants
+	// last predicted control for the rest of the horizon
+	dOn = dList[N];
+	dOff = 1 - dOn;
+
 	for (int i = HORC; i < HORP; i++) {
-		#pragma HLS PIPELINE
+#pragma HLS PIPELINE
 
-		// predict the system behavior
-		iLMax[i] = Ad0_int[0][0]*iLMin[i] + bd0_int[0];
-		vOutMin[i] = Ad0_int[1][1]*vOutMax[i];
-		iLMin[i+1] = Ad1_int[0][0]*iLMax[i] + Ad1_int[0][1]*vOutMin[i] + bd1_int[0];
-		vOutMax[i+1] = Ad1_int[1][0]*iLMax[i] + Ad1_int[1][1]*vOutMin[i] + bd1_int[1];
-		iLAvg[i] = ((iLMax[i] + iLMin[i+1]) >> 1);
-		vOutAvg[i] = ((vOutMin[i] + vOutMax[i+1]) >> 1);
+		iLMax[i] = iLMin[i];
+		vOutMin[i] = vOutMax[i];
 
-		// add cost terms for current prediction
-		iErr = iLAvg[i] - iLRef;
+		// discretize the system model
+		// ON phase
+		for (int j = 0; j < N_POINTS * dOn; j++) {
+			vL = vIn - Rs * iLMax[j];
+			L = Lnom; // TODO return right value (function of i - vL/Rp, Lparams)
+
+			// discretize the system model step by step
+			A0[0][0] = -Rp * (Rs + Rmos) / (L * (Rp + Rs + Rmos));
+			b0[0] = Rp * vIn / (L * (Rp + Rs + Rmos));
+			Ad0[0][0] = 1 + A0[0][0] * dOn * T / (N_POINTS * dOn);
+			bd0[0] = b0[0] * dOn * T / (N_POINTS * dOn);
+			bd0[0] = b0[1] * dOn * T / (N_POINTS * dOn);
+
+			// predict system behavior
+			iLMax[i] = Ad0[0][0] * iLMin[i] + bd0[0];
+			vOutMin[i] = Ad0[1][1] * vOutMax[i];
+		}
+
+		iLMin[i + 1] = iLMax[i];
+		vOutMax[i + 1] = vOutMin[i];
+
+		// OFF phase
+		for (int j = 0; j < N_POINTS * dOff; j++) {
+			vL = vIn - vOutMin[i] - vD - Rs * iLMin[i];
+			L = Lnom; // TODO return right value (function of i - vL/Rp, Lparams)
+
+			// discretize the system model step by step
+			A1[0][0] = -Rs * Rp / L;
+			A1[0][1] = -Rp / L;
+			b1[0] = Rp * (vIn - vD) / L;
+			Ad1[0][0] = 1 + A1[0][0] * dOff * T / (N_POINTS * dOff);
+			Ad1[0][1] = A1[0][1] * dOff * T / (N_POINTS * dOff);
+			Ad1[1][0] = A1[1][0] * dOff * T / (N_POINTS * dOff);
+			Ad1[1][1] = 1 + A1[1][1] * dOff * T / (N_POINTS * dOff);
+			bd1[0] = b1[0] * dOff * T / (N_POINTS * dOff);
+			bd1[1] = b1[1] * dOff * T / (N_POINTS * dOff);
+
+			// predict the system behavior
+			iLMin[i + 1] = Ad1[0][0] * iLMax[i] + Ad1[0][1] * vOutMin[i] + bd1[0];
+			vOutMax[i + 1] = Ad1[1][0] * iLMax[i] + Ad1[1][1] * vOutMin[i] + bd1[1];
+		}
+
+		iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
+		vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
+
+		// add cost terms for current prediction and duty cycle
 		vErr = vOutAvg[i] - vOutRef;
-		costFunction += iErr * iErr * Q[0][0];
 		costFunction += vErr * vErr * Q[1][1];
 
-//		// add violation terms for current prediction
-//		if (iLMax[i] > IMAX) {
-//			violFunction += iLMax[i] - IMAX;
-//		}
-//		if (iLMin[i+1] < IMIN) {
-//			violFunction += IMIN - iLMin[i+1];
-//		}
-
+		// add violation terms for current prediction
+		if (iLMax[i] > IMAX)
+			violFunction += iLMax[i] - IMAX;
+		if (iLMin[i + 1] < IMIN)
+			violFunction += IMIN - iLMin[i + 1];
 	}
-
-//	// predict the system behavior
-//	iLMax[HORP-1] = Ad0_int[0][0]*iLMin[HORP-1] + bd0_int[0];
-//	vOutMin[HORP-1] = Ad0_int[1][1]*vOutMax[HORP-1];
-//	iLMin[HORP] = Ad1_int[0][0]*iLMax[HORP-1] + Ad1_int[0][1]*vOutMin[HORP-1] + bd1_int[0];
-//	vOutMax[HORP] = Ad1_int[1][0]*iLMax[HORP-1] + Ad1_int[1][1]*vOutMin[HORP-1] + bd1_int[1];
-//	iLAvg[HORP-1] = ((iLMax[HORP-1] + iLMin[HORP]) >> 1);
-//	vOutAvg[HORP-1] = ((vOutMin[HORP-1] + vOutMax[HORP]) >> 1);
-//
-//	// add cost terms for current prediction
-//	iErr = iLAvg[HORP-1] - iLRef;
-//	vErr = vOutAvg[HORP-1] - vOutRef;
-//	costFunction += iErr * iErr * P00 + iErr * vErr * P01_10 + vErr * vErr * P11;
-//
-//	// add violation terms for current prediction
-//	if (iLMax[HORP-1] > IMAX) {
-//		violFunction += iLMax[HORP-1] - IMAX;
-//	}
-//	if (iLMin[HORP] < IMIN) {
-//		violFunction += IMIN - iLMin[HORP];
-//	}
-
-	costFunction += dErr * dErr * R * (HORP - HORC);
 
 	for (int i = 0; i < N; i++) {
 		if ((dList[i] < DMIN) || (dList[i] > DMAX)) {
