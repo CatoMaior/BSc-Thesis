@@ -6,14 +6,16 @@ int main() {
 	int fail = 0;
 
 	float x[NX] = { 0, 0 };
-	float par[NP] = { 10, 4 };
-	float ref[NREF] = { 14.2857 };
+	float par[NP] = { 3, 0.5 };
+	float ref[NREF] = { 5 };
 	float uOpt[NU];
 
 	data_in x_fxd[NX];
 	data_in par_fxd[NP];
 	data_in ref_fxd[NREF];
 	data_out uOpt_fxd[NU];
+	// TODO choose right type
+	data_u lastD_fxd = 0.5;
 
 	data_x zz;
 	zz.to_float();
@@ -116,7 +118,7 @@ int main() {
 			ref_fxd[j] = ref[j];
 		}
 
-		MPCwithMADS(x_fxd, par_fxd, ref_fxd, uOpt_fxd);
+		MPCwithMADS(x_fxd, lastD_fxd, par_fxd, ref_fxd, uOpt_fxd);
 
 		d = uOpt_fxd[0].to_float();
 		dList[i] = d;
@@ -178,7 +180,7 @@ int main() {
 //		}
 
 	}
-
+	
 	// scrivo sul file xSeq.dat la sequenza di stati ottenuta durante la simulazione
 	fp = fopen("xSeq.dat","w");
 	for (int i = 0; i < simStep * NX + NX; i++)
@@ -203,6 +205,8 @@ int main() {
 	}
 	fclose(fp);
 
+	lastD_fxd = uOpt_fxd[0];
+	
 	return fail;
 
 }

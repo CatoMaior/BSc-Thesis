@@ -39,7 +39,7 @@ void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x 
 
 		generatePollMatrix(optimum, frameIdx, meshIdx, pollMatrix);
 
-		progressiveBarrierPolling(initialCost, optimum, pollMatrix, frameIdx, x, par, ref);
+		progressiveBarrierPolling(initialCost, optimum, pollMatrix, frameIdx, x, lastD, par, ref);
 	}
 
 }

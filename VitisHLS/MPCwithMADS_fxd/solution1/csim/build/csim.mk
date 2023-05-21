@@ -17,7 +17,7 @@ __SIM_DDS__ = 1
 
 ObjDir = obj
 
-HLS_SOURCES = ../../../testMain.cpp ../../../MADS.cpp ../../../MPCwithMADS.cpp ../../../costFunction.cpp ../../../generatePollDirections.cpp ../../../generatePollMatrix.cpp ../../../progressiveBarrierPolling.cpp ../../../pseudoRand.cpp ../../../shiftOpt.cpp
+HLS_SOURCES = ../../../testMain.cpp ../../../shiftOpt.cpp ../../../pseudoRand.cpp ../../../progressiveBarrierPolling.cpp ../../../generatePollMatrix.cpp ../../../generatePollDirections.cpp ../../../costFunction.cpp ../../../MPCwithMADS.cpp ../../../MADS.cpp
 
 override TARGET := csim.exe
 
@@ -75,45 +75,15 @@ all: $(TARGET)
 
 $(ObjDir)/testMain.o: ../../../testMain.cpp $(ObjDir)/.dir
 	$(Echo) "   Compiling ../../../testMain.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/testMain.d
 
-$(ObjDir)/MADS.o: ../../../MADS.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../MADS.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/shiftOpt.o: ../../../shiftOpt.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../shiftOpt.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/MADS.d
-
-$(ObjDir)/MPCwithMADS.o: ../../../MPCwithMADS.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../MPCwithMADS.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/MPCwithMADS.d
-
-$(ObjDir)/costFunction.o: ../../../costFunction.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../costFunction.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/costFunction.d
-
-$(ObjDir)/generatePollDirections.o: ../../../generatePollDirections.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../generatePollDirections.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/generatePollDirections.d
-
-$(ObjDir)/generatePollMatrix.o: ../../../generatePollMatrix.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../generatePollMatrix.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/generatePollMatrix.d
-
-$(ObjDir)/progressiveBarrierPolling.o: ../../../progressiveBarrierPolling.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../progressiveBarrierPolling.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
-
--include $(ObjDir)/progressiveBarrierPolling.d
+-include $(ObjDir)/shiftOpt.d
 
 $(ObjDir)/pseudoRand.o: ../../../pseudoRand.cpp $(ObjDir)/.dir
 	$(Echo) "   Compiling ../../../pseudoRand.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
@@ -121,8 +91,38 @@ $(ObjDir)/pseudoRand.o: ../../../pseudoRand.cpp $(ObjDir)/.dir
 
 -include $(ObjDir)/pseudoRand.d
 
-$(ObjDir)/shiftOpt.o: ../../../shiftOpt.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../shiftOpt.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/progressiveBarrierPolling.o: ../../../progressiveBarrierPolling.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../progressiveBarrierPolling.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/shiftOpt.d
+-include $(ObjDir)/progressiveBarrierPolling.d
+
+$(ObjDir)/generatePollMatrix.o: ../../../generatePollMatrix.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../generatePollMatrix.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/generatePollMatrix.d
+
+$(ObjDir)/generatePollDirections.o: ../../../generatePollDirections.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../generatePollDirections.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/generatePollDirections.d
+
+$(ObjDir)/costFunction.o: ../../../costFunction.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../costFunction.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/costFunction.d
+
+$(ObjDir)/MPCwithMADS.o: ../../../MPCwithMADS.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../MPCwithMADS.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/MPCwithMADS.d
+
+$(ObjDir)/MADS.o: ../../../MADS.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../MADS.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/MADS.d

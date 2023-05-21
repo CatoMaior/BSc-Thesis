@@ -75,7 +75,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 	data_mat b1[NX], bd1[NX];
 
 	A0[NX][NX] = {0};
-	b0[1] = -iout / invC;
+	b0[1] = -iout / invC; // ERROR
 
 	A1[1][0] = Rp / (invC * (Rs + Rp));
 	A1[1][1] = -1 / (invC * (Rs + Rp));
