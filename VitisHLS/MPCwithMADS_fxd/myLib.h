@@ -6,7 +6,8 @@
 
 void MPCwithMADS(data_in x[NX], data_in par[NP], data_in ref[NREF], data_out uOpt[NU]);
 void shiftOpt(data_u optimum[N]);
-void MADS(data_u optimum[N], data_x x[NX], data_x par[NP], data_x ref[NREF]);
+void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]);
+void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]);
 void generatePollMatrix(data_u currentPoint[N], data_meshExp frameSize[N], data_meshExp meshSize[N], data_u pollMatrix[N][2 * N]);
 void generatePollDirections(data_rand randomVector[N], data_meshExp frameSize[N], data_meshExp meshSize[N], data_dir directions[N][2*N]);
 void generateHouseholderMatrix(data_rand v[N], data_rand H[N][N]);
