@@ -1,6 +1,6 @@
 #include "myLib.h"
 
-void MADS(data_u optimum[N], data_x x[NX], data_x par[NP], data_x ref[NREF]) {
+void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
 
 	// initial predefined frame size
 	data_meshExp frameIdx[N];
@@ -19,7 +19,9 @@ void MADS(data_u optimum[N], data_x x[NX], data_x par[NP], data_x ref[NREF]) {
 	}
 
 	// compute the cost function and the constraints violation in the initial point
-	costFunction(initialCost, optimum, x, par, ref);
+	costFunction(initialCost, optimum, x, lastD, par, ref);
+
+	// TODO restart here after updating costFunction
 
 	// MADS algo iterates K times
 	for (int i = 0; i < K; i++) {

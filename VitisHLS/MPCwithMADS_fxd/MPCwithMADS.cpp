@@ -1,6 +1,6 @@
 #include "myLib.h"
 
-void MPCwithMADS(data_in x[NX], data_in par[NP], data_in ref[NREF], data_out uOpt[NU]) {
+void MPCwithMADS(data_in x[NX], data_u lastD, data_in par[NP], data_in ref[NREF], data_out uOpt[NU]) {
 #pragma HLS ARRAY_PARTITION variable=uOpt dim=1 complete
 #pragma HLS ARRAY_PARTITION variable=par dim=1 complete
 #pragma HLS ARRAY_PARTITION variable=ref dim=1 complete
@@ -37,11 +37,12 @@ void MPCwithMADS(data_in x[NX], data_in par[NP], data_in ref[NREF], data_out uOp
 		for (int i = 0; i < N; i++) {
 			optimum[i] = startingPoint[i];
 		}
+		lastD = optimum[0];
 		firstCall = false;
 	}
 
 	// run MADS algorithm to solve the optimization problem
-	MADS(optimum, x_int, par_int, ref_int);
+	MADS(optimum, x_int, lastD, par_int, ref_int);
 
 	// select the first NU elements of the optimum as the current input
 	for (int i = 0; i < NU; i++) {
