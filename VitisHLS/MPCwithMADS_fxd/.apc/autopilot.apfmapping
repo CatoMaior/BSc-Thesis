@@ -15,5 +15,8 @@
   </source>
   <testbench>
     <originFiles name="testMain.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\testMain.cpp"/>
+    <originFiles name="newTest.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\newTest.cpp"/>
+    <originFiles name="oldTest.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\oldTest.cpp"/>
+    <originFiles name="tests.h" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\tests.h"/>
   </testbench>
 </autopilotfilemapping:AutoPilotFileMapping>

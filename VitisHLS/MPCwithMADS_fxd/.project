@@ -37,11 +37,6 @@
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/.apc/.tb</location>
 		</link>
 		<link>
-			<name>.reference/hls_math.h</name>
-			<type>1</type>
-			<location>D:/Xilinx/Vitis_HLS/2022.2/include/hls_math.h</location>
-		</link>
-		<link>
 			<name>solution1/constraints</name>
 			<type>2</type>
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/solution1/.tcls</location>
@@ -102,9 +97,24 @@
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/varL.cpp</location>
 		</link>
 		<link>
+			<name>testbench/newTest.cpp</name>
+			<type>1</type>
+			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/newTest.cpp</location>
+		</link>
+		<link>
+			<name>testbench/oldTest.cpp</name>
+			<type>1</type>
+			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/oldTest.cpp</location>
+		</link>
+		<link>
 			<name>testbench/testMain.cpp</name>
 			<type>1</type>
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/testMain.cpp</location>
+		</link>
+		<link>
+			<name>testbench/tests.h</name>
+			<type>1</type>
+			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/tests.h</location>
 		</link>
 		<link>
 			<name>solution1/constraints/.xml.directive</name>
