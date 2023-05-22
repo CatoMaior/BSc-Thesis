@@ -137,4 +137,10 @@ static const data_in IMAX = 2.5;
 //static data_mat bd0[NX] = { 0, 0 };
 //static data_mat bd1[NX] = { 0, 0 };
 
+
+// OTHER CONSTANTS
+
+// pi value TODO choose right type
+static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> pi = M_PI;
+
 #endif

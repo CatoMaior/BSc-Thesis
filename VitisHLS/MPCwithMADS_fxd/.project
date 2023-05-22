@@ -37,6 +37,11 @@
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/.apc/.tb</location>
 		</link>
 		<link>
+			<name>.reference/hls_math.h</name>
+			<type>1</type>
+			<location>D:/Xilinx/Vitis_HLS/2022.2/include/hls_math.h</location>
+		</link>
+		<link>
 			<name>solution1/constraints</name>
 			<type>2</type>
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/solution1/.tcls</location>
@@ -90,6 +95,11 @@
 			<name>source/shiftOpt.cpp</name>
 			<type>1</type>
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/shiftOpt.cpp</location>
+		</link>
+		<link>
+			<name>source/varL.cpp</name>
+			<type>1</type>
+			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/varL.cpp</location>
 		</link>
 		<link>
 			<name>testbench/testMain.cpp</name>

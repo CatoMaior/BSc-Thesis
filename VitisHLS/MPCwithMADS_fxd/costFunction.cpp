@@ -1,4 +1,5 @@
 #include "boostParams.h"
+#include "myLib.h"
 #include "hls_math.h"
 
 void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
@@ -105,7 +106,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 		// ON phase
 		for (int j = 0; j < N_POINTS * dOn; j++) {
 			vL = vIn - Rs * iLMax[j];
-			L = Lnom; // TODO return right value (function of i - vL/Rp, Lparams)
+			L = varL(iLMax[i] - vL / Rp);
 
 			// discretize the system model step by step
 			A0[0][0] = -Rp * (Rs + Rmos) / (L * (Rp + Rs + Rmos));
@@ -125,7 +126,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 		// OFF phase
 		for (int j = 0; j < N_POINTS * dOff; j++) {
 			vL = vIn - vOutMin[i] - vD - Rs * iLMin[i];
-			L = Lnom; // TODO return right value (function of i - vL/Rp, Lparams)
+			L = varL(iLMin[i + 1] - vL / Rp);
 
 			// discretize the system model step by step
 			A1[0][0] = -Rs * Rp / L;
@@ -174,7 +175,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 		// ON phase
 		for (int j = 0; j < N_POINTS * dOn; j++) {
 			vL = vIn - Rs * iLMax[j];
-			L = Lnom; // TODO return right value (function of i - vL/Rp, Lparams)
+			L = varL(iLMax[i] - vL / Rp);
 
 			// discretize the system model step by step
 			A0[0][0] = -Rp * (Rs + Rmos) / (L * (Rp + Rs + Rmos));
@@ -194,7 +195,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 		// OFF phase
 		for (int j = 0; j < N_POINTS * dOff; j++) {
 			vL = vIn - vOutMin[i] - vD - Rs * iLMin[i];
-			L = Lnom; // TODO return right value (function of i - vL/Rp, Lparams)
+			L = varL(iLMin[i + 1] - vL / Rp);
 
 			// discretize the system model step by step
 			A1[0][0] = -Rs * Rp / L;
