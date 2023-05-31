@@ -17,7 +17,7 @@ __SIM_DDS__ = 1
 
 ObjDir = obj
 
-HLS_SOURCES = ../../../testMain.cpp ../../../shiftOpt.cpp ../../../pseudoRand.cpp ../../../progressiveBarrierPolling.cpp ../../../generatePollMatrix.cpp ../../../generatePollDirections.cpp ../../../costFunction.cpp ../../../MPCwithMADS.cpp ../../../MADS.cpp
+HLS_SOURCES = ../../../testMain.cpp ../../../oldTest.cpp ../../../newTest.cpp ../../../varL.cpp ../../../shiftOpt.cpp ../../../pseudoRand.cpp ../../../progressiveBarrierPolling.cpp ../../../generatePollMatrix.cpp ../../../generatePollDirections.cpp ../../../costFunction.cpp ../../../MPCwithMADS.cpp ../../../MADS.cpp
 
 override TARGET := csim.exe
 
@@ -75,9 +75,27 @@ all: $(TARGET)
 
 $(ObjDir)/testMain.o: ../../../testMain.cpp $(ObjDir)/.dir
 	$(Echo) "   Compiling ../../../testMain.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
-	$(Verb)  $(CC) ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/testMain.d
+
+$(ObjDir)/oldTest.o: ../../../oldTest.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../oldTest.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/oldTest.d
+
+$(ObjDir)/newTest.o: ../../../newTest.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../newTest.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/newTest.d
+
+$(ObjDir)/varL.o: ../../../varL.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../varL.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+	$(Verb)  $(CC) ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
+
+-include $(ObjDir)/varL.d
 
 $(ObjDir)/shiftOpt.o: ../../../shiftOpt.cpp $(ObjDir)/.dir
 	$(Echo) "   Compiling ../../../shiftOpt.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)

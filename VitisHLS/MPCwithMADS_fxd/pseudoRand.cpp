@@ -1,5 +1,5 @@
+#include <math.h>
 #include "myLib.h"
-#include "math.h"
 
 void pseudoRand(data_rand randomVector[N]) {
 

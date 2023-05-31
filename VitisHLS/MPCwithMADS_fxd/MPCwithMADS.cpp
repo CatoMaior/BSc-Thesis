@@ -5,6 +5,7 @@ void MPCwithMADS(data_in x[NX], data_u lastD, data_in par[NP], data_in ref[NREF]
 #pragma HLS ARRAY_PARTITION variable=par dim=1 complete
 #pragma HLS ARRAY_PARTITION variable=ref dim=1 complete
 #pragma HLS ARRAY_PARTITION variable=x dim=1 complete
+// TODO add pragma for lastD?
 
 	// internal copies of input
 	data_x x_int[NX];

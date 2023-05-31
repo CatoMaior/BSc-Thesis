@@ -2,7 +2,7 @@
 
 int main() {
 
-	return oldTest();
-	// return newTest();
+	// return oldTest();
+	return newTest();
 
 }

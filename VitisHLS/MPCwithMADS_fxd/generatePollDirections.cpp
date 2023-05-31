@@ -1,5 +1,5 @@
 #include "myLib.h"
-#include "hls_math.h"
+#include <hls_math.h>
 
 void generatePollDirections(data_rand randomVector[N], data_meshExp frameIdx[N], data_meshExp meshIdx[N], data_dir directions[N][2*N]) {
 

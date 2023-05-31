@@ -1,8 +1,7 @@
 #include "myLib.h"
-#include "math.h"
+#include <math.h>
 
-void generatePollMatrix(data_u currentPoint[N], data_meshExp frameIdx[N], data_meshExp meshIdx[N], data_u pollMatrix[N][2 * N])
-{
+void generatePollMatrix(data_u currentPoint[N], data_meshExp frameIdx[N], data_meshExp meshIdx[N], data_u pollMatrix[N][2 * N]) {
 	// internal copy of the current point
 	data_u currentPoint_int[N];
 
@@ -40,5 +39,4 @@ void generatePollMatrix(data_u currentPoint[N], data_meshExp frameIdx[N], data_m
 			pollMatrix[i][j] = currentPoint_int[i] + (mesh[i] * directions[i][j]);
 		}
 	}
-
 }
