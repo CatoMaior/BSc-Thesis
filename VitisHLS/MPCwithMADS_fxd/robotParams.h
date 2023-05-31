@@ -6,7 +6,7 @@
 // DATA TYPES:
 
 // library for fixed point number representation
-#include <ap_fixed.h>
+#include "ap_fixed.h"
 
 //typedef float data_in;
 //typedef float data_out;

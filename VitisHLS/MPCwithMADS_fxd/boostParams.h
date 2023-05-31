@@ -6,7 +6,7 @@
 // DATA TYPES:
 
 // library for fixed point number representation
-#include <ap_fixed.h>
+#include "ap_fixed.h"
 
 typedef ap_fixed<12, 7, AP_TRN, AP_WRAP> data_in;
 typedef ap_fixed<12, 2, AP_TRN, AP_WRAP> data_out;

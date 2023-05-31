@@ -7,6 +7,8 @@
       <mgLog/>
       <packageLog/>
       <csimLog>
+        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T14:15:24.541+0200"/>
+        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T13:49:53.513+0200"/>
         <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:50:01.573+0200"/>
         <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:41:59.589+0200"/>
         <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:39:53.652+0200"/>

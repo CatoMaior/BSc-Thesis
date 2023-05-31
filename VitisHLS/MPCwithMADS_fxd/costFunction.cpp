@@ -1,6 +1,6 @@
 #include "boostParams.h"
 #include "myLib.h"
-#include <hls_math.h>
+#include "hls_math.h"
 
 void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
 
