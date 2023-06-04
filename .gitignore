@@ -9,3 +9,7 @@ slprj
 simResult*
 .vscode
 VitisHLS/MPCwithMADS_fxd/MPCwithMADS_fxd.code-workspace
+*.bk
+csim.exe
+test
+*.dat
