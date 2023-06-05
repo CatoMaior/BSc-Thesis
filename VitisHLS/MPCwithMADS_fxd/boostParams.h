@@ -1,23 +1,37 @@
 #ifndef _BOOSTPARAMS_HPP_
 #define _BOOSTPARAMS_HPP_
 
+#include <math.h>
+
 // PARAMETERS AND FUNCTIONS DECLARED IN THIS HEADER DEPEND ON THE APPLICATION
 
 // DATA TYPES:
 
 // library for fixed point number representation
-#include "ap_fixed.h"
+//#include "ap_fixed.h"
 
-typedef ap_fixed<12, 7, AP_TRN, AP_WRAP> data_in;
-typedef ap_fixed<12, 2, AP_TRN, AP_WRAP> data_out;
-typedef ap_fixed<18, 7, AP_TRN, AP_WRAP> data_x;
-typedef ap_fixed<18, 2, AP_TRN, AP_WRAP> data_u;
-typedef ap_ufixed<36, 12, AP_TRN, AP_WRAP> data_meshSize;
-typedef ap_int<6> data_meshExp;
-typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_rand;
-typedef ap_ufixed<32, 9, AP_TRN, AP_WRAP> data_cost;
-typedef ap_int<12> data_dir;
-typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
+// TODO switch to fxd
+// typedef ap_fixed<12, 7, AP_TRN, AP_WRAP> data_in;
+// typedef ap_fixed<12, 2, AP_TRN, AP_WRAP> data_out;
+// typedef ap_fixed<18, 7, AP_TRN, AP_WRAP> data_x;
+// typedef ap_fixed<18, 2, AP_TRN, AP_WRAP> data_u;
+// typedef ap_ufixed<36, 12, AP_TRN, AP_WRAP> data_meshSize;
+// typedef ap_int<6> data_meshExp;
+// typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_rand;
+// typedef ap_ufixed<32, 9, AP_TRN, AP_WRAP> data_cost;
+// typedef ap_int<12> data_dir;
+// typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
+
+typedef float data_in;
+typedef float data_out;
+typedef float data_x;
+typedef float data_u;
+typedef float data_meshSize;
+typedef float data_meshExp;
+typedef float data_rand;
+typedef float data_cost;
+typedef float data_dir;
+typedef float data_mat;
 
 
 // MPC PARAMETERS:
@@ -48,14 +62,17 @@ typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
 #define N 2
 
 #define C 1
-static const ap_ufixed<1, 0, AP_TRN, AP_WRAP> expC = 0.5; //2^-c
+// TODO switch to fxd
+// static const ap_ufixed<1, 0, AP_TRN, AP_WRAP> expC = 0.5; //2^-c
+static const float expC = 0.5; // 2^-c
 
-// MPC state weights
-static const ap_ufixed<3, 3, AP_TRN, AP_WRAP> Q[NX][NX] = { { 0, 0 }, { 0, 5 } };
+// MPC state weights TODO switch to fxd
+// static const ap_ufixed<3, 3, AP_TRN, AP_WRAP> Q[NX][NX] = { { 0, 0 }, { 0, 5 } };
+static const float Q[NX][NX] = {{0, 0}, {0, 5}};
 
-// MPC input weight
-static const ap_ufixed<13, 0, AP_TRN, AP_WRAP> R = 1;
-
+// MPC input weight TODO switch to fxd
+// static const ap_ufixed<13, 0, AP_TRN, AP_WRAP> R = 1;
+static const float R = 1;
 
 // MADS PARAMETERS:
 
@@ -80,31 +97,47 @@ static const data_u startingPoint[N] = { 0.5, 0.5 };
 
 // BOOST CONVERTER PARAMETERS:
 
-// inductance TODO choose right type for every entry
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lnom = 35.9848e-6;
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lsat = 0.5340e-6;
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> sigmaL = 1.1704;
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> IL = 2.0973;
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rs = 0.0462;
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rp = 1.7722e3;
+// inductance TODO switch to fxd for every entry
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lnom = 35.9848e-6;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lsat = 0.5340e-6;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> sigmaL = 1.1704;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> IL = 2.0973;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rs = 0.0462;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rp = 1.7722e3;
+
+static const float Lnom = 35.9848e-6;
+static const float Lsat = 0.5340e-6;
+static const float sigmaL = 1.1704;
+static const float IL = 2.0973;
+static const float Rs = 0.0462;
+static const float Rp = 1.7722e3;
+
 
 // TODO delete after updating everything
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> invL = 1e4;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> invL = 1e4;
 
-// iout TODO choose right type
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> iout = 0.5;
+// iout TODO switch to fxd
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> iout = 0.5;
+static const float iout = 0.5;
 
-// capacitance TODO choose right type
-static const ap_fixed<17, 17, AP_TRN, AP_WRAP> invC = 330e-6;
+// iout TODO switch to fxd (choose right type)
+static const float vin = 3;
 
-// MOS TODO choose right type
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rmos = 250e-3;
+// capacitance TODO switch to fxd
+// static const ap_fixed<17, 17, AP_TRN, AP_WRAP> invC = 330e-6;
+static const float invC = 330e-6;
 
-// diode TODO choose right type
-static const ap_fixed<15, 15, AP_TRN, AP_WRAP> vD = 0.7;
+// MOS TODO switch to fxd
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rmos = 250e-3;
+static const float Rmos = 250e-3;
 
-// PWM period (1/f, with f = 50 kHz) (note: this type is right)
-static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> T  = 2e-5;
+// diode TODO switch to fxd
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> vD = 0.7;
+static const float vD = 0.7;
+
+// PWM period (1/f, with f = 50 kHz) (note: this type is right) TODO switch to fxd
+// static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> T  = 2e-5;
+static const float T = 2e-5;
 
 // duty cycle constraints
 static const data_out DMIN = 0.2;
@@ -140,7 +173,8 @@ static const data_in IMAX = 2.5;
 
 // OTHER CONSTANTS
 
-// pi value TODO choose right type
-static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> pi = M_PI;
+// pi value TODO switch to fxd
+// static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> pi = M_PI;
+static const float pi = M_PI;
 
 #endif

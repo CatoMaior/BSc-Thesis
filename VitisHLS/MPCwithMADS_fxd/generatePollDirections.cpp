@@ -1,5 +1,6 @@
+#include <math.h>
 #include "myLib.h"
-#include "hls_math.h"
+// //#include "hls_math.h" TODO reiclude
 
 void generatePollDirections(data_rand randomVector[N], data_meshExp frameIdx[N], data_meshExp meshIdx[N], data_dir directions[N][2*N]) {
 
@@ -18,7 +19,8 @@ void generatePollDirections(data_rand randomVector[N], data_meshExp frameIdx[N],
 	for (int i = 0; i < N; i++) {
 		frameMeshDiff[i] = frameIdx[i] - meshIdx[i] + C;
 		mesh[i] = 1;
-		mesh[i] = mesh[i] << frameMeshDiff[i];
+		// mesh[i] = mesh[i] << frameMeshDiff[i]; TODO restore shift
+		mesh[i] = mesh[i] * pow(2, frameMeshDiff[i]);
 	}
 
 	// generate Householder matrix starting with a random vector
@@ -32,7 +34,8 @@ void generatePollDirections(data_rand randomVector[N], data_meshExp frameIdx[N],
 			} else if (H[i][j] < -expC) {
 				H[i][j] = -expC;
 			}
-			B[i][j] = hls::round(mesh[i] * H[i][j]);
+			// B[i][j] = hls::round(mesh[i] * H[i][j]); // TODO restore round
+			B[i][j] = round(mesh[i] * H[i][j]);
 		}
 	}
 	for (int i = 0; i < N; i++) {

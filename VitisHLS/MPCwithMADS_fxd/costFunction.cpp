@@ -1,6 +1,6 @@
 #include "boostParams.h"
+//#include "hls_math.h"
 #include "myLib.h"
-#include "hls_math.h"
 
 void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
 
@@ -63,7 +63,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 	dList[0] = lastD;
 
 	for (int i = 0; i < N; i++) {
-#pragma HLS UNROLL
+//#pragma HLS UNROLL
 		dList[i + 1] = point[i];
 	}
 
@@ -80,7 +80,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 
 	A1[1][0] = Rp / (invC * (Rs + Rp));
 	A1[1][1] = -1 / (invC * (Rs + Rp));
-	b1[1] = (vIn - vD - iout * (Rs + Rp)) / (C * (Rs + Rp));
+	b1[1] = (vIn - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
 
 	// TODO choose right type
 	data_mat vL;
@@ -94,7 +94,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 
 	// NEW integrate the system along the control horizon
 	for (int i = 0; i < HORC; i++) {
-#pragma HLS PIPELINE
+//#pragma HLS PIPELINE
 
 		dOn = dList[i + 1];
 		dOff = 1 - dOn;
@@ -102,36 +102,50 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 		iLMax[i] = iLMin[i];
 		vOutMin[i] = vOutMax[i];
 
-		// discretize the system model
 		// ON phase
+		// setting constant matrix entries
+		A0[0][1] = 0;
+		A0[1][0] = 0;
+		A0[1][1] = 0;
+		b0[1] = -iout / invC;
+		Ad0[0][1] = 0;
+		Ad0[1][0] = 0;
+		Ad0[1][1] = 1;
 		for (int j = 0; j < N_POINTS * dOn; j++) {
-			vL = vIn - Rs * iLMax[j];
+			vL = vIn - Rs * iLMax[i];
 			L = varL(iLMax[i] - vL / Rp);
 
-			// discretize the system model step by step
-			A0[0][0] = -Rp * (Rs + Rmos) / (L * (Rp + Rs + Rmos));
-			b0[0] = Rp * vIn / (L * (Rp + Rs + Rmos));
-			Ad0[0][0] = 1 + A0[0][0] * dOn * T / (N_POINTS * dOn);
-			bd0[0] = b0[0] * dOn * T / (N_POINTS * dOn);
-			bd0[0] = b0[1] * dOn * T / (N_POINTS * dOn);
+			// other Af entries already set to their constant values
+			A0[0][0] = (-Rp * (Rs + Rmos)) / (L * (Rp + Rs + Rmos));
+			// other b0 entry already set to their constant value
+			b0[0] = Rp * par[0] / (L * (Rp + Rs + Rmos));
+			// other Ad0 entries already set to their constant values
+			Ad0[0][0] = 1 + A0[0][0] * T / N_POINTS;
+			bd0[0] = b0[0] * T / N_POINTS;
+			bd0[1] = b0[1] * T / N_POINTS;
 
 			// predict system behavior
-			iLMax[i] = Ad0[0][0] * iLMin[i] + bd0[0];
-			vOutMin[i] = Ad0[1][1] * vOutMax[i];
+			iLMax[i] = Ad0[0][0] * iLMax[i] + bd0[0];
+			vOutMin[i] = Ad0[1][1] * vOutMin[i] + bd0[1];
 		}
 
 		iLMin[i + 1] = iLMax[i];
 		vOutMax[i + 1] = vOutMin[i];
 
 		// OFF phase
+		// setting constant matrix entries
+		A1[1][0] = Rp / (invC * (Rs + Rp));
+		A1[1][1] = -1 / (invC * (Rs + Rp));
+		b1[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
 		for (int j = 0; j < N_POINTS * dOff; j++) {
 			vL = vIn - vOutMin[i] - vD - Rs * iLMin[i];
 			L = varL(iLMin[i + 1] - vL / Rp);
 
-			// discretize the system model step by step
-			A1[0][0] = -Rs * Rp / L;
-			A1[0][1] = -Rp / L;
-			b1[0] = Rp * (vIn - vD) / L;
+			// other A1 entries already set to their constant values
+			A1[0][0] = (-Rs * Rp) / (L * (Rs + Rp));
+			A1[0][1] = -Rp / (L * (Rs + Rp));
+			// other bf entry already set to their constant value
+			b1[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
 			Ad1[0][0] = 1 + A1[0][0] * dOff * T / (N_POINTS * dOff);
 			Ad1[0][1] = A1[0][1] * dOff * T / (N_POINTS * dOff);
 			Ad1[1][0] = A1[1][0] * dOff * T / (N_POINTS * dOff);
@@ -140,12 +154,14 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 			bd1[1] = b1[1] * dOff * T / (N_POINTS * dOff);
 
 			// predict the system behavior
-			iLMin[i + 1] = Ad1[0][0] * iLMax[i] + Ad1[0][1] * vOutMin[i] + bd1[0];
-			vOutMax[i + 1] = Ad1[1][0] * iLMax[i] + Ad1[1][1] * vOutMin[i] + bd1[1];
+			iLMin[i + 1] = Ad1[0][0] * iLMin[i] + Ad1[0][1] * vOutMax[i] + bd1[0];
+			vOutMax[i + 1] = Ad1[1][0] * iLMin[i] + Ad1[1][1] * vOutMax[i] + bd1[1];
 		}
 
-		iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
-		vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
+		// iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
+		iLAvg[i] = (iLMax[i] + iLMin[i + 1]) / 2;
+		// vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
+		vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) / 2;
 
 		// add cost terms for current prediction and duty cycle
 		vErr = vOutAvg[i] - vOutRef;
@@ -166,55 +182,72 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 	dOff = 1 - dOn;
 
 	for (int i = HORC; i < HORP; i++) {
-#pragma HLS PIPELINE
+//#pragma HLS PIPELINE
 
 		iLMax[i] = iLMin[i];
 		vOutMin[i] = vOutMax[i];
 
-		// discretize the system model
 		// ON phase
+		// setting constant matrix entries
+		A0[0][1] = 0;
+		A0[1][0] = 0;
+		A0[1][1] = 0;
+		b0[1] = -iout / invC;
+		Ad0[0][1] = 0;
+		Ad0[1][0] = 0;
+		Ad0[1][1] = 1;
 		for (int j = 0; j < N_POINTS * dOn; j++) {
-			vL = vIn - Rs * iLMax[j];
+			vL = vIn - Rs * iLMax[i];
 			L = varL(iLMax[i] - vL / Rp);
 
-			// discretize the system model step by step
-			A0[0][0] = -Rp * (Rs + Rmos) / (L * (Rp + Rs + Rmos));
-			b0[0] = Rp * vIn / (L * (Rp + Rs + Rmos));
-			Ad0[0][0] = 1 + A0[0][0] * dOn * T / (N_POINTS * dOn);
-			bd0[0] = b0[0] * dOn * T / (N_POINTS * dOn);
-			bd0[0] = b0[1] * dOn * T / (N_POINTS * dOn);
+			// other Af entries already set to their constant values
+			A0[0][0] = (-Rp * (Rs + Rmos)) / (L * (Rp + Rs + Rmos));
+			// other b0 entry already set to their constant value
+			b0[0] = Rp * par[0] / (L * (Rp + Rs + Rmos));
+			// other Ad0 entries already set to their constant values
+			Ad0[0][0] = 1 + A0[0][0] * T / N_POINTS;
+			bd0[0] = b0[0] * T / N_POINTS;
+			bd0[1] = b0[1] * T / N_POINTS;
 
 			// predict system behavior
-			iLMax[i] = Ad0[0][0] * iLMin[i] + bd0[0];
-			vOutMin[i] = Ad0[1][1] * vOutMax[i];
+			iLMax[i] = Ad0[0][0] * iLMax[i] + bd0[0];
+			vOutMin[i] = Ad0[1][1] * vOutMin[i] + bd0[1];
 		}
 
 		iLMin[i + 1] = iLMax[i];
 		vOutMax[i + 1] = vOutMin[i];
 
 		// OFF phase
+		// setting constant matrix entries
+		A1[1][0] = Rp / (invC * (Rs + Rp));
+		A1[1][1] = -1 / (invC * (Rs + Rp));
+		b1[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
 		for (int j = 0; j < N_POINTS * dOff; j++) {
 			vL = vIn - vOutMin[i] - vD - Rs * iLMin[i];
 			L = varL(iLMin[i + 1] - vL / Rp);
 
-			// discretize the system model step by step
-			A1[0][0] = -Rs * Rp / L;
-			A1[0][1] = -Rp / L;
-			b1[0] = Rp * (vIn - vD) / L;
-			Ad1[0][0] = 1 + A1[0][0] * dOff * T / (N_POINTS * dOff);
-			Ad1[0][1] = A1[0][1] * dOff * T / (N_POINTS * dOff);
-			Ad1[1][0] = A1[1][0] * dOff * T / (N_POINTS * dOff);
-			Ad1[1][1] = 1 + A1[1][1] * dOff * T / (N_POINTS * dOff);
-			bd1[0] = b1[0] * dOff * T / (N_POINTS * dOff);
-			bd1[1] = b1[1] * dOff * T / (N_POINTS * dOff);
+			// other A1 entries already set to their constant values
+			A1[0][0] = (-Rs * Rp) / (L * (Rs + Rp));
+			A1[0][1] = -Rp / (L * (Rs + Rp));
+			// other bf entry already set to their constant value
+			b1[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
+			Ad1[0][0] = 1 + A1[0][0] * T / N_POINTS;
+			Ad1[0][1] = A1[0][1] * T / N_POINTS;
+			Ad1[1][0] = A1[1][0] * T / N_POINTS;
+			Ad1[1][1] = 1 + A1[1][1] * T / N_POINTS;
+			bd1[0] = b1[0] * T / N_POINTS;
+			bd1[1] = b1[1] * T / N_POINTS;
 
 			// predict the system behavior
-			iLMin[i + 1] = Ad1[0][0] * iLMax[i] + Ad1[0][1] * vOutMin[i] + bd1[0];
-			vOutMax[i + 1] = Ad1[1][0] * iLMax[i] + Ad1[1][1] * vOutMin[i] + bd1[1];
+			iLMin[i + 1] = Ad1[0][0] * iLMin[i] + Ad1[0][1] * vOutMax[i] + bd1[0];
+			vOutMax[i + 1] = Ad1[1][0] * iLMin[i] + Ad1[1][1] * vOutMax[i] + bd1[1];
 		}
 
-		iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
-		vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
+		// TODO switch to fxd calculation
+		// iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
+		// vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
+		iLAvg[i] = (iLMax[i] + iLMin[i + 1]) / 2;
+		vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) / 2;
 
 		// add cost terms for current prediction and duty cycle
 		vErr = vOutAvg[i] - vOutRef;
@@ -236,5 +269,4 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 
 	cost[0] = costFunction;
 	cost[1] = violFunction;
-
 }

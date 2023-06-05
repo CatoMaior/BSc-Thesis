@@ -1,7 +1,8 @@
-#include "hls_math.h"
+// //#include "hls_math.h"
 #include "boostParams.h"
+#include "math.h"
 
-using namespace hls; // TODO compile errors here
+// using namespace hls; // TODO compile errors here
 
 // TODO choose right type
 data_mat varL(data_mat i) {

@@ -1,3 +1,4 @@
+/*
 #include <math.h>
 #include "myLib.h"
 
@@ -205,3 +206,4 @@ int oldTest() {
 
 	return fail;
 }
+*/

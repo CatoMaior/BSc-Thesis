@@ -1,41 +1,41 @@
 INFO: [HLS 200-10] Running 'D:/Xilinx/Vitis_HLS/2022.2/bin/unwrapped/win64.o/vitis_hls.exe'
-INFO: [HLS 200-10] For user 'Catomaior' on host 'desktop-7mmbcf8' (Windows NT_amd64 version 6.2) on Wed May 31 14:13:43 +0200 2023
+INFO: [HLS 200-10] For user 'Catomaior' on host 'desktop-7mmbcf8' (Windows NT_amd64 version 6.2) on Wed May 31 15:49:43 +0200 2023
 INFO: [HLS 200-10] In directory 'Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS'
 Sourcing Tcl script 'Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/solution1/csim.tcl'
 INFO: [HLS 200-1510] Running: source Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/solution1/csim.tcl
 INFO: [HLS 200-1510] Running: open_project MPCwithMADS_fxd 
 INFO: [HLS 200-10] Opening project 'Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd'.
 INFO: [HLS 200-1510] Running: set_top MPCwithMADS 
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/MADS.cpp 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/MADS.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/MPCwithMADS.cpp 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/MPCwithMADS.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/boostParams.h 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/boostParams.h' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/costFunction.cpp 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/costFunction.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/generatePollDirections.cpp 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/generatePollDirections.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/generatePollMatrix.cpp 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/generatePollMatrix.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/myLib.h 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/myLib.h' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/progressiveBarrierPolling.cpp 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/progressiveBarrierPolling.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/pseudoRand.cpp 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/pseudoRand.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/shiftOpt.cpp 
-INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/shiftOpt.cpp' to the project
 INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/varL.cpp 
 INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/varL.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files -tb MPCwithMADS_fxd/newTest.cpp -cflags -Wno-unknown-pragmas -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
-INFO: [HLS 200-10] Adding test bench file 'MPCwithMADS_fxd/newTest.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files -tb MPCwithMADS_fxd/oldTest.cpp -cflags -Wno-unknown-pragmas -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
-INFO: [HLS 200-10] Adding test bench file 'MPCwithMADS_fxd/oldTest.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files -tb MPCwithMADS_fxd/testMain.cpp -cflags -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
-INFO: [HLS 200-10] Adding test bench file 'MPCwithMADS_fxd/testMain.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files -tb MPCwithMADS_fxd/tests.h -cflags -Wno-unknown-pragmas -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/shiftOpt.cpp 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/shiftOpt.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/pseudoRand.cpp 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/pseudoRand.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/progressiveBarrierPolling.cpp 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/progressiveBarrierPolling.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/myLib.h 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/myLib.h' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/generatePollMatrix.cpp 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/generatePollMatrix.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/generatePollDirections.cpp 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/generatePollDirections.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/costFunction.cpp 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/costFunction.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/boostParams.h 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/boostParams.h' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/MPCwithMADS.cpp 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/MPCwithMADS.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files MPCwithMADS_fxd/MADS.cpp 
+INFO: [HLS 200-10] Adding design file 'MPCwithMADS_fxd/MADS.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb MPCwithMADS_fxd/tests.h -cflags -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
 INFO: [HLS 200-10] Adding test bench file 'MPCwithMADS_fxd/tests.h' to the project
+INFO: [HLS 200-1510] Running: add_files -tb MPCwithMADS_fxd/testMain.cpp -cflags -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
+INFO: [HLS 200-10] Adding test bench file 'MPCwithMADS_fxd/testMain.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb MPCwithMADS_fxd/oldTest.cpp -cflags -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
+INFO: [HLS 200-10] Adding test bench file 'MPCwithMADS_fxd/oldTest.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb MPCwithMADS_fxd/newTest.cpp -cflags -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
+INFO: [HLS 200-10] Adding test bench file 'MPCwithMADS_fxd/newTest.cpp' to the project
 INFO: [HLS 200-1510] Running: open_solution solution1 -flow_target vivado 
 INFO: [HLS 200-10] Opening solution 'Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/solution1'.
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
@@ -47,48 +47,22 @@ INFO: [HLS 200-1510] Running: create_clock -period 10 -name default
 INFO: [HLS 200-1510] Running: source ./MPCwithMADS_fxd/solution1/directives.tcl
 INFO: [HLS 200-1510] Running: set_directive_top -name MPCwithMADS MPCwithMADS 
 INFO: [HLS 200-1510] Running: csim_design -quiet 
-Running Dispatch Server on port: 49693
+Running Dispatch Server on port: 49785
 INFO: [SIM 211-2] *************** CSIM start ***************
 INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
-   Compiling ../../../testMain.cpp in debug mode
-   Compiling ../../../oldTest.cpp in debug mode
    Compiling ../../../newTest.cpp in debug mode
-   Compiling ../../../varL.cpp in debug mode
-   Compiling ../../../shiftOpt.cpp in debug mode
-   Compiling ../../../pseudoRand.cpp in debug mode
-   Compiling ../../../progressiveBarrierPolling.cpp in debug mode
-   Compiling ../../../generatePollMatrix.cpp in debug mode
-   Compiling ../../../generatePollDirections.cpp in debug mode
-   Compiling ../../../costFunction.cpp in debug mode
-   Compiling ../../../MPCwithMADS.cpp in debug mode
+   Compiling ../../../oldTest.cpp in debug mode
+   Compiling ../../../testMain.cpp in debug mode
    Compiling ../../../MADS.cpp in debug mode
+   Compiling ../../../MPCwithMADS.cpp in debug mode
+   Compiling ../../../costFunction.cpp in debug mode
+   Compiling ../../../generatePollDirections.cpp in debug mode
+   Compiling ../../../generatePollMatrix.cpp in debug mode
+   Compiling ../../../progressiveBarrierPolling.cpp in debug mode
+   Compiling ../../../pseudoRand.cpp in debug mode
+   Compiling ../../../shiftOpt.cpp in debug mode
+   Compiling ../../../varL.cpp in debug mode
    Generating csim.exe
-Makefile.rules:322: recipe for target 'csim.exe' failed
-In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:149:0,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
-                 from ../../../boostParams.h:9,
-                 from ../../../myLib.h:5,
-                 from ../../../oldTest.cpp:2:
-D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
- #define __GMP_LIBGMP_DLL  0
- 
-In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
-                 from ../../../boostParams.h:9,
-                 from ../../../myLib.h:5,
-                 from ../../../oldTest.cpp:2:
-D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
- #define __GMP_LIBGMP_DLL 1
- 
 In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:149:0,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
@@ -116,16 +90,24 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bit
                  from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_math.h:41,
-                 from ../../../varL.cpp:1:
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
+                 from ../../../boostParams.h:9,
+                 from ../../../myLib.h:5,
+                 from ../../../MADS.cpp:1:
 D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
  
 In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_math.h:41,
-                 from ../../../varL.cpp:1:
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
+                 from ../../../boostParams.h:9,
+                 from ../../../myLib.h:5,
+                 from ../../../MADS.cpp:1:
 D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
  
@@ -138,7 +120,7 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bit
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../shiftOpt.cpp:1:
+                 from ../../../MPCwithMADS.cpp:1:
 D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
  
@@ -150,7 +132,30 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../shiftOpt.cpp:1:
+                 from ../../../MPCwithMADS.cpp:1:
+D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
+ #define __GMP_LIBGMP_DLL 1
+ 
+In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:149:0,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
+                 from ../../../boostParams.h:9,
+                 from ../../../costFunction.cpp:1:
+D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
+ #define __GMP_LIBGMP_DLL  0
+ 
+In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
+                 from ../../../boostParams.h:9,
+                 from ../../../costFunction.cpp:1:
 D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
  
@@ -163,7 +168,7 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bit
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../pseudoRand.cpp:2:
+                 from ../../../generatePollDirections.cpp:2:
 D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
  
@@ -175,32 +180,7 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../pseudoRand.cpp:2:
-D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
- #define __GMP_LIBGMP_DLL 1
- 
-In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:149:0,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
-                 from ../../../boostParams.h:9,
-                 from ../../../myLib.h:5,
-                 from ../../../progressiveBarrierPolling.cpp:1:
-D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
- #define __GMP_LIBGMP_DLL  0
- 
-In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
-                 from ../../../boostParams.h:9,
-                 from ../../../myLib.h:5,
-                 from ../../../progressiveBarrierPolling.cpp:1:
+                 from ../../../generatePollDirections.cpp:2:
 D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
  
@@ -238,7 +218,7 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bit
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../generatePollDirections.cpp:1:
+                 from ../../../progressiveBarrierPolling.cpp:1:
 D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
  
@@ -250,30 +230,7 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../generatePollDirections.cpp:1:
-D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
- #define __GMP_LIBGMP_DLL 1
- 
-In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:149:0,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
-                 from ../../../boostParams.h:9,
-                 from ../../../costFunction.cpp:1:
-D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
- #define __GMP_LIBGMP_DLL  0
- 
-In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
-                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
-                 from ../../../boostParams.h:9,
-                 from ../../../costFunction.cpp:1:
+                 from ../../../progressiveBarrierPolling.cpp:1:
 D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
  
@@ -286,7 +243,7 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bit
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../MPCwithMADS.cpp:1:
+                 from ../../../pseudoRand.cpp:2:
 D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
  
@@ -298,7 +255,7 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../MPCwithMADS.cpp:1:
+                 from ../../../pseudoRand.cpp:2:
 D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
  
@@ -311,7 +268,7 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bit
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../MADS.cpp:1:
+                 from ../../../shiftOpt.cpp:1:
 D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
  
@@ -323,28 +280,34 @@ In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
                  from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
                  from ../../../boostParams.h:9,
                  from ../../../myLib.h:5,
-                 from ../../../MADS.cpp:1:
+                 from ../../../shiftOpt.cpp:1:
 D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
  
-d000004.o:(.idata$5+0x0): multiple definition of `__imp__ZN14cordic_apfixed21circ_table_arctan_128E'
-d000001.o:(.idata$5+0x0): first defined here
-d000004.o:(.idata$6+0x0): multiple definition of `__nm__ZN14cordic_apfixed21circ_table_arctan_128E'
-d000001.o:(.idata$6+0x0): first defined here
-collect2.exe: error: ld returned 1 exit status
-make: *** [csim.exe] Error 1
-ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s).
+In file included from D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:149:0,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
+                 from ../../../boostParams.h:9,
+                 from ../../../varL.cpp:2:
+D:/Xilinx/Vitis_HLS/2022.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
+ #define __GMP_LIBGMP_DLL  0
+ 
+In file included from D:/Xilinx/Vitis_HLS/2022.2/include/hls_fpo.h:143:0,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half_fpo.h:18,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h:25,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/etc/ap_private.h:52,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_common.h:666,
+                 from D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed.h:9,
+                 from ../../../boostParams.h:9,
+                 from ../../../varL.cpp:2:
+D:/Xilinx/Vitis_HLS/2022.2/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
+ #define __GMP_LIBGMP_DLL 1
+ 
+INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 81.763 seconds; current allocated memory: 0.250 MB.
-4
-    while executing
-"source Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/solution1/csim.tcl"
-    invoked from within
-"hls::main Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/solution1/csim.tcl"
-    ("uplevel" body line 1)
-    invoked from within
-"uplevel 1 hls::main {*}$newargs"
-    (procedure "hls_proc" line 16)
-    invoked from within
-"hls_proc [info nameofexecutable] $argv"
-INFO: [HLS 200-112] Total CPU user time: 1 seconds. Total CPU system time: 1 seconds. Total elapsed time: 104.384 seconds; peak allocated memory: 102.008 MB.
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 39.121 seconds; current allocated memory: 0.242 MB.
+INFO: [HLS 200-112] Total CPU user time: 2 seconds. Total CPU system time: 1 seconds. Total elapsed time: 59.639 seconds; peak allocated memory: 102.141 MB.

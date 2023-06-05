@@ -5,35 +5,43 @@ void pseudoRand(data_rand randomVector[N]) {
 
 	data_rand v[N];
 
-	static ap_uint<25> R1 = 37027;
-	static ap_uint<25> R2 = 317217;
-//	static ap_uint<25> R3 = 110139;
+	// TODO restore fxd
+	// static ap_uint<25> R1 = 37027;
+	// static ap_uint<25> R2 = 317217;
 
-	static ap_ufixed<45, 25, AP_TRN, AP_WRAP> R1shift;
-	static ap_ufixed<45, 25, AP_TRN, AP_WRAP> R2shift;
-//	static ap_ufixed<45, 25, AP_TRN, AP_WRAP> R3shift;
+	static int R1 = 37027;
+	static int R2 = 317217;
 
-	R1.to_float();
-	R1shift.to_float();
-	v[0].to_float();
+	// TODO restore fxd
+	// static ap_ufixed<45, 25, AP_TRN, AP_WRAP> R1shift;
+	// static ap_ufixed<45, 25, AP_TRN, AP_WRAP> R2shift;
 
-	ap_uint<5> a = 27;
-	ap_uint<21> m = 1048576; // 2^20
+	static float R1shift;
+	static float R2shift;
+
+	// TODO restore fxd
+	// R1.to_float();
+	// R1shift.to_float();
+	// v[0].to_float(); // TODO restore
+
+	// TODO restore fxd
+	// ap_uint<5> a = 27;
+	// ap_uint<21> m = 1048576; // 2^20
+	
+	int a = 27;
+	int m = 1048576; // 2^20
 
 	R1 = a * R1;
 	R1 = R1 % m;
 	R1shift = R1;
-	v[0] = (R1shift >> 19) - 1;
+	// v[0] = (R1shift >> 19) - 1;
+	v[0] = R1shift * (2 >> 19) - 1;
 
 	R2 = a * R2;
 	R2 = R2 % m;
 	R2shift = R2;
-	v[1] = (R2shift >> 19) - 1;
-
-//	R3 = a * R3;
-//	R3 = R3 % m;
-//	R3shift = R3;
-//	v[2] = (R3shift >> 19) - 1;
+	// v[1] = (R2shift >> 19) - 1;
+	v[1] = R2shift * (2 >> 19) - 1;
 
 	for (int i = 0; i < N; i++) {
 		randomVector[i] = v[i];

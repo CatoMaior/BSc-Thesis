@@ -19,7 +19,7 @@ obj/costFunction.o: ../../../costFunction.cpp ../../../boostParams.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/ap_int_ref.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/ap_int_special.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed_ref.h \
- D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed_special.h ../../../myLib.h \
+ D:/Xilinx/Vitis_HLS/2022.2/include/ap_fixed_special.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/hls_math.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/hls_half.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/hls_hotbm_apfixed.h \
@@ -53,4 +53,4 @@ obj/costFunction.o: ../../../costFunction.cpp ../../../boostParams.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/hls_mad_apfixed.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/hls_cbrt_apfixed.h \
  D:/Xilinx/Vitis_HLS/2022.2/include/hls_hypot_apfixed.h \
- D:/Xilinx/Vitis_HLS/2022.2/include/hls_ldexp_apfixed.h
+ D:/Xilinx/Vitis_HLS/2022.2/include/hls_ldexp_apfixed.h ../../../myLib.h

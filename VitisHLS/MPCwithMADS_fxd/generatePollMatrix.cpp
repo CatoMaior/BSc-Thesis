@@ -21,9 +21,11 @@ void generatePollMatrix(data_u currentPoint[N], data_meshExp frameIdx[N], data_m
 		mesh[i] = 1;
 
 		if (meshIdx[i] < 0) {
-			mesh[i] = mesh[i] >> (-meshIdx[i]);
+			// mesh[i] = mesh[i] >> (-meshIdx[i]); TODO restore shift
+			mesh[i] = mesh[i] / pow(2, -meshIdx[i]);
 		} else {
-			mesh[i] = mesh[i] << meshIdx[i];
+			// mesh[i] = mesh[i] << meshIdx[i]; TODO restore shift
+			mesh[i] = mesh[i] * pow(2, meshIdx[i]);
 		}
 	}
 
