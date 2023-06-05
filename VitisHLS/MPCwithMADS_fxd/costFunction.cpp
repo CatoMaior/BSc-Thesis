@@ -54,10 +54,10 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 	data_x vOutMin[HORP];
 
 	// iL_(avg,k), for k = for k = 1,...,HORP
-	data_x iLAvg[HORP];
+	data_x iLAvg;
 
 	// vOut_(avg,k), for k = for k = 1,...,HORP
-	data_x vOutAvg[HORP];
+	data_x vOutAvg;
 
 	data_u dList[N + 1];
 	dList[0] = lastD;
@@ -138,7 +138,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 		A1[1][1] = -1 / (invC * (Rs + Rp));
 		b1[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
 		for (int j = 0; j < N_POINTS * dOff; j++) {
-			vL = vIn - vOutMin[i] - vD - Rs * iLMin[i];
+			vL = vIn - vOutMin[i + 1] - vD - Rs * iLMin[i + 1];
 			L = varL(iLMin[i + 1] - vL / Rp);
 
 			// other A1 entries already set to their constant values
@@ -146,25 +146,25 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 			A1[0][1] = -Rp / (L * (Rs + Rp));
 			// other bf entry already set to their constant value
 			b1[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
-			Ad1[0][0] = 1 + A1[0][0] * dOff * T / (N_POINTS * dOff);
-			Ad1[0][1] = A1[0][1] * dOff * T / (N_POINTS * dOff);
-			Ad1[1][0] = A1[1][0] * dOff * T / (N_POINTS * dOff);
-			Ad1[1][1] = 1 + A1[1][1] * dOff * T / (N_POINTS * dOff);
-			bd1[0] = b1[0] * dOff * T / (N_POINTS * dOff);
-			bd1[1] = b1[1] * dOff * T / (N_POINTS * dOff);
+			Ad1[0][0] = 1 + A1[0][0] * T / N_POINTS;
+			Ad1[0][1] = A1[0][1] * T / N_POINTS;
+			Ad1[1][0] = A1[1][0] * T / N_POINTS;
+			Ad1[1][1] = 1 + A1[1][1] * T / N_POINTS;
+			bd1[0] = b1[0] * T / N_POINTS;
+			bd1[1] = b1[1] * T / N_POINTS;
 
 			// predict the system behavior
-			iLMin[i + 1] = Ad1[0][0] * iLMin[i] + Ad1[0][1] * vOutMax[i] + bd1[0];
-			vOutMax[i + 1] = Ad1[1][0] * iLMin[i] + Ad1[1][1] * vOutMax[i] + bd1[1];
+			iLMin[i + 1] = Ad1[0][0] * iLMin[i + 1] + Ad1[0][1] * vOutMax[i + 1] + bd1[0];
+			vOutMax[i + 1] = Ad1[1][0] * iLMin[i + 1] + Ad1[1][1] * vOutMax[i + 1] + bd1[1];
 		}
 
 		// iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
-		iLAvg[i] = (iLMax[i] + iLMin[i + 1]) / 2;
+		iLAvg = (iLMax[i] + iLMin[i + 1]) / 2;
 		// vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
-		vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) / 2;
+		vOutAvg = (vOutMin[i] + vOutMax[i + 1]) / 2;
 
 		// add cost terms for current prediction and duty cycle
-		vErr = vOutAvg[i] - vOutRef;
+		vErr = vOutAvg - vOutRef;
 		costFunction += vErr * vErr * Q[1][1];
 		deltaU = dOn - dList[i];
 		costFunction += deltaU * deltaU * R;
@@ -200,7 +200,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 			vL = vIn - Rs * iLMax[i];
 			L = varL(iLMax[i] - vL / Rp);
 
-			// other Af entries already set to their constant values
+			// other A0 entries already set to their constant values
 			A0[0][0] = (-Rp * (Rs + Rmos)) / (L * (Rp + Rs + Rmos));
 			// other b0 entry already set to their constant value
 			b0[0] = Rp * par[0] / (L * (Rp + Rs + Rmos));
@@ -223,13 +223,13 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 		A1[1][1] = -1 / (invC * (Rs + Rp));
 		b1[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
 		for (int j = 0; j < N_POINTS * dOff; j++) {
-			vL = vIn - vOutMin[i] - vD - Rs * iLMin[i];
+			vL = vIn - vOutMin[i + 1] - vD - Rs * iLMin[i + 1];
 			L = varL(iLMin[i + 1] - vL / Rp);
 
 			// other A1 entries already set to their constant values
 			A1[0][0] = (-Rs * Rp) / (L * (Rs + Rp));
 			A1[0][1] = -Rp / (L * (Rs + Rp));
-			// other bf entry already set to their constant value
+			// other b1 entry already set to their constant value
 			b1[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
 			Ad1[0][0] = 1 + A1[0][0] * T / N_POINTS;
 			Ad1[0][1] = A1[0][1] * T / N_POINTS;
@@ -239,18 +239,18 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 			bd1[1] = b1[1] * T / N_POINTS;
 
 			// predict the system behavior
-			iLMin[i + 1] = Ad1[0][0] * iLMin[i] + Ad1[0][1] * vOutMax[i] + bd1[0];
-			vOutMax[i + 1] = Ad1[1][0] * iLMin[i] + Ad1[1][1] * vOutMax[i] + bd1[1];
+			iLMin[i + 1] = Ad1[0][0] * iLMin[i + 1] + Ad1[0][1] * vOutMax[i + 1] + bd1[0];
+			vOutMax[i + 1] = Ad1[1][0] * iLMin[i + 1] + Ad1[1][1] * vOutMax[i + 1] + bd1[1];
 		}
 
 		// TODO switch to fxd calculation
 		// iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
 		// vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
-		iLAvg[i] = (iLMax[i] + iLMin[i + 1]) / 2;
-		vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) / 2;
+		iLAvg = (iLMax[i] + iLMin[i + 1]) / 2;
+		vOutAvg = (vOutMin[i] + vOutMax[i + 1]) / 2;
 
 		// add cost terms for current prediction and duty cycle
-		vErr = vOutAvg[i] - vOutRef;
+		vErr = vOutAvg - vOutRef;
 		costFunction += vErr * vErr * Q[1][1];
 
 		// add violation terms for current prediction

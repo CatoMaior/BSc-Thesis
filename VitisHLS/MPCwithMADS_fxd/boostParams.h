@@ -144,8 +144,10 @@ static const data_out DMIN = 0.2;
 static const data_out DMAX = 0.8;
 
 // current constraints
-static const data_in IMIN = 0;
-static const data_in IMAX = 2.5;
+// static const data_in IMIN = -2.5;
+// static const data_in IMAX = 2.5;
+static const data_in IMIN = -1e10;
+static const data_in IMAX = 1e10;
 
 // BOOST CONVERTER DYNAMICS:
 // x = [iL; vOut]

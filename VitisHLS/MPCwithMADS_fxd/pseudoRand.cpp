@@ -35,13 +35,13 @@ void pseudoRand(data_rand randomVector[N]) {
 	R1 = R1 % m;
 	R1shift = R1;
 	// v[0] = (R1shift >> 19) - 1;
-	v[0] = R1shift * (2 >> 19) - 1;
+	v[0] = pow(2, -19) * R1shift - 1;
 
 	R2 = a * R2;
 	R2 = R2 % m;
 	R2shift = R2;
 	// v[1] = (R2shift >> 19) - 1;
-	v[1] = R2shift * (2 >> 19) - 1;
+	v[1] = pow(2, -19) * R2shift - 1;
 
 	for (int i = 0; i < N; i++) {
 		randomVector[i] = v[i];

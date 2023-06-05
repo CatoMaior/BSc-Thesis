@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "myLib.h"
 
 void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
@@ -21,8 +22,6 @@ void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x 
 	// compute the cost function and the constraints violation in the initial point
 	costFunction(initialCost, optimum, x, lastD, par, ref);
 
-	// TODO restart here after updating costFunction
-
 	// MADS algo iterates K times
 	for (int i = 0; i < K; i++) {
 
@@ -41,5 +40,7 @@ void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x 
 
 		progressiveBarrierPolling(initialCost, optimum, pollMatrix, frameIdx, x, lastD, par, ref);
 	}
+
+	printf("Cost function: %f\t Violation: %f\n", initialCost[0], initialCost[1]);
 
 }

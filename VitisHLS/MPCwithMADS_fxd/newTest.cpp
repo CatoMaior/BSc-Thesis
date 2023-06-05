@@ -45,12 +45,10 @@ int newTest() {
 	float Adf[N][N];
 	float bdf[N];
 
-	// file su cui scrivo stato e controllo del sistema ad ogni passo
-	FILE *fp;
-	// sequenza dello stato ad ogni passo
-	float xSeq[SIM_STEP * NX + NX];
-	// sequenza dello stato ad ogni passo
-	float xPeakSeq[SIM_STEP * NX];
+	// sequenza della corrente di stato ad ogni passo
+	float iSeq[2 * SIM_STEP + 1];
+	// sequenza della tensione stato ad ogni passo
+	float vSeq[2 * SIM_STEP + 1];
 	// sequenza del controllo ad ogni passo
 	float uSeq[SIM_STEP * NU];
 
@@ -59,17 +57,17 @@ int newTest() {
 	iLMin[0] = x[0];
 	vOutMax[0] = x[1];
 
-	xSeq[0] = x[0];
-	xSeq[1] = x[1];
+	iSeq[0] = x[0];
+	vSeq[1] = x[1];
 
 	// integrate the system along the control horizon
 	for (int i = 0; i < SIM_STEP; i++) {
 
-		par[0] = vin * (1 - exp(-i / TIME_STEP));
+		// par[0] = vin * (1 - exp(-i / TIME_STEP));
 
-		if (i == SIM_STEP / 2) {
-			ref[0] = 7;
-		}
+		// if (i == SIM_STEP / 2) {
+		// 	ref[0] = 7;
+		// }
 
 		for (int j = 0; j < NX; j++) {
 			x_fxd[j] = x[j];
@@ -81,14 +79,13 @@ int newTest() {
 			ref_fxd[j] = ref[j];
 		}
 
-		// MPCwithMADS(x_fxd, lastD_fxd, par_fxd, ref_fxd, uOpt_fxd);
-		uOpt_fxd[0] = 0.5;
+		MPCwithMADS(x_fxd, lastD_fxd, par_fxd, ref_fxd, uOpt_fxd);
 
 		d = uOpt_fxd[0];
 
 		if ((d < DMIN) || (d > DMAX)) {
-			fail = 1;
-			printf("d out of bounds: %d\n", d);
+			fail = i + 1;
+			printf("d out of bounds: %f\n", d);
 			break;
 		}
 
@@ -111,6 +108,7 @@ int newTest() {
 
 		for (int j = 0; j < nOn; j++) {
 			// discretize the system model step by step
+			// BOOKMARK check state variables i
 			vL = par[0] - Rs * iLMax[i];
 			L = varL(iLMax[i] - vL / Rp);
 
@@ -161,59 +159,54 @@ int newTest() {
 		x[0] = iLMin[i + 1];
 		x[1] = vOutMax[i + 1];
 
-		// salvo lo stato attuale in xSeq
-		for (int j = i * NX; j < (i + 1) * NX; j++) {
-			xSeq[NX + j] = x[j - (i * NX)];
-		}
+		// salvo la corrente attuale in iSeq
+		iSeq[2 * i + 1] = iLMax[i];
+		iSeq[2 * i + 2] = iLMin[i + 1];
+
 		// salvo il controllo attuale in uSeq
 		for (int j = i * NU; j < (i + 1) * NU; j++) {
 			uSeq[j] = d;
 		}
-		// salvo lo stato attuale in xSeq
-		for (int j = i * NX; j < (i + 1) * NX; j += 2) {
-			xPeakSeq[j] = iLMax[i];
-			xPeakSeq[j + 1] = vOutMin[i];
-		}
+
+		// salvo la tensione attuale in vSeq
+		vSeq[2 * i + 1] = vOutMin[i];
+		vSeq[2 * i + 2] = vOutMax[i + 1];
 
 		error[i] = fabs(x[1] - ref[0]);
 
 		// check violation TODO restore check
-		// if (iLMax[i] > IMAX + 0.5f) {
-		// 	fail = i + 1;
-		// 	printf("iLMax out of bounds: %f\n", iLMax[i]);
-		// 	break;
-		// }
-		// if (iLMin[i + 1] < IMIN - 0.5f) {
-		// 	fail = i + 1;
-		// 	printf("iLMin out of bounds: %f\n", iLMin[i + 1]);
-		// 	break;
-		// }
+		if (iLMax[i] > IMAX + 0.5f) {
+			fail = i + 1;
+			printf("iLMax out of bounds: %f\n", iLMax[i]);
+			break;
+		}
+		if (iLMin[i + 1] < IMIN - 0.5f) {
+			fail = i + 1;
+			printf("iLMin out of bounds: %f\n", iLMin[i + 1]);
+			break;
+		}
 
 		lastD_fxd = uOpt_fxd[0];
 	}
 
 	printf("Simulation returned %d\n", fail);
 
-	// scrivo sul file xSeq.dat la sequenza di stati ottenuta durante la simulazione
-	fp = fopen("xSeq.dat", "w");
-	for (int i = 0; i < SIM_STEP * NX + NX; i++) {
-		fprintf(fp, "%f\n", xSeq[i]);
+	// scrivo sui file iSeq.dat e vSeq.dat la sequenza di correnti ottenuta durante la simulazione
+	FILE *iSeqFp = fopen("iSeq.dat", "w");
+	FILE *vSeqFp = fopen("vSeq.dat", "w");
+	for (int i = 0; i < 2 * SIM_STEP + 1; i++) {
+		fprintf(iSeqFp, "%f\n", iSeq[i]);
+		fprintf(vSeqFp, "%f\n", vSeq[i]);
 	}
-	fclose(fp);
+	fclose(iSeqFp);
+	fclose(vSeqFp);
 
 	// scrivo sul file uSeq.dat la sequenza di controlli ottenuta durante la simulazione
-	fp = fopen("uSeq.dat", "w");
+	FILE *uSeqFp = fopen("uSeq.dat", "w");
 	for (int i = 0; i < SIM_STEP * NU; i++) {
-		fprintf(fp, "%f\n", uSeq[i]);
+		fprintf(uSeqFp, "%f\n", uSeq[i]);
 	}
-	fclose(fp);
-
-	// scrivo sul file xPrimeSeq.dat la sequenza di stati ottenuta durante la simulazione
-	fp = fopen("xPrimeSeq.dat", "w");
-	for (int i = 0; i < SIM_STEP * NX; i++) {
-		fprintf(fp, "%f\n", xPeakSeq[i]);
-	}
-	fclose(fp);
+	fclose(uSeqFp);
 
 	return fail;
 }
