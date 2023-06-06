@@ -14,5 +14,8 @@ void generateHouseholderMatrix(data_rand v[N], data_rand H[N][N]);
 void pseudoRand(data_rand randomVector[N]);
 void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u pollMatrix[N][2*N], data_meshExp frameSize[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]);
 data_mat varL(data_mat i);
+// TODO choose right type in fxd
+float G0(float v, float i);
+float G1(float v, float i);
 
 #endif
