@@ -9,37 +9,40 @@
 int newTest() {
 	int fail = 0;
 
-	float x[NX] = {0, 0};
-	float par[NP] = {vin, iout};
-	float ref[NREF] = {5};
+	double x[NX] = {0, 0}; // {current through conservative inductor, output voltage}
+	double par[NP] = {vin, iout};
+	double ref[NREF] = {5};
 
 	data_in x_fxd[NX];
 	data_in par_fxd[NP];
 	data_in ref_fxd[NREF];
 	data_out uOpt_fxd[NU] = {0.5};
 
-	float d;
-	float vL;
-	float L;
-	// BOOKMARK manage i and iL
+	double d;
+	double L;
+	double iL; // current through real inductor
 
-	float A[N][N];
-	float b[N];
-	float Ad[N][N];
-	float bd[N];
+	double A[N][N];
+	double b[N];
+	double Ad[N][N];
+	double bd[N];
 
-	FILE *iFp = fopen("iSeq.dat", "w");
-	FILE *vFp = fopen("vSeq.dat", "w");
-	FILE *uFp = fopen("uSeq.dat", "w");
+	FILE *iFp = fopen("seq/iSeq.dat", "w");
+	FILE *vFp = fopen("seq/vSeq.dat", "w");
+	FILE *uFp = fopen("seq/uSeq.dat", "w");
+	FILE *LFp = fopen("seq/LSeq.dat", "w");
+	FILE *cFp = fopen("seq/cSeq.dat", "w"); // empty cSeq file
+	fclose(cFp);
 
 	// integrate the system along the control horizon
-	for (int i = 0; i < SIM_STEP; i++) {
+	for (int k = 0; k < SIM_STEP; k++) {
 
-		// par[0] = vin * (1 - exp(-i / TIME_STEP));
+		// compute vin increase
+		// par[0] = vin * (1 - exp(-k / TIME_STEP));
 
-		// if (i == SIM_STEP / 2) {
-		// 	ref[0] = 7;
-		// }
+		if (k == SIM_STEP / 2) {
+			ref[0] = 7;
+		}
 
 		for (int j = 0; j < NX; j++) {
 			x_fxd[j] = x[j];
@@ -53,6 +56,7 @@ int newTest() {
 
 		// uOpt_fxd[0] is passed as lastD
 		MPCwithMADS(x_fxd, uOpt_fxd[0], par_fxd, ref_fxd, uOpt_fxd);
+		printf("Step %d\t", k);
 
 		d = uOpt_fxd[0];
 
@@ -60,7 +64,7 @@ int newTest() {
 		fprintf(uFp, "%f\n", d);
 
 		if ((d < DMIN) || (d > DMAX)) {
-			fail = i + 1;
+			fail = k + 1;
 			printf("d out of bounds: %f\n", d);
 			break;
 		}
@@ -79,8 +83,7 @@ int newTest() {
 
 		for (int j = 0; j < nOn; j++) {
 			// discretize the system model step by step
-			vL = par[0] - Rs * x[0];
-			L = varL(x[0] - vL / Rp);
+			L = varL(x[0]);
 
 			// other A entries already set to their constant values
 			A[0][0] = (-Rp * (Rs + Rmos)) / (L * (Rp + Rs + Rmos));
@@ -96,13 +99,16 @@ int newTest() {
 			x[1] = Ad[1][1] * x[1] + bd[1];
 		}
 
-		// write state after on phase to file
-		fprintf(iFp, "%f\t", x[0]);
-		fprintf(vFp, "%f\t", x[1]);
+		iL = G1(x[0]);
 
-		if (x[0] > IMAX + 0.5f) {
-			fail = i + 1;
-			printf("i\' out of bounds: %f\n", x[0]);
+		// write state after on phase to file
+		fprintf(iFp, "%f\t", iL);
+		fprintf(vFp, "%f\t", x[1]);
+		fprintf(LFp, "%e\t", L);
+
+		if (iL > IMAX + 0.5f) {
+			fail = k + 1;
+			printf("iL\' out of bounds: %f\n", iL);
 			break;
 		}
 
@@ -112,9 +118,7 @@ int newTest() {
 		A[1][1] = -1 / (invC * (Rs + Rp));
 		b[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
 		for (int j = 0; j < N_POINTS - nOn; j++) {
-			// discretize the system model step by step
-			vL = par[0] - x[1] - vD - Rs * x[0];
-			L = varL(x[0] - vL / Rp);
+			L = varL(x[0]);
 
 			// other A entries already set to their constant values
 			A[0][0] = (-Rs * Rp) / (L * (Rs + Rp));
@@ -133,13 +137,16 @@ int newTest() {
 			x[1] = Ad[1][0] * x[0] + Ad[1][1] * x[1] + bd[1];
 		}
 
-		// write state after off phase to file
-		fprintf(iFp, "%f\n", x[0]);
-		fprintf(vFp, "%f\n", x[1]);
+		iL = G0(x[0], x[1]);
 
-		if (x[0] > IMAX + 0.5f) {
-			fail = i + 1;
-			printf("i out of bounds: %f\n", x[0]);
+		// write state after off phase to file
+		fprintf(iFp, "%f\n", iL);
+		fprintf(vFp, "%f\n", x[1]);
+		fprintf(LFp, "%e\n", L);
+
+		if (iL > IMAX + 0.5f) {
+			fail = k + 1;
+			printf("iL out of bounds: %f\n", iL);
 			break;
 		}
 
@@ -150,6 +157,7 @@ int newTest() {
 	fclose(iFp);
 	fclose(vFp);
 	fclose(uFp);
+	fclose(LFp);
 
 	return fail;
 }

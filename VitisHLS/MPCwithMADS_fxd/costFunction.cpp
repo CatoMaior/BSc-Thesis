@@ -1,8 +1,9 @@
 #include "boostParams.h"
-//#include "hls_math.h"
+// #include "hls_math.h"
 #include "myLib.h"
+#include <stdio.h>
 
-void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
+void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
 
 	// cost function computed in the current point
 	data_cost costFunction = 0;
@@ -14,7 +15,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 	data_x vIn = par[0];
 
 	// output current
-	data_x iout = par[0];
+	data_x iOut = par[1];
 
 	// voltage reference
 	data_x vOutRef = ref[0];
@@ -37,227 +38,120 @@ void costFunction(data_cost cost[2], data_u point[N], data_x x[NX], data_u lastD
 
 	// current duty cycle
 	data_u dOn;
-	data_u dOn2;
 	data_u dOff;
-	data_u dOff2;
 
-	// every iL_(min,k), for k = 0,...,HORP
-	data_x iLMin[HORP + 1];
+	// simulated state
+	data_x x[NX] = {measured_x[0], measured_x[1]};
 
-	// every vOut_(max,k), for k = 0,...,HORP
-	data_x vOutMax[HORP + 1];
+	// simulated iL
+	data_x iL;
 
-	// every iL_(max,k), for k = 0,...,HORP-1
-	data_x iLMax[HORP];
-
-	// every vOut_(min,k), for k = 0,...,HORP-1
-	data_x vOutMin[HORP];
-
-	// iL_(avg,k), for k = for k = 1,...,HORP
-	data_x iLAvg;
-
-	// vOut_(avg,k), for k = for k = 1,...,HORP
+	// average output voltage
 	data_x vOutAvg;
 
-	data_u dList[N + 1];
+	data_u dList[HORP + 1];
 	dList[0] = lastD;
 
-	for (int i = 0; i < N; i++) {
-//#pragma HLS UNROLL
+	for (int i = 0; i < HORC; i++) {
+		// #pragma HLS UNROLL
 		dList[i + 1] = point[i];
+	}
+	for (int i = HORC; i < HORP; i++) {
+		// #pragma HLS UNROLL
+		dList[i + 1] = dList[HORC];
 	}
 
 	data_x vErr;
 	data_u deltaU;
 
-	data_mat A0[NX][NX], Ad0[NX][NX];
-	data_mat A1[NX][NX], Ad1[NX][NX];
-	data_mat b0[NX], bd0[NX];
-	data_mat b1[NX], bd1[NX];
-
-	A0[NX][NX] = {0};
-	b0[1] = -iout / invC; // ERROR
-
-	A1[1][0] = Rp / (invC * (Rs + Rp));
-	A1[1][1] = -1 / (invC * (Rs + Rp));
-	b1[1] = (vIn - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
+	data_mat A[NX][NX], Ad[NX][NX];
+	data_mat b[NX], bd[NX];
 
 	// TODO choose right type
-	data_mat vL;
 	data_mat L;
 
-	// iL_(min,k) is the current measured current
-	iLMin[0] = x[0];
-
-	// vOut_(max,k) is the current measured voltage
-	vOutMax[0] = x[1];
-
-	// NEW integrate the system along the control horizon
-	for (int i = 0; i < HORC; i++) {
-//#pragma HLS PIPELINE
+	// integrate the system along the control horizon
+	for (int i = 0; i < HORP; i++) {
+		// #pragma HLS PIPELINE
 
 		dOn = dList[i + 1];
 		dOff = 1 - dOn;
 
-		iLMax[i] = iLMin[i];
-		vOutMin[i] = vOutMax[i];
-
 		// ON phase
 		// setting constant matrix entries
-		A0[0][1] = 0;
-		A0[1][0] = 0;
-		A0[1][1] = 0;
-		b0[1] = -iout / invC;
-		Ad0[0][1] = 0;
-		Ad0[1][0] = 0;
-		Ad0[1][1] = 1;
+		A[0][1] = 0;
+		A[1][0] = 0;
+		A[1][1] = 0;
+		b[1] = -iOut / invC;
+		Ad[0][1] = 0;
+		Ad[1][0] = 0;
+		Ad[1][1] = 1;
 		for (int j = 0; j < N_POINTS * dOn; j++) {
-			vL = vIn - Rs * iLMax[i];
-			L = varL(iLMax[i] - vL / Rp);
+			L = varL(x[0]);
 
-			// other Af entries already set to their constant values
-			A0[0][0] = (-Rp * (Rs + Rmos)) / (L * (Rp + Rs + Rmos));
-			// other b0 entry already set to their constant value
-			b0[0] = Rp * par[0] / (L * (Rp + Rs + Rmos));
-			// other Ad0 entries already set to their constant values
-			Ad0[0][0] = 1 + A0[0][0] * T / N_POINTS;
-			bd0[0] = b0[0] * T / N_POINTS;
-			bd0[1] = b0[1] * T / N_POINTS;
+			// other A entries already set to their constant values
+			A[0][0] = (-Rp * (Rs + Rmos)) / (L * (Rp + Rs + Rmos));
+			// other b entry already set to their constant value
+			b[0] = Rp * vIn / (L * (Rp + Rs + Rmos));
+			// other Ad entries already set to their constant values
+			Ad[0][0] = 1 + A[0][0] * T / N_POINTS;
+			bd[0] = b[0] * T / N_POINTS;
+			bd[1] = b[1] * T / N_POINTS;
 
 			// predict system behavior
-			iLMax[i] = Ad0[0][0] * iLMax[i] + bd0[0];
-			vOutMin[i] = Ad0[1][1] * vOutMin[i] + bd0[1];
+			x[0] = Ad[0][0] * x[0] + bd[0];
+			x[1] = Ad[1][1] * x[1] + bd[1];
 		}
 
-		iLMin[i + 1] = iLMax[i];
-		vOutMax[i + 1] = vOutMin[i];
+		iL = G1(x[0]);
+		vOutAvg = x[1];
+
+		// add violation term for current prediction
+		if (iL < IMIN)
+			violFunction += IMIN - iL;
 
 		// OFF phase
 		// setting constant matrix entries
-		A1[1][0] = Rp / (invC * (Rs + Rp));
-		A1[1][1] = -1 / (invC * (Rs + Rp));
-		b1[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
+		A[1][0] = Rp / (invC * (Rs + Rp));
+		A[1][1] = -1 / (invC * (Rs + Rp));
+		b[1] = (vIn - vD - iOut * (Rs + Rp)) / (invC * (Rs + Rp));
 		for (int j = 0; j < N_POINTS * dOff; j++) {
-			vL = vIn - vOutMin[i + 1] - vD - Rs * iLMin[i + 1];
-			L = varL(iLMin[i + 1] - vL / Rp);
+			L = varL(x[0]);
 
-			// other A1 entries already set to their constant values
-			A1[0][0] = (-Rs * Rp) / (L * (Rs + Rp));
-			A1[0][1] = -Rp / (L * (Rs + Rp));
-			// other bf entry already set to their constant value
-			b1[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
-			Ad1[0][0] = 1 + A1[0][0] * T / N_POINTS;
-			Ad1[0][1] = A1[0][1] * T / N_POINTS;
-			Ad1[1][0] = A1[1][0] * T / N_POINTS;
-			Ad1[1][1] = 1 + A1[1][1] * T / N_POINTS;
-			bd1[0] = b1[0] * T / N_POINTS;
-			bd1[1] = b1[1] * T / N_POINTS;
+			// other A entries already set to their constant values
+			A[0][0] = (-Rs * Rp) / (L * (Rs + Rp));
+			A[0][1] = -Rp / (L * (Rs + Rp));
+			// other b entry already set to their constant value
+			b[0] = Rp * (vIn - vD) / (L * (Rs + Rp));
+			Ad[0][0] = 1 + A[0][0] * T / N_POINTS;
+			Ad[0][1] = A[0][1] * T / N_POINTS;
+			Ad[1][0] = A[1][0] * T / N_POINTS;
+			Ad[1][1] = 1 + A[1][1] * T / N_POINTS;
+			bd[0] = b[0] * T / N_POINTS;
+			bd[1] = b[1] * T / N_POINTS;
 
 			// predict the system behavior
-			iLMin[i + 1] = Ad1[0][0] * iLMin[i + 1] + Ad1[0][1] * vOutMax[i + 1] + bd1[0];
-			vOutMax[i + 1] = Ad1[1][0] * iLMin[i + 1] + Ad1[1][1] * vOutMax[i + 1] + bd1[1];
+			x[0] = Ad[0][0] * x[0] + Ad[0][1] * x[1] + bd[0];
+			x[1] = Ad[1][0] * x[0] + Ad[1][1] * x[1] + bd[1];
 		}
 
-		// iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
-		iLAvg = (iLMax[i] + iLMin[i + 1]) / 2;
-		// vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
-		vOutAvg = (vOutMin[i] + vOutMax[i + 1]) / 2;
+		iL = G0(x[0], x[1]);
+
+		// add violation term for current prediction
+		if (iL > IMAX)
+			violFunction += iL - IMAX;
+
+		// compute average current on real inductor and output voltage
+		vOutAvg += x[1];
+		// TODO switch to fxd calculation
+		vOutAvg /= 2;
 
 		// add cost terms for current prediction and duty cycle
 		vErr = vOutAvg - vOutRef;
 		costFunction += vErr * vErr * Q[1][1];
+		// TODO think about adding an if statement to avoid computing zeros on deltaU for i >= 2
 		deltaU = dOn - dList[i];
 		costFunction += deltaU * deltaU * R;
-
-		// add violation terms for current prediction
-		if (iLMax[i] > IMAX)
-			violFunction += iLMax[i] - IMAX;
-		if (iLMin[i + 1] < IMIN)
-			violFunction += IMIN - iLMin[i + 1];
-	}
-
-	// if the prediction horizon is longer than the control horizon, use the
-	// last predicted control for the rest of the horizon
-	dOn = dList[N];
-	dOff = 1 - dOn;
-
-	for (int i = HORC; i < HORP; i++) {
-//#pragma HLS PIPELINE
-
-		iLMax[i] = iLMin[i];
-		vOutMin[i] = vOutMax[i];
-
-		// ON phase
-		// setting constant matrix entries
-		A0[0][1] = 0;
-		A0[1][0] = 0;
-		A0[1][1] = 0;
-		b0[1] = -iout / invC;
-		Ad0[0][1] = 0;
-		Ad0[1][0] = 0;
-		Ad0[1][1] = 1;
-		for (int j = 0; j < N_POINTS * dOn; j++) {
-			vL = vIn - Rs * iLMax[i];
-			L = varL(iLMax[i] - vL / Rp);
-
-			// other A0 entries already set to their constant values
-			A0[0][0] = (-Rp * (Rs + Rmos)) / (L * (Rp + Rs + Rmos));
-			// other b0 entry already set to their constant value
-			b0[0] = Rp * par[0] / (L * (Rp + Rs + Rmos));
-			// other Ad0 entries already set to their constant values
-			Ad0[0][0] = 1 + A0[0][0] * T / N_POINTS;
-			bd0[0] = b0[0] * T / N_POINTS;
-			bd0[1] = b0[1] * T / N_POINTS;
-
-			// predict system behavior
-			iLMax[i] = Ad0[0][0] * iLMax[i] + bd0[0];
-			vOutMin[i] = Ad0[1][1] * vOutMin[i] + bd0[1];
-		}
-
-		iLMin[i + 1] = iLMax[i];
-		vOutMax[i + 1] = vOutMin[i];
-
-		// OFF phase
-		// setting constant matrix entries
-		A1[1][0] = Rp / (invC * (Rs + Rp));
-		A1[1][1] = -1 / (invC * (Rs + Rp));
-		b1[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
-		for (int j = 0; j < N_POINTS * dOff; j++) {
-			vL = vIn - vOutMin[i + 1] - vD - Rs * iLMin[i + 1];
-			L = varL(iLMin[i + 1] - vL / Rp);
-
-			// other A1 entries already set to their constant values
-			A1[0][0] = (-Rs * Rp) / (L * (Rs + Rp));
-			A1[0][1] = -Rp / (L * (Rs + Rp));
-			// other b1 entry already set to their constant value
-			b1[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
-			Ad1[0][0] = 1 + A1[0][0] * T / N_POINTS;
-			Ad1[0][1] = A1[0][1] * T / N_POINTS;
-			Ad1[1][0] = A1[1][0] * T / N_POINTS;
-			Ad1[1][1] = 1 + A1[1][1] * T / N_POINTS;
-			bd1[0] = b1[0] * T / N_POINTS;
-			bd1[1] = b1[1] * T / N_POINTS;
-
-			// predict the system behavior
-			iLMin[i + 1] = Ad1[0][0] * iLMin[i + 1] + Ad1[0][1] * vOutMax[i + 1] + bd1[0];
-			vOutMax[i + 1] = Ad1[1][0] * iLMin[i + 1] + Ad1[1][1] * vOutMax[i + 1] + bd1[1];
-		}
-
-		// TODO switch to fxd calculation
-		// iLAvg[i] = (iLMax[i] + iLMin[i + 1]) >> 1;
-		// vOutAvg[i] = (vOutMin[i] + vOutMax[i + 1]) >> 1;
-		iLAvg = (iLMax[i] + iLMin[i + 1]) / 2;
-		vOutAvg = (vOutMin[i] + vOutMax[i + 1]) / 2;
-
-		// add cost terms for current prediction and duty cycle
-		vErr = vOutAvg - vOutRef;
-		costFunction += vErr * vErr * Q[1][1];
-
-		// add violation terms for current prediction
-		if (iLMax[i] > IMAX)
-			violFunction += iLMax[i] - IMAX;
-		if (iLMin[i + 1] < IMIN)
-			violFunction += IMIN - iLMin[i + 1];
 	}
 
 	for (int i = 0; i < N; i++) {

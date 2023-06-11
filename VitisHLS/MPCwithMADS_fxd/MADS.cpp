@@ -41,6 +41,10 @@ void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x 
 		progressiveBarrierPolling(initialCost, optimum, pollMatrix, frameIdx, x, lastD, par, ref);
 	}
 
+	FILE *fp = fopen("seq/cSeq.dat", "a");
+	fprintf(fp, "%f\t%f\n", initialCost[0], initialCost[1]);
+	fclose(fp);
+
 	printf("Cost function: %f\t Violation: %f\n", initialCost[0], initialCost[1]);
 
 }
