@@ -1,3 +1,4 @@
+close all;
 seqs = [ 
     "cSeq.dat", "cost";
     "iSeq.dat", "i_L";
