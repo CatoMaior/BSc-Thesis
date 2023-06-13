@@ -154,7 +154,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 		costFunction += deltaU * deltaU * R;
 	}
 
-	for (int i = 0; i < N; i++) {
+	for (int i = 1; i < N + 1; i++) {
 		if ((dList[i] < DMIN) || (dList[i] > DMAX)) {
 			violFunction = 500;
 			break;
