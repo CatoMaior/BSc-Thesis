@@ -3,29 +3,30 @@
 #include <math.h>
 #include <stdio.h>
 
-#define SIM_STEP 400
+#define SIM_STEP 1200
 #define TIME_STEP 70.f
+#define N_POINTS_TEST 1000
 
 int newTest() {
 	int fail = 0;
 
-	double x[NX] = {0, 0}; // {current through conservative inductor, output voltage}
-	double par[NP] = {vin, iout};
-	double ref[NREF] = {5};
+	float x[NX] = {0, 0}; // {current through conservative inductor, output voltage}
+	float par[NP] = {vin, iout};
+	float ref[NREF] = {5};
 
 	data_in x_fxd[NX];
 	data_in par_fxd[NP];
 	data_in ref_fxd[NREF];
 	data_out uOpt_fxd[NU] = {0.5};
 
-	double d;
-	double L;
-	double iL; // current through real inductor
+	float d;
+	float L;
+	float iL; // current through real inductor
 
-	double A[N][N];
-	double b[N];
-	double Ad[N][N];
-	double bd[N];
+	float A[N][N];
+	float b[N];
+	float Ad[N][N];
+	float bd[N];
 
 	FILE *iFp = fopen("seq/iSeq.dat", "w");
 	FILE *vFp = fopen("seq/vSeq.dat", "w");
@@ -36,6 +37,9 @@ int newTest() {
 
 	// integrate the system along the control horizon
 	for (int k = 0; k < SIM_STEP; k++) {
+
+		printf("Step %d\t", k);
+		printf("d = %f\t", d);
 
 		// compute vin increase
 		// par[0] = vin * (1 - exp(-k / TIME_STEP));
@@ -54,11 +58,11 @@ int newTest() {
 			ref_fxd[j] = ref[j];
 		}
 
-		// uOpt_fxd[0] is passed as lastD
+		//uOpt_fxd[0] is passed as lastD
 		MPCwithMADS(x_fxd, uOpt_fxd[0], par_fxd, ref_fxd, uOpt_fxd);
-		printf("Step %d\t", k);
 
 		d = uOpt_fxd[0];
+		// d = 0.2;
 
 		// write this cycle duty cycle to file
 		fprintf(uFp, "%f\n", d);
@@ -79,7 +83,7 @@ int newTest() {
 		Ad[1][0] = 0;
 		Ad[1][1] = 1;
 
-		int nOn = N_POINTS * d;
+		int nOn = N_POINTS_TEST * d;
 
 		for (int j = 0; j < nOn; j++) {
 			// discretize the system model step by step
@@ -90,9 +94,9 @@ int newTest() {
 			// other b entry already set to their constant value
 			b[0] = Rp * par[0] / (L * (Rp + Rs + Rmos));
 			// other Ad entries already set to their constant values
-			Ad[0][0] = 1 + A[0][0] * T / N_POINTS;
-			bd[0] = b[0] * T / N_POINTS;
-			bd[1] = b[1] * T / N_POINTS;
+			Ad[0][0] = 1 + A[0][0] * T / N_POINTS_TEST;
+			bd[0] = b[0] * T / N_POINTS_TEST;
+			bd[1] = b[1] * T / N_POINTS_TEST;
 
 			// predict system behavior
 			x[0] = Ad[0][0] * x[0] + bd[0];
@@ -102,9 +106,9 @@ int newTest() {
 		iL = G1(x[0]);
 
 		// write state after on phase to file
-		fprintf(iFp, "%f\t", iL);
-		fprintf(vFp, "%f\t", x[1]);
-		fprintf(LFp, "%e\t", L);
+		fprintf(iFp, "%f\n", iL);
+		fprintf(vFp, "%f\n", x[1]);
+		fprintf(LFp, "%e\n", L);
 
 		if (iL > IMAX + 0.5f) {
 			fail = k + 1;
@@ -117,7 +121,7 @@ int newTest() {
 		A[1][0] = Rp / (invC * (Rs + Rp));
 		A[1][1] = -1 / (invC * (Rs + Rp));
 		b[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
-		for (int j = 0; j < N_POINTS - nOn; j++) {
+		for (int j = 0; j < N_POINTS_TEST - nOn; j++) {
 			L = varL(x[0]);
 
 			// other A entries already set to their constant values
@@ -125,12 +129,12 @@ int newTest() {
 			A[0][1] = -Rp / (L * (Rs + Rp));
 			// other b entry already set to their constant value
 			b[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
-			Ad[0][0] = 1 + A[0][0] * T / N_POINTS;
-			Ad[0][1] = A[0][1] * T / N_POINTS;
-			Ad[1][0] = A[1][0] * T / N_POINTS;
-			Ad[1][1] = 1 + A[1][1] * T / N_POINTS;
-			bd[0] = b[0] * T / N_POINTS;
-			bd[1] = b[1] * T / N_POINTS;
+			Ad[0][0] = 1 + A[0][0] * T / N_POINTS_TEST;
+			Ad[0][1] = A[0][1] * T / N_POINTS_TEST;
+			Ad[1][0] = A[1][0] * T / N_POINTS_TEST;
+			Ad[1][1] = 1 + A[1][1] * T / N_POINTS_TEST;
+			bd[0] = b[0] * T / N_POINTS_TEST;
+			bd[1] = b[1] * T / N_POINTS_TEST;
 
 			// predict the system behavior
 			x[0] = Ad[0][0] * x[0] + Ad[0][1] * x[1] + bd[0];
@@ -147,7 +151,7 @@ int newTest() {
 		if (iL > IMAX + 0.5f) {
 			fail = k + 1;
 			printf("iL out of bounds: %f\n", iL);
-			break;
+			// break;
 		}
 
 	}
