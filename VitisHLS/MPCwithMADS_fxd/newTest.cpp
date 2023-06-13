@@ -59,10 +59,10 @@ int newTest() {
 		}
 
 		//uOpt_fxd[0] is passed as lastD
-		MPCwithMADS(x_fxd, uOpt_fxd[0], par_fxd, ref_fxd, uOpt_fxd);
+		// MPCwithMADS(x_fxd, uOpt_fxd[0], par_fxd, ref_fxd, uOpt_fxd);
 
-		d = uOpt_fxd[0];
-		// d = 0.2;
+		// d = uOpt_fxd[0];
+		d = 0.7; // TODO bookmark
 
 		// write this cycle duty cycle to file
 		fprintf(uFp, "%f\n", d);
