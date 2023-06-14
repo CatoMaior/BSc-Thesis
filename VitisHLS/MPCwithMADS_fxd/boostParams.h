@@ -81,7 +81,7 @@ static const float R = 1;
 
 // number of integration points per period
 // #define N_POINTS 20
-#define N_POINTS 250
+#define N_POINTS 260
 
 // initial frame size
 static const data_meshExp D[N] = { -8, -8 };

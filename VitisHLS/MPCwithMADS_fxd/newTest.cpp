@@ -5,7 +5,7 @@
 
 #define SIM_STEP 1200
 #define TIME_STEP 70.f
-#define N_POINTS_TEST 1000
+#define N_POINTS_TEST 1210
 
 int newTest() {
 	int fail = 0;
@@ -59,10 +59,10 @@ int newTest() {
 		}
 
 		//uOpt_fxd[0] is passed as lastD
-		// MPCwithMADS(x_fxd, uOpt_fxd[0], par_fxd, ref_fxd, uOpt_fxd);
+		MPCwithMADS(x_fxd, uOpt_fxd[0], par_fxd, ref_fxd, uOpt_fxd);
 
-		// d = uOpt_fxd[0];
-		d = 0.7; // TODO bookmark
+		d = uOpt_fxd[0];
+		// d = 0.2;
 
 		// write this cycle duty cycle to file
 		fprintf(uFp, "%f\n", d);
