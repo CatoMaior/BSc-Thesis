@@ -1,3 +1,5 @@
+clear pseudoRand;
+
 %% Converter parameters
 f = 50e3; % Hz
 
@@ -16,6 +18,7 @@ IL = 2.0973; % A
 Lparams = [Lnom Lsat sigmaL IL];
 Rs = 0.0462; % ohm
 Rp = 1.7722e3; % ohm
+RL = [Rs, Rp];
 
 tc = 1e-3;
 
