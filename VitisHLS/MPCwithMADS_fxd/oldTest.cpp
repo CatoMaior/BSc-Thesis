@@ -6,10 +6,10 @@ int oldTest() {
 
 	int fail = 0;
 
-	float x[NX] = {0, 0};
-	float par[NP] = {3, 0.5};
-	float ref[NREF] = {5};
-	float uOpt[NU];
+	double x[NX] = {0, 0};
+	double par[NP] = {3, 0.5};
+	double ref[NREF] = {5};
+	double uOpt[NU];
 
 	data_in x_fxd[NX];
 	data_in par_fxd[NP];
@@ -19,47 +19,47 @@ int oldTest() {
 	data_u lastD_fxd = 0.5;
 
 	data_x zz;
-	zz.to_float();
+	zz.to_double();
 	data_u uu;
-	uu.to_float();
+	uu.to_double();
 	data_cost cc;
-	cc.to_float();
+	cc.to_double();
 
 	int simStep = 100;
 
 	// time for the switch to be ON during a PWM period
-	float timeOn;
-	float timeOn2;
+	double timeOn;
+	double timeOn2;
 
 	// time for the switch to be OFF during a PWM period
-	float timeOff;
-	float timeOff2;
+	double timeOff;
+	double timeOff2;
 
-	float d;
-	float dList[simStep];
-	float iLMin[simStep + 1];
-	float vOutMax[simStep + 1];
-	float iLMax[simStep];
-	float vOutMin[simStep];
-	float iLAvg[simStep];
-	float vOutAvg[simStep];
+	double d;
+	double dList[simStep];
+	double iLMin[simStep + 1];
+	double vOutMax[simStep + 1];
+	double iLMax[simStep];
+	double vOutMin[simStep];
+	double iLAvg[simStep];
+	double vOutAvg[simStep];
 
-	float A0f[N][N];
-	float A1f[N][N];
-	float bf[N];
-	float Ad0f[N][N];
-	float bd0f[N];
-	float Ad1f[N][N];
-	float bd1f[N];
+	double A0f[N][N];
+	double A1f[N][N];
+	double bf[N];
+	double Ad0f[N][N];
+	double bd0f[N];
+	double Ad1f[N][N];
+	double bd1f[N];
 
 	// file su cui scrivo stato e controllo del sistema ad ogni passo
 	FILE *fp;
 	// sequenza dello stato ad ogni passo
-	float xSeq[simStep * NX + NX];
+	double xSeq[simStep * NX + NX];
 	// sequenza dello stato ad ogni passo
-	float xPeakSeq[simStep * NX];
+	double xPeakSeq[simStep * NX];
 	// sequenza del controllo ad ogni passo
-	float uSeq[simStep * NU];
+	double uSeq[simStep * NU];
 
 	double error[simStep];
 
@@ -95,9 +95,9 @@ int oldTest() {
 	bd1f[0] = 0;
 	bd1f[1] = 0;
 
-	A0f[1][1] = -invC.to_float() / par[1];
-	A1f[1][1] = -invC.to_float() / par[1];
-	bf[0] = par[0] * invL.to_float();
+	A0f[1][1] = -invC.to_double() / par[1];
+	A1f[1][1] = -invC.to_double() / par[1];
+	bf[0] = par[0] * invL.to_double();
 
 	xSeq[0] = x[0];
 	xSeq[1] = x[1];
@@ -121,17 +121,17 @@ int oldTest() {
 
 		MPCwithMADS(x_fxd, lastD_fxd, par_fxd, ref_fxd, uOpt_fxd);
 
-		d = uOpt_fxd[0].to_float();
+		d = uOpt_fxd[0].to_double();
 		dList[i] = d;
 
-		if ((d < DMIN.to_float()) || (d > DMAX.to_float())) {
+		if ((d < DMIN.to_double()) || (d > DMAX.to_double())) {
 			fail = 1;
 			break;
 		}
 
 		// discretize the system model
-		timeOn = d * T.to_float();
-		timeOff = T.to_float() - timeOn;
+		timeOn = d * T.to_double();
+		timeOff = T.to_double() - timeOn;
 		timeOn2 = timeOn * timeOn;
 		timeOff2 = timeOff * timeOff;
 		Ad0f[1][1] = 1 + A0f[1][1] * timeOn + A0f[1][1] * A0f[1][1] * timeOn2 / 2;
@@ -171,11 +171,11 @@ int oldTest() {
 		error[i] = fabs(x[1] - ref[0]);
 
 		//		// add violation terms for current prediction
-		//		if (iLMax[i] > IMAX.to_float() + 0.1) {
+		//		if (iLMax[i] > IMAX.to_double() + 0.1) {
 		//			fail = 1;
 		//			break;
 		//		}
-		//		if (iLMin[i+1] < IMIN.to_float() - 0.1) {
+		//		if (iLMin[i+1] < IMIN.to_double() - 0.1) {
 		//			fail = 1;
 		//			break;
 		//		}

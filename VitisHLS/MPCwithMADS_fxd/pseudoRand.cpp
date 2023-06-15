@@ -16,13 +16,13 @@ void pseudoRand(data_rand randomVector[N]) {
 	// static ap_ufixed<45, 25, AP_TRN, AP_WRAP> R1shift;
 	// static ap_ufixed<45, 25, AP_TRN, AP_WRAP> R2shift;
 
-	static float R1shift;
-	static float R2shift;
+	static double R1shift;
+	static double R2shift;
 
 	// TODO restore fxd
-	// R1.to_float();
-	// R1shift.to_float();
-	// v[0].to_float(); // TODO restore
+	// R1.to_double();
+	// R1shift.to_double();
+	// v[0].to_double(); // TODO restore
 
 	// TODO restore fxd
 	// ap_uint<5> a = 27;

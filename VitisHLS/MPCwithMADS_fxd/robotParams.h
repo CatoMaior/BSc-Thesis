@@ -8,14 +8,14 @@
 // library for fixed point number representation
 #include "ap_fixed.h"
 
-//typedef float data_in;
-//typedef float data_out;
-//typedef float data_x;
-//typedef float data_u;
-//typedef float data_meshSize;
+//typedef double data_in;
+//typedef double data_out;
+//typedef double data_x;
+//typedef double data_u;
+//typedef double data_meshSize;
 //typedef int data_meshExp;
-//typedef float data_rand;
-//typedef float data_cost;
+//typedef double data_rand;
+//typedef double data_cost;
 //typedef int data_dir;
 typedef ap_fixed<12, 7, AP_TRN, AP_WRAP> data_in;
 typedef ap_ufixed<12, 0, AP_TRN, AP_WRAP> data_out;
@@ -57,7 +57,7 @@ typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
 
 // MPC input weight
 //static const ap_ufixed<32, 0, AP_TRN, AP_WRAP> R[NU][NU] = { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } };
-//static const float R[NU][NU] = { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } };
+//static const double R[NU][NU] = { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } };
 
 
 // MADS PARAMETERS:
@@ -82,15 +82,15 @@ static const data_u startingPoint[N] = { 0, 0, 0 };
 // ROBOT PARAMETERS:
 
 // T
-//static const float T  = 0.01;
+//static const double T  = 0.01;
 
 // T*r/2
 static const ap_ufixed<26, 0, AP_TRN, AP_WRAP> par1 = 0.00045;
-//static const float par1 = 0.00045;
+//static const double par1 = 0.00045;
 
 // T*r/(2*b)
 static const ap_ufixed<13, 0, AP_TRN, AP_WRAP> par2 = 0.0018;
-//static const float par2 = 0.0018;
+//static const double par2 = 0.0018;
 
 // duty cycle constraints
 static const data_u U1MIN = 0;

@@ -86,7 +86,9 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 		Ad[0][1] = 0;
 		Ad[1][0] = 0;
 		Ad[1][1] = 1;
-		for (int j = 0; j < N_POINTS * dOn; j++) {
+		int nOn = floor(N_POINTS * dOn);
+		double tStep = dOn * T / nOn;
+		for (int j = 0; j < nOn; j++) {
 			L = varL(x[0]);
 
 			// other A entries already set to their constant values
@@ -94,9 +96,9 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 			// other b entry already set to their constant value
 			b[0] = Rp * vIn / (L * (Rp + Rs + Rmos));
 			// other Ad entries already set to their constant values
-			Ad[0][0] = 1 + A[0][0] * T / N_POINTS;
-			bd[0] = b[0] * T / N_POINTS;
-			bd[1] = b[1] * T / N_POINTS;
+			Ad[0][0] = 1 + A[0][0] * tStep;
+			bd[0] = b[0] * tStep;
+			bd[1] = b[1] * tStep;
 
 			// predict system behavior
 			x[0] = Ad[0][0] * x[0] + bd[0];
@@ -107,15 +109,19 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 		vOutAvg = x[1];
 
 		// add violation term for current prediction
-		if (iL < IMIN)
+		if (iL < IMIN) 
 			violFunction += IMIN - iL;
+		if (iL > IMAX)
+			violFunction += IMAX - iL;
 
 		// OFF phase
 		// setting constant matrix entries
 		A[1][0] = Rp / (invC * (Rs + Rp));
 		A[1][1] = -1 / (invC * (Rs + Rp));
 		b[1] = (vIn - vD - iOut * (Rs + Rp)) / (invC * (Rs + Rp));
-		for (int j = 0; j < N_POINTS * dOff; j++) {
+		int nOff = N_POINTS - nOn;
+		tStep = dOff * T / nOff;
+		for (int j = 0; j < nOff; j++) {
 			L = varL(x[0]);
 
 			// other A entries already set to their constant values
@@ -123,12 +129,12 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 			A[0][1] = -Rp / (L * (Rs + Rp));
 			// other b entry already set to their constant value
 			b[0] = Rp * (vIn - vD) / (L * (Rs + Rp));
-			Ad[0][0] = 1 + A[0][0] * T / N_POINTS;
-			Ad[0][1] = A[0][1] * T / N_POINTS;
-			Ad[1][0] = A[1][0] * T / N_POINTS;
-			Ad[1][1] = 1 + A[1][1] * T / N_POINTS;
-			bd[0] = b[0] * T / N_POINTS;
-			bd[1] = b[1] * T / N_POINTS;
+			Ad[0][0] = 1 + A[0][0] * tStep;
+			Ad[0][1] = A[0][1] * tStep;
+			Ad[1][0] = A[1][0] * tStep;
+			Ad[1][1] = 1 + A[1][1] * tStep;
+			bd[0] = b[0] * tStep;
+			bd[1] = b[1] * tStep;
 
 			// predict the system behavior
 			x[0] = Ad[0][0] * x[0] + Ad[0][1] * x[1] + bd[0];
@@ -140,6 +146,8 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 		// add violation term for current prediction
 		if (iL > IMAX)
 			violFunction += iL - IMAX;
+		if (iL < IMIN)
+			violFunction += IMIN - iL;
 
 		// compute average current on real inductor and output voltage
 		vOutAvg += x[1];

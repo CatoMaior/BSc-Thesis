@@ -1,5 +1,5 @@
 #include "boostParams.h"
 
-float G1(float i) {
+double G1(double i) {
 	return (Rp * i + vin) / (Rs + Rp + Rmos);
 }

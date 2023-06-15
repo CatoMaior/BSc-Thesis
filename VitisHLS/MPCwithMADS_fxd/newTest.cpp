@@ -4,29 +4,29 @@
 #include <stdio.h>
 
 #define SIM_STEP 1200
-#define TIME_STEP 70.f
+#define TIME_STEP 100.f
 #define N_POINTS_TEST 1210
 
 int newTest() {
 	int fail = 0;
 
-	float x[NX] = {0, 0}; // {current through conservative inductor, output voltage}
-	float par[NP] = {vin, iout};
-	float ref[NREF] = {5};
+	double x[NX] = {0, 0}; // {current through conservative inductor, output voltage}
+	double par[NP] = {vin, iout};
+	double ref[NREF] = {5};
 
 	data_in x_fxd[NX];
 	data_in par_fxd[NP];
 	data_in ref_fxd[NREF];
 	data_out uOpt_fxd[NU] = {0.5};
 
-	float d;
-	float L;
-	float iL; // current through real inductor
+	double d;
+	double L;
+	double iL; // current through real inductor
 
-	float A[N][N];
-	float b[N];
-	float Ad[N][N];
-	float bd[N];
+	double A[N][N];
+	double b[N];
+	double Ad[N][N];
+	double bd[N];
 
 	FILE *iFp = fopen("seq/iSeq.dat", "w");
 	FILE *vFp = fopen("seq/vSeq.dat", "w");
@@ -83,8 +83,8 @@ int newTest() {
 		Ad[1][0] = 0;
 		Ad[1][1] = 1;
 
-		int nOn = N_POINTS_TEST * d;
-
+		int nOn = floor(N_POINTS_TEST * d);
+		double tStep = d * T / nOn;
 		for (int j = 0; j < nOn; j++) {
 			// discretize the system model step by step
 			L = varL(x[0]);
@@ -94,9 +94,9 @@ int newTest() {
 			// other b entry already set to their constant value
 			b[0] = Rp * par[0] / (L * (Rp + Rs + Rmos));
 			// other Ad entries already set to their constant values
-			Ad[0][0] = 1 + A[0][0] * T / N_POINTS_TEST;
-			bd[0] = b[0] * T / N_POINTS_TEST;
-			bd[1] = b[1] * T / N_POINTS_TEST;
+			Ad[0][0] = 1 + A[0][0] * tStep;
+			bd[0] = b[0] * tStep;
+			bd[1] = b[1] * tStep;
 
 			// predict system behavior
 			x[0] = Ad[0][0] * x[0] + bd[0];
@@ -113,7 +113,7 @@ int newTest() {
 		if (iL > IMAX + 0.5f) {
 			fail = k + 1;
 			printf("iL\' out of bounds: %f\n", iL);
-			break;
+			// break;
 		}
 
 		// OFF phase
@@ -121,7 +121,9 @@ int newTest() {
 		A[1][0] = Rp / (invC * (Rs + Rp));
 		A[1][1] = -1 / (invC * (Rs + Rp));
 		b[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
-		for (int j = 0; j < N_POINTS_TEST - nOn; j++) {
+		int nOff = N_POINTS_TEST - nOn;
+		tStep = (1 - d) * T / nOff;
+		for (int j = 0; j < nOff; j++) {
 			L = varL(x[0]);
 
 			// other A entries already set to their constant values
@@ -129,12 +131,12 @@ int newTest() {
 			A[0][1] = -Rp / (L * (Rs + Rp));
 			// other b entry already set to their constant value
 			b[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
-			Ad[0][0] = 1 + A[0][0] * T / N_POINTS_TEST;
-			Ad[0][1] = A[0][1] * T / N_POINTS_TEST;
-			Ad[1][0] = A[1][0] * T / N_POINTS_TEST;
-			Ad[1][1] = 1 + A[1][1] * T / N_POINTS_TEST;
-			bd[0] = b[0] * T / N_POINTS_TEST;
-			bd[1] = b[1] * T / N_POINTS_TEST;
+			Ad[0][0] = 1 + A[0][0] * tStep;
+			Ad[0][1] = A[0][1] * tStep;
+			Ad[1][0] = A[1][0] * tStep;
+			Ad[1][1] = 1 + A[1][1] * tStep;
+			bd[0] = b[0] * tStep;
+			bd[1] = b[1] * tStep;
 
 			// predict the system behavior
 			x[0] = Ad[0][0] * x[0] + Ad[0][1] * x[1] + bd[0];
