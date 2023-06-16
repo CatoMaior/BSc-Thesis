@@ -45,6 +45,5 @@ void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x 
 	fprintf(fp, "%f\t%f\n", initialCost[0], initialCost[1]);
 	fclose(fp);
 
-	printf("Cost function: %f\t Violation: %f\n", initialCost[0], initialCost[1]);
-
+	printf("%17s %10.6f %12s %f", "Cost function:", initialCost[0], "Violation:", initialCost[1]);
 }

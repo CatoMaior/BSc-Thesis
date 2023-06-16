@@ -3,16 +3,19 @@
 #include <math.h>
 #include <stdio.h>
 
-#define SIM_STEP 1200
-#define TIME_STEP 100.f
-#define N_POINTS_TEST 1210
+#define SIM_STEPS 750
+#define TC 50.f
+#define N_POINTS_TEST 38000
+#define REF1 5
+#define REF2 7
+#define I_MARGIN 0.1
 
 int newTest() {
 	int fail = 0;
 
 	double x[NX] = {0, 0}; // {current through conservative inductor, output voltage}
 	double par[NP] = {vin, iout};
-	double ref[NREF] = {5};
+	double ref[NREF] = {REF1};
 
 	data_in x_fxd[NX];
 	data_in par_fxd[NP];
@@ -36,16 +39,16 @@ int newTest() {
 	fclose(cFp);
 
 	// integrate the system along the control horizon
-	for (int k = 0; k < SIM_STEP; k++) {
+	for (int k = 0; k < SIM_STEPS; k++) {
 
-		printf("Step %d\t", k);
-		printf("d = %f\t", d);
+		printf("Step: %3d%9s%f", k, "Time: ", k * T);
+		printf("%6s%f", "d: ", d);
 
 		// compute vin increase
-		// par[0] = vin * (1 - exp(-k / TIME_STEP));
+		par[0] = vin * (1 - exp(-k / TC));
 
-		if (k == SIM_STEP / 2) {
-			ref[0] = 7;
+		if (k == 400) {
+			ref[0] = REF2;
 		}
 
 		for (int j = 0; j < NX; j++) {
@@ -110,9 +113,9 @@ int newTest() {
 		fprintf(vFp, "%f\n", x[1]);
 		fprintf(LFp, "%e\n", L);
 
-		if (iL > IMAX + 0.5f) {
+		if (iL > IMAX + I_MARGIN) {
 			fail = k + 1;
-			printf("iL\' out of bounds: %f\n", iL);
+			printf("%21s %f", "iL\' out of bounds:", iL);
 			// break;
 		}
 
@@ -139,8 +142,9 @@ int newTest() {
 			bd[1] = b[1] * tStep;
 
 			// predict the system behavior
+			double oldX0 = x[0];
 			x[0] = Ad[0][0] * x[0] + Ad[0][1] * x[1] + bd[0];
-			x[1] = Ad[1][0] * x[0] + Ad[1][1] * x[1] + bd[1];
+			x[1] = Ad[1][0] * oldX0 + Ad[1][1] * x[1] + bd[1];
 		}
 
 		iL = G0(x[0], x[1]);
@@ -150,11 +154,13 @@ int newTest() {
 		fprintf(vFp, "%f\n", x[1]);
 		fprintf(LFp, "%e\n", L);
 
-		if (iL > IMAX + 0.5f) {
+		if (iL > IMAX + I_MARGIN) {
 			fail = k + 1;
-			printf("iL out of bounds: %f\n", iL);
+			printf("%20s %f", "iL out of bounds:", iL);
 			// break;
 		}
+
+		printf("\n");
 
 	}
 
