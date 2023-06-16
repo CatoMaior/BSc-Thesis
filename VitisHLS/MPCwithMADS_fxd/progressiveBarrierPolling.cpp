@@ -35,7 +35,7 @@ void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u
 		// current point, or if the constraints are violated "less" in
 		// the test point than the current point, then the iteration
 		// is successful
-		else if (costTest[0] < cost[0]) {
+		else if (costTest[1] < cost[1] || (costTest[1] == cost[1] && costTest[0] < cost[0])) {
 
 			// this test point becomes the new optimum
 			for (int j = 0; j < N; j++) {
