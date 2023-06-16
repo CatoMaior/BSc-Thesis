@@ -112,7 +112,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 		if (iL < IMIN) 
 			violFunction += IMIN - iL;
 		if (iL > IMAX)
-			violFunction += IMAX - iL;
+			violFunction += iL - IMAX;
 
 		// OFF phase
 		// setting constant matrix entries
@@ -137,8 +137,9 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 			bd[1] = b[1] * tStep;
 
 			// predict the system behavior
+			data_x oldX0 = x[0];
 			x[0] = Ad[0][0] * x[0] + Ad[0][1] * x[1] + bd[0];
-			x[1] = Ad[1][0] * x[0] + Ad[1][1] * x[1] + bd[1];
+			x[1] = Ad[1][0] * oldX0 + Ad[1][1] * x[1] + bd[1];
 		}
 
 		iL = G0(x[0], x[1]);
