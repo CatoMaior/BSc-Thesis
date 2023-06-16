@@ -80,7 +80,6 @@ static const double R = 1;
 #define K 10
 
 // number of integration points per period
-// #define N_POINTS 20
 #define N_POINTS 20
 
 // initial frame size
