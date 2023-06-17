@@ -5,21 +5,23 @@
 ############################################################
 open_project MPCwithMADS_fxd
 set_top MPCwithMADS
-add_files MPCwithMADS_fxd/varL.cpp
-add_files MPCwithMADS_fxd/shiftOpt.cpp
-add_files MPCwithMADS_fxd/pseudoRand.cpp
-add_files MPCwithMADS_fxd/progressiveBarrierPolling.cpp
-add_files MPCwithMADS_fxd/myLib.h
-add_files MPCwithMADS_fxd/generatePollMatrix.cpp
-add_files MPCwithMADS_fxd/generatePollDirections.cpp
-add_files MPCwithMADS_fxd/costFunction.cpp
-add_files MPCwithMADS_fxd/boostParams.h
-add_files MPCwithMADS_fxd/MPCwithMADS.cpp
+add_files MPCwithMADS_fxd/G0.cpp
+add_files MPCwithMADS_fxd/G1.cpp
 add_files MPCwithMADS_fxd/MADS.cpp
-add_files -tb MPCwithMADS_fxd/tests.h -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
-add_files -tb MPCwithMADS_fxd/testMain.cpp -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
-add_files -tb MPCwithMADS_fxd/oldTest.cpp -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
-add_files -tb MPCwithMADS_fxd/newTest.cpp -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
+add_files MPCwithMADS_fxd/MPCwithMADS.cpp
+add_files MPCwithMADS_fxd/boostParams.h
+add_files MPCwithMADS_fxd/costFunction.cpp
+add_files MPCwithMADS_fxd/generatePollDirections.cpp
+add_files MPCwithMADS_fxd/generatePollMatrix.cpp
+add_files MPCwithMADS_fxd/myLib.h
+add_files MPCwithMADS_fxd/progressiveBarrierPolling.cpp
+add_files MPCwithMADS_fxd/pseudoRand.cpp
+add_files MPCwithMADS_fxd/shiftOpt.cpp
+add_files MPCwithMADS_fxd/varL.cpp
+add_files -tb MPCwithMADS_fxd/newTest.cpp -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
+add_files -tb MPCwithMADS_fxd/oldTest.cpp -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
+add_files -tb MPCwithMADS_fxd/testMain.cpp -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
+add_files -tb MPCwithMADS_fxd/tests.h -cflags "-Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas -Wno-unknown-pragmas" -csimflags "-Wno-unknown-pragmas"
 open_solution "solution1" -flow_target vivado
 set_part {xc7z020-clg484-1}
 create_clock -period 10 -name default

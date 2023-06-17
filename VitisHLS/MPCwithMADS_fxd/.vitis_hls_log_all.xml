@@ -7,6 +7,8 @@
       <mgLog/>
       <packageLog/>
       <csimLog>
+        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: nonzero return value." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-06-17T12:42:40.725+0200"/>
+        <logs message="ERROR: [SIM 211-100] CSim failed with errors." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-06-17T12:12:56.743+0200"/>
         <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:26:09.864+0200"/>
         <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:23:16.864+0200"/>
         <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:18:06.879+0200"/>
