@@ -1,4 +1,5 @@
 close all;
+f = 50e3;
 seqs = [ 
     "vSeq.dat", "v_{out}";
     "iSeq.dat", "i_L";
@@ -7,7 +8,9 @@ seqs = [
     "cSeq.dat", "cost";
 ];
 
-dSeq = readtable(strcat('../seq/', seqs(3, 1)),...
+% location = "../seq/";
+location = "../solution1/csim/build/seq/";
+dSeq = readtable(strcat(location, seqs(3, 1)),...
         'HeaderLines', 0, 'Delimiter','\n','ReadVariableNames',false).Var1;
 time = zeros(1, 2*length(dSeq));
 for i=1:length(dSeq)
