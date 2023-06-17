@@ -1,16 +1,16 @@
 #include "myLib.h"
 
-void MPCwithMADS(data_in x[NX], data_u lastD, data_in par[NP], data_in ref[NREF], data_out uOpt[NU]) {
-//#pragma HLS ARRAY_PARTITION variable=uOpt dim=1 complete
-//#pragma HLS ARRAY_PARTITION variable=par dim=1 complete
-//#pragma HLS ARRAY_PARTITION variable=ref dim=1 complete
-//#pragma HLS ARRAY_PARTITION variable=x dim=1 complete
-// TODO add pragma for lastD?
+void MPCwithMADS(data_x x[NX], data_u lastD, data_par par, data_x ref[NREF], data_u uOpt[NU]) {
+#pragma HLS ARRAY_PARTITION variable=uOpt dim=1 complete
+// #pragma HLS ARRAY_PARTITION variable=par dim=1 complete // ASK par is now a struct
+#pragma HLS ARRAY_PARTITION variable=ref dim=1 complete
+#pragma HLS ARRAY_PARTITION variable=x dim=1 complete
+// ASK add pragma for lastD?
 
 	// internal copies of input
 	data_x x_int[NX];
-	data_x par_int[NP];
 	data_x ref_int[NREF];
+	data_par par_int;
 
 	// flag for the initialization
 	static bool firstCall = true;
@@ -24,9 +24,8 @@ void MPCwithMADS(data_in x[NX], data_u lastD, data_in par[NP], data_in ref[NREF]
 	}
 
 	// internal copy of the parameters
-	for (int i = 0; i < NP; i++) {
-		par_int[i] = par[i];
-	}
+	par_int.iOut = par.iOut;
+	par_int.vIn = par.vIn;
 
 	// internal copy of the reference
 	for (int i = 0; i < NREF; i++) {

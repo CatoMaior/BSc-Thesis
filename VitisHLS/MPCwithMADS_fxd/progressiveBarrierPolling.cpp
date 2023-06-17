@@ -1,25 +1,25 @@
 #include "myLib.h"
 
-void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u pollMatrix[N][2*N], data_meshExp frameSize[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
-////#pragma HLS ALLOCATION instances=costFunction limit=6 function
+void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u pollMatrix[N][2*N], data_meshExp frameSize[N], data_x x[NX], data_u lastD, data_par par, data_x ref[NREF]) {
+//#pragma HLS ALLOCATION instances=costFunction limit=6 function
 
 	// flag indicating if one of the polling points is better than the current one
 	static bool success = false;
 
 	// point under test
 	data_u testPoint[N];
-	//#pragma HLS ARRAY_PARTITION variable=testPoint dim=1 complete
+	#pragma HLS ARRAY_PARTITION variable=testPoint dim=1 complete
 
 	// cost function and constraints violation of the test point
 	data_cost costTest[2];
-	//#pragma HLS ARRAY_PARTITION variable=costTest dim=1 complete
+	#pragma HLS ARRAY_PARTITION variable=costTest dim=1 complete
 
 	for (int i = 0; i < 2*N; i++) {
-		//#pragma HLS PIPELINE
+		#pragma HLS PIPELINE
 
 		// extract one point from the polling matrix
 		for (int j = 0; j < N; j++) {
-			//#pragma HLS UNROLL
+			#pragma HLS UNROLL
 			testPoint[j] = pollMatrix[j][i];
 		}
 
@@ -39,7 +39,7 @@ void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u
 
 			// this test point becomes the new optimum
 			for (int j = 0; j < N; j++) {
-				//#pragma HLS UNROLL
+				#pragma HLS UNROLL
 				currentPoint[j] = testPoint[j];
 			}
 			cost[0] = costTest[0];
@@ -52,13 +52,13 @@ void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u
 	// update the frame size
 	if (success == true) {
 		for (int i = 0; i < N; i++) {
-			//#pragma HLS UNROLL
+			#pragma HLS UNROLL
 			frameSize[i] = frameSize[i] + TAU;
 		}
 		success = false;
 	} else {
 		for (int i = 0; i < N; i++) {
-			//#pragma HLS UNROLL
+			#pragma HLS UNROLL
 			frameSize[i] = frameSize[i] - TAU;
 		}
 	}

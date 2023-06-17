@@ -1,9 +1,9 @@
 #include "boostParams.h"
-// #include "hls_math.h"
+#include "hls_math.h"
 #include "myLib.h"
 #include <stdio.h>
 
-void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
+void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], data_u lastD, data_par par, data_x ref[NREF]) {
 
 	// cost function computed in the current point
 	data_cost costFunction = 0;
@@ -12,10 +12,10 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 	data_cost violFunction = 0;
 
 	// input voltage
-	data_x vIn = par[0];
+	data_x vIn = par.vIn;
 
 	// output current
-	data_x iOut = par[1];
+	data_x iOut = par.iOut;
 
 	// voltage reference
 	data_x vOutRef = ref[0];
@@ -67,7 +67,6 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 	data_mat A[NX][NX], Ad[NX][NX];
 	data_mat b[NX], bd[NX];
 
-	// TODO choose right type
 	data_mat L;
 
 	// integrate the system along the control horizon
@@ -86,8 +85,8 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 		Ad[0][1] = 0;
 		Ad[1][0] = 0;
 		Ad[1][1] = 1;
-		int nOn = floor(N_POINTS * dOn);
-		double tStep = dOn * T / nOn;
+		ap_uint<5> nOn = hls::floor(N_POINTS * dOn);
+		ap_ufixed<64, 0, AP_TRN, AP_WRAP> tStep = dOn * T / nOn;
 		for (int j = 0; j < nOn; j++) {
 			L = varL(x[0]);
 
@@ -105,11 +104,11 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 			x[1] = Ad[1][1] * x[1] + bd[1];
 		}
 
-		iL = G1(x[0]);
+		iL = G1(x[0], par.vIn);
 		vOutAvg = x[1];
 
 		// add violation term for current prediction
-		if (iL < IMIN) 
+		if (iL < IMIN)
 			violFunction += IMIN - iL;
 		if (iL > IMAX)
 			violFunction += iL - IMAX;
@@ -119,7 +118,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 		A[1][0] = Rp / (invC * (Rs + Rp));
 		A[1][1] = -1 / (invC * (Rs + Rp));
 		b[1] = (vIn - vD - iOut * (Rs + Rp)) / (invC * (Rs + Rp));
-		int nOff = N_POINTS - nOn;
+		ap_uint<5> nOff = N_POINTS - nOn;
 		tStep = dOff * T / nOff;
 		for (int j = 0; j < nOff; j++) {
 			L = varL(x[0]);
@@ -142,7 +141,7 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 			x[1] = Ad[1][0] * oldX0 + Ad[1][1] * x[1] + bd[1];
 		}
 
-		iL = G0(x[0], x[1]);
+		iL = G0(x[0], x[1], par.vIn);
 
 		// add violation term for current prediction
 		if (iL > IMAX)
@@ -152,13 +151,15 @@ void costFunction(data_cost cost[2], data_u point[N], data_x measured_x[NX], dat
 
 		// compute average current on real inductor and output voltage
 		vOutAvg += x[1];
-		// TODO switch to fxd calculation
-		vOutAvg /= 2;
+
+		vOutAvg >>= 1;
 
 		// add cost terms for current prediction and duty cycle
 		vErr = vOutAvg - vOutRef;
 		costFunction += vErr * vErr * Q[1][1];
-		// TODO think about adding an if statement to avoid computing zeros on deltaU for i >= 2
+
+		if (i > HORC) continue;
+
 		deltaU = dOn - dList[i];
 		costFunction += deltaU * deltaU * R;
 	}
