@@ -1,0 +1,29 @@
+{
+	"folders": [
+		{
+			"name": "Vitis HLS",
+			"path": "VitisHLS/MPCwithMADS_fxd"
+		},
+		{
+			"name": "Simulink",
+			"path": "Simulink"
+		},
+		{
+			"path": "Latex",
+			"name": "Latex"
+		},
+		{
+			"path": ".gitignore",
+			"name": "gitignore"
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"numbers": "cpp"
+		}
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": []
+	}
+}
