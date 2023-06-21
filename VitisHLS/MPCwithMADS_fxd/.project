@@ -42,6 +42,16 @@
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/solution1/.tcls</location>
 		</link>
 		<link>
+			<name>source/G0.cpp</name>
+			<type>1</type>
+			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/G0.cpp</location>
+		</link>
+		<link>
+			<name>source/G1.cpp</name>
+			<type>1</type>
+			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/G1.cpp</location>
+		</link>
+		<link>
 			<name>source/MADS.cpp</name>
 			<type>1</type>
 			<location>Z:/Documents/IETI/Terzo_anno/Tesi/matlab/Codice/VitisHLS/MPCwithMADS_fxd/MADS.cpp</location>

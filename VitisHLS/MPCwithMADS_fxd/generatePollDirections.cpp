@@ -1,3 +1,4 @@
+#include <math.h>
 #include "myLib.h"
 #include "hls_math.h"
 

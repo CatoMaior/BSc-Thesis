@@ -1,11 +1,10 @@
 #include "hls_math.h"
 #include "boostParams.h"
+#include "math.h"
 
-using namespace hls; // TODO compile errors here
+using namespace hls;
 
-// TODO choose right type
 data_mat varL(data_mat i) {
-	// return Lnom;
 	data_mat x1 = Lsat / Lnom;
 	data_mat x2 = sigmaL;
 	data_mat x3 = IL;

@@ -1,6 +1,6 @@
 #include "myLib.h"
 
-void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u pollMatrix[N][2*N], data_meshExp frameSize[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
+void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u pollMatrix[N][2*N], data_meshExp frameSize[N], data_x x[NX], data_u lastD, data_par par, data_x ref[NREF]) {
 //#pragma HLS ALLOCATION instances=costFunction limit=6 function
 
 	// flag indicating if one of the polling points is better than the current one
@@ -35,7 +35,7 @@ void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u
 		// current point, or if the constraints are violated "less" in
 		// the test point than the current point, then the iteration
 		// is successful
-		else if (costTest[0] < cost[0]) {
+		else if (costTest[1] < cost[1] || (costTest[1] == cost[1] && costTest[0] < cost[0])) {
 
 			// this test point becomes the new optimum
 			for (int j = 0; j < N; j++) {

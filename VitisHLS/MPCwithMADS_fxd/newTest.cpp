@@ -1,190 +1,177 @@
-#include <math.h>
-#include <stdio.h>
 #include "boostParams.h"
 #include "myLib.h"
+#include <math.h>
+#include <stdio.h>
+
+#define td() to_double()
+
+#define SIM_STEPS 750
+#define TC 50.f
+#define N_POINTS_TEST 38000
+#define REF1 5
+#define REF2 7
+#define V_IN 3
+#define I_OUT 0.5
+#define I_MARGIN 0.1
 
 int newTest() {
 	int fail = 0;
 
-	float x[NX] = {0, 0};
-	float par[NP] = {3, 0.5};
-	float ref[NREF] = {5};
-	float uOpt[NU];
-	
-	data_in x_fxd[NX];
-	data_in par_fxd[NP];
-	data_in ref_fxd[NREF];
-	data_out uOpt_fxd[NU];
-	// TODO choose right type
-	data_u lastD_fxd = 0.5;
-	
-	int simStep = 100;
+	double x[NX] = {0, 0}; // {current through conservative inductor, output voltage}
+	double par[NP] = {V_IN, I_OUT};
+	double ref[NREF] = {REF1};
 
-	// time for the switch to be ON during a PWM period
-	float timeOn;
-	float timeOn2;
+	data_x x_fxd[NX];
+	data_par par_fxd = {V_IN, I_OUT};
+	data_x ref_fxd[NREF];
+	data_u uOpt_fxd[NU] = {0.5};
 
-	// time for the switch to be OFF during a PWM period
-	float timeOff;
-	float timeOff2;
+	double d;
+	double L;
+	double iL; // current through real inductor
 
-	float d;
-	float vL;
-	float L;
-	float iLMin[simStep + 1];
-	float vOutMax[simStep + 1];
-	float iLMax[simStep];
-	float vOutMin[simStep];
-	float iLAvg[simStep];
-	float vOutAvg[simStep];
+	double A[N][N];
+	double b[N];
+	double Ad[N][N];
+	double bd[N];
 
-	float Af[N][N] = {0};
-	float bf[N] = {0};
-	float Adf[N][N];
-	float bdf[N];
-	
-	// file su cui scrivo stato e controllo del sistema ad ogni passo
-	FILE *fp;
-	// sequenza dello stato ad ogni passo
-	float xSeq[simStep * NX + NX];
-	// sequenza dello stato ad ogni passo
-	float xPeakSeq[simStep * NX];
-	// sequenza del controllo ad ogni passo
-	float uSeq[simStep * NU];
+	FILE *iFp = fopen("seq/iSeq.dat", "w");
+	FILE *vFp = fopen("seq/vSeq.dat", "w");
+	FILE *uFp = fopen("seq/uSeq.dat", "w");
+	FILE *LFp = fopen("seq/LSeq.dat", "w");
+	FILE *cFp = fopen("seq/cSeq.dat", "w"); // empty cSeq file
+	fclose(cFp);
 
-	double error[simStep];
-
-	iLMin[0] = x[0];
-	vOutMax[0] = x[1];
-
-	bf[1] = -iout / invC; // TODO error here
-
-	xSeq[0] = x[0];
-	xSeq[1] = x[1];
-	
 	// integrate the system along the control horizon
-	for (int i = 0; i < simStep; i++) {
+	for (int k = 0; k < SIM_STEPS; k++) {
 
-		if (i == simStep / 2) {
-			ref[0] = 7;
+		printf("Step: %3d%9s%f", k, "Time: ", k * T);
+		printf("%5s %8f", "d:", d);
+
+		// compute vin increase
+		par[0] = V_IN * (1 - exp(-k / TC));
+
+		if (k == 400) {
+			ref[0] = REF2;
 		}
-
+		par_fxd.vIn = par[0];
 		for (int j = 0; j < NX; j++) {
 			x_fxd[j] = x[j];
 		}
-		for (int j = 0; j < NP; j++) {
-			par_fxd[j] = par[j];
-		}
+		
 		for (int j = 0; j < NREF; j++) {
 			ref_fxd[j] = ref[j];
 		}
 
-		MPCwithMADS(x_fxd, lastD_fxd, par_fxd, ref_fxd, uOpt_fxd);
+		//uOpt_fxd[0] is passed as lastD
+		MPCwithMADS(x_fxd, uOpt_fxd[0], par_fxd, ref_fxd, uOpt_fxd);
 
-		d = uOpt_fxd[0].to_float();
+		d = uOpt_fxd[0];
+		// d = 0.2;
 
-		if ((d < DMIN.to_float()) || (d > DMAX.to_float())) {
-			fail = 1;
+		// write this cycle duty cycle to file
+		fprintf(uFp, "%f\n", d);
+
+		if ((d < DMIN) || (d > DMAX)) {
+			fail = k + 1;
+			printf("d out of bounds: %f\n", d);
 			break;
 		}
-
-		// discretize the system model
-		timeOn = d * T.to_float();
-		timeOff = T.to_float() - timeOn;
 
 		// ON phase
-		for (int j = 0; j < N_POINTS * d; j++) {
-			vL = par[0] - Rs.to_float() * iLMax[j];
-			L = varL(iLMax[i] - vL / Rp.to_float());
+		// setting constant matrix entries
+		A[0][1] = 0;
+		A[1][0] = 0;
+		A[1][1] = 0;
+		b[1] = -I_OUT / invC.td();
+		Ad[0][1] = 0;
+		Ad[1][0] = 0;
+		Ad[1][1] = 1;
 
+		int nOn = floor(N_POINTS_TEST * d);
+		double tStep = d * T.td() / nOn;
+		for (int j = 0; j < nOn; j++) {
 			// discretize the system model step by step
-			Af[0][0] = (-Rp * (Rs + Rmos)).to_float() / (L * (Rp + Rs + Rmos).to_float());
-			bf[0] = Rp.to_float() * par[0] / (L * (Rp + Rs + Rmos).to_float());
-			Adf[0][0] = 1 + Af[0][0] * d * T.to_float() / (N_POINTS * d);
-			bdf[0] = bf[0] * d * T.to_float() / (N_POINTS * d);
-			bdf[0] = bf[1] * d * T.to_float() / (N_POINTS * d);
+			L = varL(x[0]);
+
+			// other A entries already set to their constant values
+			A[0][0] = (-Rp * (Rs + Rmos)).td() / (L * (Rp + Rs + Rmos).td());
+			// other b entry already set to their constant value
+			b[0] = Rp.td() * par[0] / (L * (Rp + Rs + Rmos).td());
+			// other Ad entries already set to their constant values
+			Ad[0][0] = 1 + A[0][0] * tStep;
+			bd[0] = b[0] * tStep;
+			bd[1] = b[1] * tStep;
 
 			// predict system behavior
-			iLMax[i] = Af[0][0] * iLMin[i] + bf[0];
-			vOutMin[i] = Af[1][1] * vOutMax[i];
+			x[0] = Ad[0][0] * x[0] + bd[0];
+			x[1] = Ad[1][1] * x[1] + bd[1];
 		}
 
-		iLMin[i + 1] = iLMax[i];
-		vOutMax[i + 1] = vOutMin[i];
+		iL = G1(x[0], par[0]);
+
+		// write state after on phase to file
+		fprintf(iFp, "%f\n", iL);
+		fprintf(vFp, "%f\n", x[1]);
+		fprintf(LFp, "%e\n", L);
+
+		if (iL > IMAX.td() + I_MARGIN) {
+			fail = k + 1;
+			printf("%21s %f", "iL\' out of bounds:", iL);
+			// break;
+		}
 
 		// OFF phase
-		for (int j = 0; j < N_POINTS * (1 - d); j++) {
-			vL = par[0] - vOutMin[i] - vD.to_float() - Rs.to_float() * iLMin[i];
-			L = varL(iLMin[i + 1] - vL / Rp.to_float());
+		// setting constant matrix entries
+		A[1][0] = Rp / (invC * (Rs + Rp));
+		A[1][1] = -1 / (invC * (Rs + Rp));
+		b[1] = (par[0] - vD.td() - I_OUT * (Rs + Rp).td()) / (invC * (Rs + Rp)).td();
+		int nOff = N_POINTS_TEST - nOn;
+		tStep = (1 - d) * T.td() / nOff;
+		for (int j = 0; j < nOff; j++) {
+			L = varL(x[0]);
 
-			// discretize the system model step by step
-			Af[0][0] = (-Rs * Rp).to_float() / L;
-			Af[0][1] = -Rp.to_float() / L;
-			bf[0] = Rp.to_float() * (par[0] - vD.to_float()) / L;
-			Adf[0][0] = 1 + Af[0][0] * (1 - d) * T.to_float() / (N_POINTS * (1 - d));
-			Adf[0][1] = Af[0][1] * (1 - d) * T.to_float() / (N_POINTS * (1 - d));
-			Adf[1][0] = Af[1][0] * (1 - d) * T.to_float() / (N_POINTS * (1 - d));
-			Adf[1][1] = 1 + Af[1][1] * (1 - d) * T.to_float() / (N_POINTS * (1 - d));
-			bf[0] = bf[0] * (1 - d) * T.to_float() / (N_POINTS * (1 - d));
-			bf[1] = bf[1] * (1 - d) * T.to_float() / (N_POINTS * (1 - d));
+			// other A entries already set to their constant values
+			A[0][0] = (-Rs * Rp).td() / (L * (Rs + Rp).td());
+			A[0][1] = -Rp.td() / (L * (Rs + Rp).td());
+			// other b entry already set to their constant value
+			b[0] = Rp.td() * (par[0] - vD.td()) / (L * (Rs + Rp).td());
+			Ad[0][0] = 1 + A[0][0] * tStep;
+			Ad[0][1] = A[0][1] * tStep;
+			Ad[1][0] = A[1][0] * tStep;
+			Ad[1][1] = 1 + A[1][1] * tStep;
+			bd[0] = b[0] * tStep;
+			bd[1] = b[1] * tStep;
 
 			// predict the system behavior
-			iLMin[i + 1] = Adf[0][0] * iLMax[i] + Adf[0][1] * vOutMin[i] + bf[0];
-			vOutMax[i + 1] = Adf[1][0] * iLMax[i] + Adf[1][1] * vOutMin[i] + bf[1];
+			double oldX0 = x[0];
+			x[0] = Ad[0][0] * x[0] + Ad[0][1] * x[1] + bd[0];
+			x[1] = Ad[1][0] * oldX0 + Ad[1][1] * x[1] + bd[1];
 		}
 
-		x[0] = iLMin[i + 1];
-		x[1] = vOutMax[i + 1];
+		iL = G0(x[0], x[1], par[0]);
 
-		// salvo lo stato attuale in xSeq
-		for (int j = i * NX; j < (i + 1) * NX; j++) {
-			xSeq[NX + j] = x[j - (i * NX)];
-		}
-		// salvo il controllo attuale in uSeq
-		for (int j = i * NU; j < (i + 1) * NU; j++) {
-			uSeq[j] = d;
-		}
-		// salvo lo stato attuale in xSeq
-		for (int j = i * NX; j < (i + 1) * NX; j += 2) {
-			xPeakSeq[j] = iLMax[i];
-			xPeakSeq[j + 1] = vOutMin[i];
+		// write state after off phase to file
+		fprintf(iFp, "%f\n", iL);
+		fprintf(vFp, "%f\n", x[1]);
+		fprintf(LFp, "%e\n", L);
+
+		if (iL > IMAX.td() + I_MARGIN) {
+			fail = k + 1;
+			printf("%20s %f", "iL out of bounds:", iL);
+			// break;
 		}
 
-		error[i] = fabs(x[1] - ref[0]);
+		printf("\n");
 
-		// check violation
-		if (iLMax[i] > IMAX.to_float() + 0.5f) {
-			fail = 1;
-			break;
-		}
-		if (iLMin[i+1] < IMIN.to_float() - 0.5f) {
-			fail = 1;
-			break;
-		}
-
-		lastD_fxd = uOpt_fxd[0];
 	}
 
-	// scrivo sul file xSeq.dat la sequenza di stati ottenuta durante la simulazione
-	fp = fopen("xSeq.dat", "w");
-	for (int i = 0; i < simStep * NX + NX; i++) {
-		fprintf(fp, "%f\n", xSeq[i]);
-	}
-	fclose(fp);
+	printf("Simulation returned %d\n", fail);
 
-	// scrivo sul file uSeq.dat la sequenza di controlli ottenuta durante la simulazione
-	fp = fopen("uSeq.dat", "w");
-	for (int i = 0; i < simStep * NU; i++) {
-		fprintf(fp, "%f\n", uSeq[i]);
-	}
-	fclose(fp);
+	fclose(iFp);
+	fclose(vFp);
+	fclose(uFp);
+	fclose(LFp);
 
-	// scrivo sul file xSeq.dat la sequenza di stati ottenuta durante la simulazione
-	fp = fopen("xPeakSeq.dat", "w");
-	for (int i = 0; i < simStep * NX; i++) {
-		fprintf(fp, "%f\n", xPeakSeq[i]);
-	}
-	fclose(fp);
-	
-	return fail;
+	return 0;
 }

@@ -4,7 +4,7 @@ function P = generatePollMatrix(frameSize, meshSize, currentPoint)
     n = numel(currentPoint);
 
     % random vector
-    v = rand(n, 1) * 2 - 1;
+    v = pseudoRand();
 
     % Householder matrix
     H = eye(n) - 2 * (v * v');

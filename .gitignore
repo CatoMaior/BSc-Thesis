@@ -13,3 +13,4 @@ VitisHLS/MPCwithMADS_fxd/MPCwithMADS_fxd.code-workspace
 csim.exe
 test
 *.dat
+seq

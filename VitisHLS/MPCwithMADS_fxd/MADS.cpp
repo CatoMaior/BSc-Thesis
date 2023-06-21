@@ -1,6 +1,7 @@
+#include <stdio.h>
 #include "myLib.h"
 
-void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
+void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_par par, data_x ref[NREF]) {
 
 	// initial predefined frame size
 	data_meshExp frameIdx[N];
@@ -21,8 +22,6 @@ void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x 
 	// compute the cost function and the constraints violation in the initial point
 	costFunction(initialCost, optimum, x, lastD, par, ref);
 
-	// TODO restart here after updating costFunction
-
 	// MADS algo iterates K times
 	for (int i = 0; i < K; i++) {
 
@@ -42,4 +41,9 @@ void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x 
 		progressiveBarrierPolling(initialCost, optimum, pollMatrix, frameIdx, x, lastD, par, ref);
 	}
 
+	FILE *fp = fopen("seq/cSeq.dat", "a");
+	fprintf(fp, "%f\t%f\n", initialCost[0], initialCost[1]);
+	fclose(fp);
+
+	printf("%17s %10.6f %12s %f", "Cost function:", initialCost[0], "Violation:", initialCost[1]);
 }

@@ -1,3 +1,5 @@
+clear pseudoRand;
+
 %% Converter parameters
 f = 50e3; % Hz
 

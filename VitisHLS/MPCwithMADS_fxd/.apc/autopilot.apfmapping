@@ -12,6 +12,8 @@
     <originFiles name="pseudoRand.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\pseudoRand.cpp"/>
     <originFiles name="shiftOpt.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\shiftOpt.cpp"/>
     <originFiles name="varL.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\varL.cpp"/>
+    <originFiles name="G0.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\G0.cpp"/>
+    <originFiles name="G1.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\G1.cpp"/>
   </source>
   <testbench>
     <originFiles name="newTest.cpp" path="Z:\Documents\IETI\Terzo_anno\Tesi\matlab\Codice\VitisHLS\MPCwithMADS_fxd\newTest.cpp"/>
