@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "myLib.h"
 
-void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_par par, data_x ref[NREF]) {
+void MADS(data_u optimum[N], data_x x[NX], data_u lastD, data_x par[NP], data_x ref[NREF]) {
 
 	// initial predefined frame size
 	data_meshExp frameIdx[N];

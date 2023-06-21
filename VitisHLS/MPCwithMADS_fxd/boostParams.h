@@ -1,26 +1,37 @@
 #ifndef _BOOSTPARAMS_HPP_
 #define _BOOSTPARAMS_HPP_
 
-#include "ap_fixed.h"
 #include <math.h>
 
 // PARAMETERS AND FUNCTIONS DECLARED IN THIS HEADER DEPEND ON THE APPLICATION
 
 // DATA TYPES:
 
-typedef ap_fixed<18, 7, AP_TRN, AP_WRAP> data_x;
-typedef ap_ufixed<18, 0, AP_TRN, AP_WRAP> data_u;
-typedef ap_ufixed<36, 12, AP_TRN, AP_WRAP> data_meshSize;
-typedef ap_int<6> data_meshExp;
-typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_rand;
-typedef ap_ufixed<32, 9, AP_TRN, AP_WRAP> data_cost;
-typedef ap_int<12> data_dir;
-typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
+// library for fixed point number representation
+//#include "ap_fixed.h"
 
-typedef struct s_par {
-    ap_ufixed<18, 2, AP_TRN, AP_WRAP> vIn;
-    ap_ufixed<1, 0, AP_TRN, AP_WRAP> iOut;
-} data_par;
+// TODO switch to fxd
+// typedef ap_fixed<12, 7, AP_TRN, AP_WRAP> data_in;
+// typedef ap_fixed<12, 2, AP_TRN, AP_WRAP> data_out;
+// typedef ap_fixed<18, 7, AP_TRN, AP_WRAP> data_x;
+// typedef ap_fixed<18, 2, AP_TRN, AP_WRAP> data_u;
+// typedef ap_ufixed<36, 12, AP_TRN, AP_WRAP> data_meshSize;
+// typedef ap_int<6> data_meshExp;
+// typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_rand;
+// typedef ap_ufixed<32, 9, AP_TRN, AP_WRAP> data_cost;
+// typedef ap_int<12> data_dir;
+// typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
+
+typedef double data_in;
+typedef double data_out;
+typedef double data_x;
+typedef double data_u;
+typedef double data_meshSize;
+typedef double data_meshExp;
+typedef double data_rand;
+typedef double data_cost;
+typedef double data_dir;
+typedef double data_mat;
 
 
 // MPC PARAMETERS:
@@ -51,13 +62,17 @@ typedef struct s_par {
 #define N 2
 
 #define C 1
-static const ap_ufixed<1, 0, AP_TRN, AP_WRAP> expC = 0.5; // 2^-c
+// TODO switch to fxd
+// static const ap_ufixed<1, 0, AP_TRN, AP_WRAP> expC = 0.5; //2^-c
+static const double expC = 0.5; // 2^-c
 
-static const ap_ufixed<3, 3, AP_TRN, AP_WRAP> Q[NX][NX] = {{0, 0}, {0, 5}};
+// MPC state weights TODO switch to fxd
+// static const ap_ufixed<3, 3, AP_TRN, AP_WRAP> Q[NX][NX] = { { 0, 0 }, { 0, 5 } };
+static const double Q[NX][NX] = {{0, 0}, {0, 5}};
 
-// MPC input weight
-static const ap_uint<1> R = 1;
-
+// MPC input weight TODO switch to fxd
+// static const ap_ufixed<13, 0, AP_TRN, AP_WRAP> R = 1;
+static const double R = 1;
 
 // MADS PARAMETERS:
 
@@ -68,7 +83,7 @@ static const ap_uint<1> R = 1;
 #define N_POINTS 20
 
 // initial frame size
-static const data_meshExp D[N] = {-8, -8};
+static const data_meshExp D[N] = { -8, -8 };
 
 // frame size update
 // successful iteration --> frameSize = frameSize / (2*TAU)
@@ -77,46 +92,71 @@ static const data_meshExp D[N] = {-8, -8};
 #define TAU 1
 
 // MADS starting point
-static const data_u startingPoint[N] = {0.5, 0.5};
+static const data_u startingPoint[N] = { 0.5, 0.5 };
+
 
 // BOOST CONVERTER PARAMETERS:
 
-// inductance
-static const ap_ufixed<34, 0, AP_TRN, AP_WRAP> Lnom = 35.9848e-6;
-static const ap_ufixed<34, 0, AP_TRN, AP_WRAP> Lsat = 0.5340e-6;
-static const ap_ufixed<19, 1, AP_TRN, AP_WRAP> sigmaL = 1.1704;
-static const ap_ufixed<18, 2, AP_TRN, AP_WRAP> IL = 2.0973;
-static const ap_ufixed<16, 0, AP_TRN, AP_WRAP> Rs = 0.0462;
-static const ap_ufixed<16, 11, AP_TRN, AP_WRAP> Rp = 1.7722e3;
+// inductance TODO switch to fxd for every entry
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lnom = 35.9848e-6;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Lsat = 0.5340e-6;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> sigmaL = 1.1704;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> IL = 2.0973;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rs = 0.0462;
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rp = 1.7722e3;
 
-// capacitance
-static const ap_ufixed<19, 0, AP_TRN, AP_WRAP> invC = 330e-6;
+static const double Lnom = 35.9848e-6;
+static const double Lsat = 0.5340e-6;
+static const double sigmaL = 1.1704;
+static const double IL = 2.0973;
+static const double Rs = 0.0462;
+static const double Rp = 1.7722e3;
 
-// MOS
-static const ap_ufixed<2, 0, AP_TRN, AP_WRAP> Rmos = 250e-3;
 
-// diode
-static const ap_ufixed<7, 0, AP_TRN, AP_WRAP> vD = 0.7;
+// TODO delete after updating everything
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> invL = 1e4;
 
-// PWM period (1/f, with f = 50 kHz)
-static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> T = 2e-5;
+// iout TODO switch to fxd
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> iout = 0.5;
+static const double iout = 0.5;
+
+// iout TODO switch to fxd (choose right type)
+static const double vin = 3;
+
+// capacitance TODO switch to fxd
+// static const ap_fixed<17, 17, AP_TRN, AP_WRAP> invC = 330e-6;
+static const double invC = 330e-6;
+
+// MOS TODO switch to fxd
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> Rmos = 250e-3;
+static const double Rmos = 250e-3;
+
+// diode TODO switch to fxd
+// static const ap_fixed<15, 15, AP_TRN, AP_WRAP> vD = 0.7;
+static const double vD = 0.7;
+
+// PWM period (1/f, with f = 50 kHz) (note: this type is right) TODO switch to fxd
+// static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> T  = 2e-5;
+static const double T = 2e-5;
 
 // duty cycle constraints
-static const data_u DMIN = 0.2;
-static const data_u DMAX = 0.8;
+static const data_out DMIN = 0.2;
+static const data_out DMAX = 0.8;
 
 // current constraints
-static const data_x IMIN = -2.5;
-static const data_x IMAX = 2.5;
+// static const data_in IMIN = -2.5;
+// static const data_in IMAX = 2.5;
+static const data_in IMIN = -1e10;
+static const data_in IMAX = 1e10;
 
 // BOOST CONVERTER DYNAMICS:
 // x = [iL; vOut]
 // switch ON  -->  dx/dt = A0 x + b
 // switch OFF -->  dx/dt = A1 x + b
 // constant matrices elements
-// static data_mat A0[NX][NX] = { { 0, 0 }, { 0, 0 } };
-// static data_mat A1[NX][NX] = { { 0, -invL }, { invC, 0 } };
-// static data_mat b[NX] = { 0, 0 };
+//static data_mat A0[NX][NX] = { { 0, 0 }, { 0, 0 } };
+//static data_mat A1[NX][NX] = { { 0, -invL }, { invC, 0 } };
+//static data_mat b[NX] = { 0, 0 };
 
 // BOOST CONVERTER DYNAMICS (discrete time):
 // switching system --> during the k-th time step,
@@ -127,14 +167,16 @@ static const data_x IMAX = 2.5;
 // switch ON  -->  x_(k+1/2) = Ad0 x_k + bd0
 // switch OFF -->  x_(k+1) = Ad1 x_(k+1/2) + bd1
 // constant matrices elements
-// static data_mat Ad0[NX][NX] = { { 1, 0 }, { 0, 0 } };
-// static data_mat Ad1[NX][NX] = { { 0, 0 }, { 0, 0 } };
-// static data_mat bd0[NX] = { 0, 0 };
-// static data_mat bd1[NX] = { 0, 0 };
+//static data_mat Ad0[NX][NX] = { { 1, 0 }, { 0, 0 } };
+//static data_mat Ad1[NX][NX] = { { 0, 0 }, { 0, 0 } };
+//static data_mat bd0[NX] = { 0, 0 };
+//static data_mat bd1[NX] = { 0, 0 };
+
 
 // OTHER CONSTANTS
 
-// pi value
-static const ap_ufixed<32, 2, AP_TRN, AP_WRAP> pi = M_PI;
+// pi value TODO switch to fxd
+// static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> pi = M_PI;
+static const double pi = M_PI;
 
 #endif

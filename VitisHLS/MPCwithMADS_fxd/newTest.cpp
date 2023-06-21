@@ -3,28 +3,24 @@
 #include <math.h>
 #include <stdio.h>
 
-#define td() to_double()
-
 #define SIM_STEPS 750
 #define TC 50.f
 #define N_POINTS_TEST 38000
 #define REF1 5
 #define REF2 7
-#define V_IN 3
-#define I_OUT 0.5
 #define I_MARGIN 0.1
 
 int newTest() {
 	int fail = 0;
 
 	double x[NX] = {0, 0}; // {current through conservative inductor, output voltage}
-	double par[NP] = {V_IN, I_OUT};
+	double par[NP] = {vin, iout};
 	double ref[NREF] = {REF1};
 
-	data_x x_fxd[NX];
-	data_par par_fxd = {V_IN, I_OUT};
-	data_x ref_fxd[NREF];
-	data_u uOpt_fxd[NU] = {0.5};
+	data_in x_fxd[NX];
+	data_in par_fxd[NP];
+	data_in ref_fxd[NREF];
+	data_out uOpt_fxd[NU] = {0.5};
 
 	double d;
 	double L;
@@ -46,19 +42,21 @@ int newTest() {
 	for (int k = 0; k < SIM_STEPS; k++) {
 
 		printf("Step: %3d%9s%f", k, "Time: ", k * T);
-		printf("%5s %8f", "d:", d);
+		printf("%6s%f", "d: ", d);
 
 		// compute vin increase
-		par[0] = V_IN * (1 - exp(-k / TC));
+		par[0] = vin * (1 - exp(-k / TC));
 
 		if (k == 400) {
 			ref[0] = REF2;
 		}
-		par_fxd.vIn = par[0];
+
 		for (int j = 0; j < NX; j++) {
 			x_fxd[j] = x[j];
 		}
-		
+		for (int j = 0; j < NP; j++) {
+			par_fxd[j] = par[j];
+		}
 		for (int j = 0; j < NREF; j++) {
 			ref_fxd[j] = ref[j];
 		}
@@ -83,21 +81,21 @@ int newTest() {
 		A[0][1] = 0;
 		A[1][0] = 0;
 		A[1][1] = 0;
-		b[1] = -I_OUT / invC.td();
+		b[1] = -iout / invC;
 		Ad[0][1] = 0;
 		Ad[1][0] = 0;
 		Ad[1][1] = 1;
 
 		int nOn = floor(N_POINTS_TEST * d);
-		double tStep = d * T.td() / nOn;
+		double tStep = d * T / nOn;
 		for (int j = 0; j < nOn; j++) {
 			// discretize the system model step by step
 			L = varL(x[0]);
 
 			// other A entries already set to their constant values
-			A[0][0] = (-Rp * (Rs + Rmos)).td() / (L * (Rp + Rs + Rmos).td());
+			A[0][0] = (-Rp * (Rs + Rmos)) / (L * (Rp + Rs + Rmos));
 			// other b entry already set to their constant value
-			b[0] = Rp.td() * par[0] / (L * (Rp + Rs + Rmos).td());
+			b[0] = Rp * par[0] / (L * (Rp + Rs + Rmos));
 			// other Ad entries already set to their constant values
 			Ad[0][0] = 1 + A[0][0] * tStep;
 			bd[0] = b[0] * tStep;
@@ -108,14 +106,14 @@ int newTest() {
 			x[1] = Ad[1][1] * x[1] + bd[1];
 		}
 
-		iL = G1(x[0], par[0]);
+		iL = G1(x[0]);
 
 		// write state after on phase to file
 		fprintf(iFp, "%f\n", iL);
 		fprintf(vFp, "%f\n", x[1]);
 		fprintf(LFp, "%e\n", L);
 
-		if (iL > IMAX.td() + I_MARGIN) {
+		if (iL > IMAX + I_MARGIN) {
 			fail = k + 1;
 			printf("%21s %f", "iL\' out of bounds:", iL);
 			// break;
@@ -125,17 +123,17 @@ int newTest() {
 		// setting constant matrix entries
 		A[1][0] = Rp / (invC * (Rs + Rp));
 		A[1][1] = -1 / (invC * (Rs + Rp));
-		b[1] = (par[0] - vD.td() - I_OUT * (Rs + Rp).td()) / (invC * (Rs + Rp)).td();
+		b[1] = (par[0] - vD - iout * (Rs + Rp)) / (invC * (Rs + Rp));
 		int nOff = N_POINTS_TEST - nOn;
-		tStep = (1 - d) * T.td() / nOff;
+		tStep = (1 - d) * T / nOff;
 		for (int j = 0; j < nOff; j++) {
 			L = varL(x[0]);
 
 			// other A entries already set to their constant values
-			A[0][0] = (-Rs * Rp).td() / (L * (Rs + Rp).td());
-			A[0][1] = -Rp.td() / (L * (Rs + Rp).td());
+			A[0][0] = (-Rs * Rp) / (L * (Rs + Rp));
+			A[0][1] = -Rp / (L * (Rs + Rp));
 			// other b entry already set to their constant value
-			b[0] = Rp.td() * (par[0] - vD.td()) / (L * (Rs + Rp).td());
+			b[0] = Rp * (par[0] - vD) / (L * (Rs + Rp));
 			Ad[0][0] = 1 + A[0][0] * tStep;
 			Ad[0][1] = A[0][1] * tStep;
 			Ad[1][0] = A[1][0] * tStep;
@@ -149,14 +147,14 @@ int newTest() {
 			x[1] = Ad[1][0] * oldX0 + Ad[1][1] * x[1] + bd[1];
 		}
 
-		iL = G0(x[0], x[1], par[0]);
+		iL = G0(x[0], x[1]);
 
 		// write state after off phase to file
 		fprintf(iFp, "%f\n", iL);
 		fprintf(vFp, "%f\n", x[1]);
 		fprintf(LFp, "%e\n", L);
 
-		if (iL > IMAX.td() + I_MARGIN) {
+		if (iL > IMAX + I_MARGIN) {
 			fail = k + 1;
 			printf("%20s %f", "iL out of bounds:", iL);
 			// break;
@@ -173,5 +171,5 @@ int newTest() {
 	fclose(uFp);
 	fclose(LFp);
 
-	return 0;
+	return fail;
 }
