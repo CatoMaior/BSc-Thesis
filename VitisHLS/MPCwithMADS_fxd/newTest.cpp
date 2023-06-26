@@ -26,10 +26,10 @@ int newTest() {
 	double L;
 	double iL; // current through real inductor
 
-	double A[N][N];
-	double b[N];
-	double Ad[N][N];
-	double bd[N];
+	double A[NX][NX];
+	double b[NX];
+	double Ad[NX][NX];
+	double bd[NX];
 
 	FILE *iFp = fopen("seq/iSeq.dat", "w");
 	FILE *vFp = fopen("seq/vSeq.dat", "w");

@@ -8,8 +8,8 @@ seqs = [
     "cSeq.dat", "cost";
 ];
 
-% location = "../seq/";
-location = "../solution1/csim/build/seq/";
+location = "../seq/";
+% location = "../solution1/csim/build/seq/";
 dSeq = readtable(strcat(location, seqs(3, 1)),...
         'HeaderLines', 0, 'Delimiter','\n','ReadVariableNames',false).Var1;
 time = zeros(1, 2*length(dSeq));

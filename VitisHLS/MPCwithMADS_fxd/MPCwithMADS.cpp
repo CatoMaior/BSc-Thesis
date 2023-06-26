@@ -36,7 +36,7 @@ void MPCwithMADS(data_in x[NX], data_u lastD, data_in par[NP], data_in ref[NREF]
 	// initialization for the first call
 	if (firstCall) {
 		for (int i = 0; i < N; i++) {
-			optimum[i] = startingPoint[i];
+			optimum[i] = startingPoint;
 		}
 		lastD = optimum[0];
 		firstCall = false;

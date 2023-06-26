@@ -55,7 +55,7 @@ typedef double data_mat;
 // prediction horizon
 #define HORP 5
 
-// control horizon
+// control horizon (changes this also requires changing N and D)
 #define HORC 2
 
 // number of optimization variables (NU*HORC)
@@ -83,7 +83,7 @@ static const double R = 1;
 #define N_POINTS 20
 
 // initial frame size
-static const data_meshExp D[N] = { -8, -8 };
+static const data_meshExp D[N] = {-8, -8};
 
 // frame size update
 // successful iteration --> frameSize = frameSize / (2*TAU)
@@ -92,7 +92,7 @@ static const data_meshExp D[N] = { -8, -8 };
 #define TAU 1
 
 // MADS starting point
-static const data_u startingPoint[N] = { 0.5, 0.5 };
+static const data_u startingPoint = 0.5;
 
 
 // BOOST CONVERTER PARAMETERS:
@@ -146,8 +146,8 @@ static const data_out DMAX = 0.8;
 // current constraints
 // static const data_in IMIN = -2.5;
 // static const data_in IMAX = 2.5;
-static const data_in IMIN = -1e10;
-static const data_in IMAX = 1e10;
+static const data_in IMIN = 0;
+static const data_in IMAX = 2.5;
 
 // BOOST CONVERTER DYNAMICS:
 // x = [iL; vOut]
