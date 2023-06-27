@@ -16,29 +16,24 @@ function [i, iPeak, vOut, vOutPeak] = boost(i0, vOut0, vIn, ~, d, f, Lparams, bo
     % ON
     nOn = floor(nPoints*d);
     for i  = 1:nOn
-        vL = vIn - Rs*x(1);
-        L = @(i) varL(i - vL/Rp, Lparams);
-        A0 = [-Rp*(Rs + Rmos)/(L(x(1))*(Rp + Rs + Rmos)), 0; 0, 0];
-        b0 = [Rp*vIn/(L(x(1))*(Rp + Rs + Rmos)); -iout/C];
-        Ad0 = eye(size(A0)) + A0.*d*Ts/nOn;
-        bd0 = b0.*d*Ts/nOn;
-        x = Ad0*x + bd0;
+        L = @(i) varL(i, Lparams);
+        F1 = [
+            Rp * (vIn - (Rs + Rmos) * x(1)) / (L(x(1)) * (Rs + Rp + Rmos));
+            -iout / C
+        ];
+        x = x + F1.*d*Ts/nOn;
     end
     iPeak = x(1);
     vOutPeak = x(2);
     % OFF
     nOff = nPoints - nOn;
     for i=1:nOff
-        vL = vIn - x(2) - vD - Rs*x(1);
-        L = @(i) varL(i - vL/Rp, Lparams);
-        A1 = [
-            -Rs*Rp/L(x(1)), -Rp/L(x(1));
-            Rp/C, -1/C
-        ]/(Rs + Rp);
-        b1 = [Rp*(vIn - vD)/L(x(1)); (vIn - vD - iout*(Rs + Rp))/C]/(Rs + Rp);
-        Ad1 = eye(size(A1)) + A1.*(1-d)*Ts/nOff;
-        bd1 = b1.*(1-d)*Ts/nOff;
-        x = Ad1*x + bd1;
+        L = @(i) varL(i, Lparams);
+        F0 = [
+            Rp * (vIn - vD - Rs * x(1) - x(2)) / (L(x(1)) * (Rs + Rp));
+            (Rp * x(1) - x(2) + vIn - vD - (Rs + Rp) * iout) / (C * (Rs + Rp))
+        ];
+        x = x + F0.*(1-d)*Ts/nOff;
     end
     i = x(1);
     vOut = x(2);
