@@ -39,3 +39,5 @@ startingPoint = 0.5*ones(n, 1);
 nPoints = 20;
 tau = 1;
 K = 10;
+
+boostParams = [iout, C, Rmos, vD, Rs, Rp, nPoints];
