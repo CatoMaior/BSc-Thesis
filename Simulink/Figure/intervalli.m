@@ -34,7 +34,7 @@ yticks([i(1), i(n_s + 1), i(n_on + 1)]);
 xlabels = strings(size(t));
 xlabels([1, n_on + 1, n_s + 1]) = [
     "$$(k + j)T$$"
-    "$$(k + j + u_{k|k})T$$"
+    "$$(k + j + u_{k+j|k})T$$"
     "$$(k + j + 1)T$$"
 ];
 xticklabels(xlabels);
@@ -63,7 +63,8 @@ yline(i(end), "Color", [0.15, 0.15, 0.15], "Alpha", 0.20);
 txt_offs = 5;
 yl = ylim;
 
-set(groot, 'defaultAxesTickLabelInterpreter','latex'); set(groot, 'defaultLegendInterpreter','latex');
+set(groot, 'defaultAxesTickLabelInterpreter','latex');
+set(groot, 'defaultLegendInterpreter','latex');
 
 I_kj = annotation('doublearrow');
 I_kj.Parent = ax;
