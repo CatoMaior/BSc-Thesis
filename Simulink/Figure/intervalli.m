@@ -26,7 +26,7 @@ for j = 1:n_off
 end
 
 f = figure;
-plot(t, i, '-o', "MarkerFaceColor", "blue");
+plot(t, i, '-o', "MarkerFaceColor", "blue", "LineWidth", 2);
 xlim([-0.065, 1.065]);
 ylim([-35, 45]);
 xticks(t);
@@ -38,11 +38,11 @@ xlabels([1, n_on + 1, n_s + 1]) = [
     "$$(k + j + 1)T$$"
 ];
 xticklabels(xlabels);
-xtickangle(-30);
+xtickangle(30);
 ylabels = [
-    "$$i_{L, 0, k + j|k}$$"
-    "$$i_{L, n_{s}, k + j|k}$$"
-    "$$i_{L, n_{on}, k + j|k}$$"
+    "$$i_{0, k + j|k}$$"
+    "$$i_{n_{s}, k + j|k}$$"
+    "$$i_{n_{on, k+j|k}, k + j|k}$$"
 ];
 yticklabels(ylabels);
 ytickangle(0);
@@ -75,7 +75,7 @@ label_Ikj.Parent = ax;
 label_Ikj.Position = [0.5, 2*yl(1)/3 + txt_offs, 0, 0];
 label_Ikj.HorizontalAlignment = "center";
 label_Ikj.VerticalAlignment = "middle";
-label_Ikj.String = "$$I_{k+j}$$";
+label_Ikj.String = "$$I_{k+j|k}$$";
 
 I_onkj = annotation('doublearrow');
 I_onkj.Parent = ax;
@@ -86,7 +86,7 @@ label_Ionkj.Parent = ax;
 label_Ionkj.Position = [t(n_on)/2, yl(1)/3 + txt_offs, 0, 0];
 label_Ionkj.HorizontalAlignment = "center";
 label_Ionkj.VerticalAlignment = "middle";
-label_Ionkj.String = "$$I_{on,k+j}$$";
+label_Ionkj.String = "$$I_{on,k+j|k}$$";
 
 I_offkj = annotation('doublearrow');
 I_offkj.Parent = ax;
@@ -97,7 +97,7 @@ label_Ioffkj.Parent = ax;
 label_Ioffkj.Position = [t(n_on) + (t(end) - t(n_on))/2, yl(1)/3 + txt_offs, 0, 0];
 label_Ioffkj.HorizontalAlignment = "center";
 label_Ioffkj.VerticalAlignment = "middle";
-label_Ioffkj.String = "$$I_{off,k+j}$$";
+label_Ioffkj.String = "$$I_{off,k+j|k}$$";
 
 h_onkj = annotation('doublearrow');
 h_onkj.Parent = ax;
@@ -108,7 +108,7 @@ label_honkj.Parent = ax;
 label_honkj.Position = [t(n_on) + h_on/2, txt_offs, 0, 0];
 label_honkj.HorizontalAlignment = "center";
 label_honkj.VerticalAlignment = "middle";
-label_honkj.String = "$$h_{on,k+j}$$";
+label_honkj.String = "$$h_{on,k+j|k}$$";
 
 h_offkj = annotation('doublearrow');
 h_offkj.Parent = ax;
@@ -119,7 +119,7 @@ label_hoffkj.Parent = ax;
 label_hoffkj.Position = [t(n_on + 1) + h_off/2, txt_offs, 0, 0];
 label_hoffkj.HorizontalAlignment = "center";
 label_hoffkj.VerticalAlignment = "middle";
-label_hoffkj.String = "$$h_{off,k+j}$$";
+label_hoffkj.String = "$$h_{off,k+j|k}$$";
 
 fontsize(gca,scale=3)
 
