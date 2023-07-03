@@ -3,7 +3,7 @@ function cost = costFunction(point, x, par, ref, ~, f, Np, Nc, Lparams, boostPar
     % MPC weights
     Q = [0, 0; 0, 5];
     P = Q;
-    R = 1;
+    R = 0.1;
 
     % boost converter variable parameters
     vIn = par(1);
