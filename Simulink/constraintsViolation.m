@@ -5,10 +5,10 @@ function violation = constraintsViolation(point, x, par, ~, ~, f, Np, Nc, Lparam
     RLoad = par(2);
 
     % maximum duty cycle
-    dMax = 1;
+    dMax = 0.8;
 
     % minimum duty cycle
-    dMin = 0;
+    dMin = 0.2;
 
     % maximum current
     iMax = 2.5;
