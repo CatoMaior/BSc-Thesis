@@ -20,7 +20,7 @@ Rs = 0.0462; % ohm
 Rp = 1.7722e3; % ohm
 RL = [Rs, Rp];
 
-tc = 1e-3;
+tc = 1.2e-3;
 
 %% Simulation parameters
 ts = 1.5e-2;
@@ -36,8 +36,8 @@ Nc = 2;
 n = Nc*nu;
 delta0 = -8*ones(1, n);
 startingPoint = 0.5*ones(n, 1);
-nPoints = 20;
+nPoints = 30;
 tau = 1;
-K = 10;
+K = 20;
 
 boostParams = [iout, C, Rmos, vD, Rs, Rp, nPoints];
