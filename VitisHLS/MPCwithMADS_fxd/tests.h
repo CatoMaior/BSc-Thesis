@@ -1,2 +1,1 @@
-int oldTest();
 int newTest();

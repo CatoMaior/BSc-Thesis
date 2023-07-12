@@ -45,8 +45,8 @@ xticklabels(xlabels);
 xtickangle(30);
 ylabels = [
     "$$i_{j|k}^{(0)}$$"
-    "$$i^{(n_s - 1)}_{j|k}$$"
-    "$$i_{j|k}^{(n^{on} - 1)}$$"
+    "$$i^{(n_s)}_{j|k}$$"
+    "$$i_{j|k}^{(n^{on})}$$"
 ];
 yticklabels(ylabels);
 ytickangle(0);

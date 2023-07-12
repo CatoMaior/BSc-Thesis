@@ -1,0 +1,157 @@
+
+
+================================================================
+== Vitis HLS Report for 'MADS_Pipeline_VITIS_LOOP_29_3'
+================================================================
+* Date:           Wed Jul 12 12:35:59 2023
+
+* Version:        2021.1 (Build 3247384 on Thu Jun 10 19:36:33 MDT 2021)
+* Project:        MPCwithMADS_fxd
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  5.180 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+    |   min   |   max   |    min    |    max    | min | max |   Type  |
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |        3|        4|  30.000 ns|  40.000 ns|    3|    4|       no|
+    +---------+---------+-----------+-----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+-------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  |  Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count | Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+-------+----------+
+        |- VITIS_LOOP_29_3  |        1|        2|         1|          1|          1|  1 ~ 2|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+-------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     52|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|    127|    -|
+|Register         |        -|    -|      16|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|      16|    179|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |add_ln29_fu_124_p2       |         +|   0|  0|  10|           2|           1|
+    |icmp_ln1057_fu_142_p2    |      icmp|   0|  0|  10|           6|           5|
+    |icmp_ln29_fu_118_p2      |      icmp|   0|  0|   8|           2|           3|
+    |meshIdx_V_0_fu_168_p3    |    select|   0|  0|   6|           1|           6|
+    |meshIdx_V_1_5_fu_176_p3  |    select|   0|  0|   6|           1|           6|
+    |meshIdx_V_1_6_fu_184_p3  |    select|   0|  0|   6|           1|           6|
+    |select_ln1057_fu_134_p3  |    select|   0|  0|   6|           1|           6|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |Total                    |          |   0|  0|  52|          14|          33|
+    +-------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +---------------------------------------+----+-----------+-----+-----------+
+    |                  Name                 | LUT| Input Size| Bits| Total Bits|
+    +---------------------------------------+----+-----------+-----+-----------+
+    |ap_done_int                            |   9|          2|    1|          2|
+    |ap_sig_allocacmp_i                     |   9|          2|    2|          4|
+    |ap_sig_allocacmp_meshIdx_V_1_3_load    |   9|          2|    6|         12|
+    |ap_sig_allocacmp_meshIdx_V_1_3_load_1  |   9|          2|    6|         12|
+    |ap_sig_allocacmp_meshIdx_V_1_3_load_2  |   9|          2|    6|         12|
+    |ap_sig_allocacmp_meshIdx_V_1_load      |   9|          2|    6|         12|
+    |ap_sig_allocacmp_meshIdx_V_1_load_1    |   9|          2|    6|         12|
+    |ap_sig_allocacmp_meshIdx_V_1_load_2    |   9|          2|    6|         12|
+    |i_6_fu_50                              |   9|          2|    2|          4|
+    |meshIdx_V_0_1_out                      |  14|          3|    6|         18|
+    |meshIdx_V_1_1_out                      |  14|          3|    6|         18|
+    |meshIdx_V_1_3_fu_58                    |   9|          2|    6|         12|
+    |meshIdx_V_1_fu_54                      |   9|          2|    6|         12|
+    +---------------------------------------+----+-----------+-----+-----------+
+    |Total                                  | 127|         28|   65|        142|
+    +---------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------+---+----+-----+-----------+
+    |         Name        | FF| LUT| Bits| Const Bits|
+    +---------------------+---+----+-----+-----------+
+    |ap_CS_fsm            |  1|   0|    1|          0|
+    |ap_done_reg          |  1|   0|    1|          0|
+    |i_6_fu_50            |  2|   0|    2|          0|
+    |meshIdx_V_1_3_fu_58  |  6|   0|    6|          0|
+    |meshIdx_V_1_fu_54    |  6|   0|    6|          0|
+    +---------------------+---+----+-----+-----------+
+    |Total                | 16|   0|   16|          0|
+    +---------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------------+-----+-----+------------+-------------------------------+--------------+
+|         RTL Ports        | Dir | Bits|  Protocol  |         Source Object         |    C Type    |
++--------------------------+-----+-----+------------+-------------------------------+--------------+
+|ap_clk                    |   in|    1|  ap_ctrl_hs|  MADS_Pipeline_VITIS_LOOP_29_3|  return value|
+|ap_rst                    |   in|    1|  ap_ctrl_hs|  MADS_Pipeline_VITIS_LOOP_29_3|  return value|
+|ap_start                  |   in|    1|  ap_ctrl_hs|  MADS_Pipeline_VITIS_LOOP_29_3|  return value|
+|ap_done                   |  out|    1|  ap_ctrl_hs|  MADS_Pipeline_VITIS_LOOP_29_3|  return value|
+|ap_idle                   |  out|    1|  ap_ctrl_hs|  MADS_Pipeline_VITIS_LOOP_29_3|  return value|
+|ap_ready                  |  out|    1|  ap_ctrl_hs|  MADS_Pipeline_VITIS_LOOP_29_3|  return value|
+|meshIdx_V_1_061           |   in|    6|     ap_none|                meshIdx_V_1_061|        scalar|
+|meshIdx_V_0_060           |   in|    6|     ap_none|                meshIdx_V_0_060|        scalar|
+|frameIdx_V_1_2            |   in|    6|     ap_none|                 frameIdx_V_1_2|        scalar|
+|frameIdx_V_0_2            |   in|    6|     ap_none|                 frameIdx_V_0_2|        scalar|
+|meshIdx_V_1_1_out         |  out|    6|      ap_vld|              meshIdx_V_1_1_out|       pointer|
+|meshIdx_V_1_1_out_ap_vld  |  out|    1|      ap_vld|              meshIdx_V_1_1_out|       pointer|
+|meshIdx_V_0_1_out         |  out|    6|      ap_vld|              meshIdx_V_0_1_out|       pointer|
+|meshIdx_V_0_1_out_ap_vld  |  out|    1|      ap_vld|              meshIdx_V_0_1_out|       pointer|
++--------------------------+-----+-----+------------+-------------------------------+--------------+
+

@@ -161,11 +161,11 @@ function Outputs(block)
   vin = block.InputPort(3).Data;
   s = block.InputPort(4).Data;
 
-  if s == 1
+  % if s == 1
     iL = (Rtot*i - vin)/Rp;
-  else
-    iL = ((Rp + Rs)*i - vin - vD + vOut)/Rp;
-  end
+  % else
+  %   iL = ((Rp + Rs)*i - vin - vD + vOut)/Rp;
+  % end
 
   block.OutputPort(1).Data = iL;
 

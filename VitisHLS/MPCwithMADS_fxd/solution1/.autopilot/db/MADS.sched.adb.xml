@@ -1,0 +1,1194 @@
+<stg><name>MADS</name>
+
+
+<trans_list>
+
+<trans id="82" from="1" to="2">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="83" from="2" to="3">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="84" from="3" to="4">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="85" from="4" to="5">
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln26" val="0"/>
+</and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="87" from="5" to="6">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="88" from="6" to="7">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="89" from="7" to="8">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="90" from="8" to="9">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="91" from="9" to="10">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="92" from="10" to="4">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+</trans_list>
+
+
+
+<state_list>
+
+<state id="1" st_id="1">
+
+<operation id="11" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="11" bw="4" op_0_bw="32">
+<![CDATA[
+:0 %i = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="i"/></StgValue>
+</operation>
+
+<operation id="12" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="12" bw="32" op_0_bw="32">
+<![CDATA[
+:1 %initialCost_V_1_1 = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="initialCost_V_1_1"/></StgValue>
+</operation>
+
+<operation id="13" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="13" bw="32" op_0_bw="32">
+<![CDATA[
+:2 %initialCost_V_0_1 = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="initialCost_V_0_1"/></StgValue>
+</operation>
+
+<operation id="14" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="14" bw="6" op_0_bw="32">
+<![CDATA[
+:3 %frameIdx_V_0_2 = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="frameIdx_V_0_2"/></StgValue>
+</operation>
+
+<operation id="15" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="15" bw="6" op_0_bw="32">
+<![CDATA[
+:4 %frameIdx_V_1_2 = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="frameIdx_V_1_2"/></StgValue>
+</operation>
+
+<operation id="16" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="16" bw="6" op_0_bw="32">
+<![CDATA[
+:5 %meshIdx_V_0_060 = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="meshIdx_V_0_060"/></StgValue>
+</operation>
+
+<operation id="17" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="17" bw="6" op_0_bw="32">
+<![CDATA[
+:6 %meshIdx_V_1_061 = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="meshIdx_V_1_061"/></StgValue>
+</operation>
+
+<operation id="18" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="18" bw="32" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+:7 %p_read27 = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %p_read2
+
+]]></Node>
+<StgValue><ssdm name="p_read27"/></StgValue>
+</operation>
+
+<operation id="19" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="19" bw="18" op_0_bw="18" op_1_bw="18">
+<![CDATA[
+:8 %par_vIn_read = read i18 @_ssdm_op_Read.ap_auto.i18, i18 %par_vIn
+
+]]></Node>
+<StgValue><ssdm name="par_vIn_read"/></StgValue>
+</operation>
+
+<operation id="20" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="20" bw="32" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+:9 %lastD_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %lastD
+
+]]></Node>
+<StgValue><ssdm name="lastD_read"/></StgValue>
+</operation>
+
+<operation id="21" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="21" bw="32" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+:10 %p_read14 = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %p_read1
+
+]]></Node>
+<StgValue><ssdm name="p_read14"/></StgValue>
+</operation>
+
+<operation id="22" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="22" bw="32" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+:11 %p_read_15 = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %p_read
+
+]]></Node>
+<StgValue><ssdm name="p_read_15"/></StgValue>
+</operation>
+
+<operation id="23" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="23" bw="32" op_0_bw="64">
+<![CDATA[
+:12 %p_loc = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="p_loc"/></StgValue>
+</operation>
+
+<operation id="24" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="24" bw="32" op_0_bw="64">
+<![CDATA[
+:13 %arrayidx4179_load_0_i20_loc = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="arrayidx4179_load_0_i20_loc"/></StgValue>
+</operation>
+
+<operation id="25" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="25" bw="6" op_0_bw="64">
+<![CDATA[
+:14 %meshIdx_V_0_1_loc = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="meshIdx_V_0_1_loc"/></StgValue>
+</operation>
+
+<operation id="26" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="26" bw="6" op_0_bw="64">
+<![CDATA[
+:15 %meshIdx_V_1_1_loc = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="meshIdx_V_1_1_loc"/></StgValue>
+</operation>
+
+<operation id="27" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="27" bw="32" op_0_bw="64">
+<![CDATA[
+:16 %pollMatrix = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="pollMatrix"/></StgValue>
+</operation>
+
+<operation id="28" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="28" bw="31" op_0_bw="31">
+<![CDATA[
+:17 %optimum_V_0_load = load i31 %optimum_V_0
+
+]]></Node>
+<StgValue><ssdm name="optimum_V_0_load"/></StgValue>
+</operation>
+
+<operation id="29" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="29" bw="31" op_0_bw="31">
+<![CDATA[
+:18 %optimum_V_1_load = load i31 %optimum_V_1
+
+]]></Node>
+<StgValue><ssdm name="optimum_V_1_load"/></StgValue>
+</operation>
+
+<operation id="30" st_id="1" stage="2" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="30" bw="64" op_0_bw="64" op_1_bw="31" op_2_bw="31" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="18" op_7_bw="32">
+<![CDATA[
+:19 %call_ret = call i64 @costFunction, i31 %optimum_V_0_load, i31 %optimum_V_1_load, i32 %p_read_15, i32 %p_read14, i32 %lastD_read, i18 %par_vIn_read, i32 %p_read27
+
+]]></Node>
+<StgValue><ssdm name="call_ret"/></StgValue>
+</operation>
+
+<operation id="31" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="33" bw="0" op_0_bw="6" op_1_bw="6">
+<![CDATA[
+:22 %store_ln26 = store i6 56, i6 %frameIdx_V_1_2
+
+]]></Node>
+<StgValue><ssdm name="store_ln26"/></StgValue>
+</operation>
+
+<operation id="32" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="34" bw="0" op_0_bw="6" op_1_bw="6">
+<![CDATA[
+:23 %store_ln26 = store i6 56, i6 %frameIdx_V_0_2
+
+]]></Node>
+<StgValue><ssdm name="store_ln26"/></StgValue>
+</operation>
+
+<operation id="33" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="37" bw="0" op_0_bw="4" op_1_bw="4">
+<![CDATA[
+:26 %store_ln26 = store i4 0, i4 %i
+
+]]></Node>
+<StgValue><ssdm name="store_ln26"/></StgValue>
+</operation>
+</state>
+
+<state id="2" st_id="2">
+
+<operation id="34" st_id="2" stage="1" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="30" bw="64" op_0_bw="64" op_1_bw="31" op_2_bw="31" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="18" op_7_bw="32">
+<![CDATA[
+:19 %call_ret = call i64 @costFunction, i31 %optimum_V_0_load, i31 %optimum_V_1_load, i32 %p_read_15, i32 %p_read14, i32 %lastD_read, i18 %par_vIn_read, i32 %p_read27
+
+]]></Node>
+<StgValue><ssdm name="call_ret"/></StgValue>
+</operation>
+
+<operation id="35" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="31" bw="32" op_0_bw="64">
+<![CDATA[
+:20 %initialCost_V_0 = extractvalue i64 %call_ret
+
+]]></Node>
+<StgValue><ssdm name="initialCost_V_0"/></StgValue>
+</operation>
+
+<operation id="36" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="32" bw="32" op_0_bw="64">
+<![CDATA[
+:21 %initialCost_V_1 = extractvalue i64 %call_ret
+
+]]></Node>
+<StgValue><ssdm name="initialCost_V_1"/></StgValue>
+</operation>
+</state>
+
+<state id="3" st_id="3">
+
+<operation id="37" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="35" bw="0" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+:24 %store_ln26 = store i32 %initialCost_V_0, i32 %initialCost_V_0_1
+
+]]></Node>
+<StgValue><ssdm name="store_ln26"/></StgValue>
+</operation>
+
+<operation id="38" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="36" bw="0" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+:25 %store_ln26 = store i32 %initialCost_V_1, i32 %initialCost_V_1_1
+
+]]></Node>
+<StgValue><ssdm name="store_ln26"/></StgValue>
+</operation>
+
+<operation id="39" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="38" bw="0" op_0_bw="0">
+<![CDATA[
+:27 %br_ln26 = br void
+
+]]></Node>
+<StgValue><ssdm name="br_ln26"/></StgValue>
+</operation>
+</state>
+
+<state id="4" st_id="4">
+
+<operation id="40" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="40" bw="4" op_0_bw="4" op_1_bw="0">
+<![CDATA[
+:0 %i_11 = load i4 %i
+
+]]></Node>
+<StgValue><ssdm name="i_11"/></StgValue>
+</operation>
+
+<operation id="41" st_id="4" stage="1" lat="1">
+<core>Cmp</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="41" bw="1" op_0_bw="4" op_1_bw="4">
+<![CDATA[
+:1 %icmp_ln26 = icmp_eq  i4 %i_11, i4 10
+
+]]></Node>
+<StgValue><ssdm name="icmp_ln26"/></StgValue>
+</operation>
+
+<operation id="42" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="42" bw="32" op_0_bw="32" op_1_bw="64" op_2_bw="64" op_3_bw="64">
+<![CDATA[
+:2 %empty = speclooptripcount i32 @_ssdm_op_SpecLoopTripCount, i64 10, i64 10, i64 10
+
+]]></Node>
+<StgValue><ssdm name="empty"/></StgValue>
+</operation>
+
+<operation id="43" st_id="4" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="43" bw="4" op_0_bw="4" op_1_bw="4">
+<![CDATA[
+:3 %i_12 = add i4 %i_11, i4 1
+
+]]></Node>
+<StgValue><ssdm name="i_12"/></StgValue>
+</operation>
+
+<operation id="44" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="44" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<![CDATA[
+:4 %br_ln26 = br i1 %icmp_ln26, void %.split4, void
+
+]]></Node>
+<StgValue><ssdm name="br_ln26"/></StgValue>
+</operation>
+
+<operation id="45" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln26" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="48" bw="6" op_0_bw="6" op_1_bw="0">
+<![CDATA[
+.split4:2 %frameIdx_V_0_2_load = load i6 %frameIdx_V_0_2
+
+]]></Node>
+<StgValue><ssdm name="frameIdx_V_0_2_load"/></StgValue>
+</operation>
+
+<operation id="46" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln26" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="49" bw="6" op_0_bw="6" op_1_bw="0">
+<![CDATA[
+.split4:3 %frameIdx_V_1_2_load = load i6 %frameIdx_V_1_2
+
+]]></Node>
+<StgValue><ssdm name="frameIdx_V_1_2_load"/></StgValue>
+</operation>
+
+<operation id="47" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln26" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="50" bw="6" op_0_bw="6">
+<![CDATA[
+.split4:4 %meshIdx_V_0_060_load = load i6 %meshIdx_V_0_060
+
+]]></Node>
+<StgValue><ssdm name="meshIdx_V_0_060_load"/></StgValue>
+</operation>
+
+<operation id="48" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln26" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="51" bw="6" op_0_bw="6">
+<![CDATA[
+.split4:5 %meshIdx_V_1_061_load = load i6 %meshIdx_V_1_061
+
+]]></Node>
+<StgValue><ssdm name="meshIdx_V_1_061_load"/></StgValue>
+</operation>
+
+<operation id="49" st_id="4" stage="2" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln26" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="53" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="6" op_3_bw="6" op_4_bw="6" op_5_bw="6" op_6_bw="6">
+<![CDATA[
+.split4:7 %call_ln0 = call void @MADS_Pipeline_VITIS_LOOP_29_3, i6 %meshIdx_V_1_061_load, i6 %meshIdx_V_0_060_load, i6 %frameIdx_V_1_2_load, i6 %frameIdx_V_0_2_load, i6 %meshIdx_V_1_1_loc, i6 %meshIdx_V_0_1_loc
+
+]]></Node>
+<StgValue><ssdm name="call_ln0"/></StgValue>
+</operation>
+
+<operation id="50" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln26" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="83" bw="0">
+<![CDATA[
+:0 %ret_ln49 = ret
+
+]]></Node>
+<StgValue><ssdm name="ret_ln49"/></StgValue>
+</operation>
+</state>
+
+<state id="5" st_id="5">
+
+<operation id="51" st_id="5" stage="1" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="53" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="6" op_3_bw="6" op_4_bw="6" op_5_bw="6" op_6_bw="6">
+<![CDATA[
+.split4:7 %call_ln0 = call void @MADS_Pipeline_VITIS_LOOP_29_3, i6 %meshIdx_V_1_061_load, i6 %meshIdx_V_0_060_load, i6 %frameIdx_V_1_2_load, i6 %frameIdx_V_0_2_load, i6 %meshIdx_V_1_1_loc, i6 %meshIdx_V_0_1_loc
+
+]]></Node>
+<StgValue><ssdm name="call_ln0"/></StgValue>
+</operation>
+</state>
+
+<state id="6" st_id="6">
+
+<operation id="52" st_id="6" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="54" bw="6" op_0_bw="6" op_1_bw="0">
+<![CDATA[
+.split4:8 %meshIdx_V_1_1_loc_load = load i6 %meshIdx_V_1_1_loc
+
+]]></Node>
+<StgValue><ssdm name="meshIdx_V_1_1_loc_load"/></StgValue>
+</operation>
+
+<operation id="53" st_id="6" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="55" bw="6" op_0_bw="6" op_1_bw="0">
+<![CDATA[
+.split4:9 %meshIdx_V_0_1_loc_load = load i6 %meshIdx_V_0_1_loc
+
+]]></Node>
+<StgValue><ssdm name="meshIdx_V_0_1_loc_load"/></StgValue>
+</operation>
+
+<operation id="54" st_id="6" stage="2" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="56" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="6" op_3_bw="6" op_4_bw="6" op_5_bw="32" op_6_bw="31" op_7_bw="31" op_8_bw="20" op_9_bw="20">
+<![CDATA[
+.split4:10 %call_ln39 = call void @generatePollMatrix, i6 %frameIdx_V_0_2_load, i6 %frameIdx_V_1_2_load, i6 %meshIdx_V_0_1_loc_load, i6 %meshIdx_V_1_1_loc_load, i32 %pollMatrix, i31 %optimum_V_0, i31 %optimum_V_1, i20 %R1_V, i20 %R2_V
+
+]]></Node>
+<StgValue><ssdm name="call_ln39"/></StgValue>
+</operation>
+</state>
+
+<state id="7" st_id="7">
+
+<operation id="55" st_id="7" stage="1" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="56" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="6" op_3_bw="6" op_4_bw="6" op_5_bw="32" op_6_bw="31" op_7_bw="31" op_8_bw="20" op_9_bw="20">
+<![CDATA[
+.split4:10 %call_ln39 = call void @generatePollMatrix, i6 %frameIdx_V_0_2_load, i6 %frameIdx_V_1_2_load, i6 %meshIdx_V_0_1_loc_load, i6 %meshIdx_V_1_1_loc_load, i32 %pollMatrix, i31 %optimum_V_0, i31 %optimum_V_1, i20 %R1_V, i20 %R2_V
+
+]]></Node>
+<StgValue><ssdm name="call_ln39"/></StgValue>
+</operation>
+</state>
+
+<state id="8" st_id="8">
+
+<operation id="56" st_id="8" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="46" bw="32" op_0_bw="32" op_1_bw="0">
+<![CDATA[
+.split4:0 %initialCost_V_1_1_load = load i32 %initialCost_V_1_1
+
+]]></Node>
+<StgValue><ssdm name="initialCost_V_1_1_load"/></StgValue>
+</operation>
+
+<operation id="57" st_id="8" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="47" bw="32" op_0_bw="32" op_1_bw="0">
+<![CDATA[
+.split4:1 %initialCost_V_0_1_load = load i32 %initialCost_V_0_1
+
+]]></Node>
+<StgValue><ssdm name="initialCost_V_0_1_load"/></StgValue>
+</operation>
+
+<operation id="58" st_id="8" stage="2" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="57" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="18" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="31" op_12_bw="31" op_13_bw="1" op_14_bw="0" op_15_bw="0" op_16_bw="0" op_17_bw="0">
+<![CDATA[
+.split4:11 %call_ln0 = call void @MADS_Pipeline_VITIS_LOOP_17_1, i32 %initialCost_V_0_1_load, i32 %initialCost_V_1_1_load, i32 %pollMatrix, i32 %p_read_15, i32 %p_read14, i32 %lastD_read, i18 %par_vIn_read, i32 %p_read27, i32 %arrayidx4179_load_0_i20_loc, i32 %p_loc, i31 %optimum_V_0, i31 %optimum_V_1, i1 %success
+
+]]></Node>
+<StgValue><ssdm name="call_ln0"/></StgValue>
+</operation>
+</state>
+
+<state id="9" st_id="9">
+
+<operation id="59" st_id="9" stage="1" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="57" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="18" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="31" op_12_bw="31" op_13_bw="1" op_14_bw="0" op_15_bw="0" op_16_bw="0" op_17_bw="0">
+<![CDATA[
+.split4:11 %call_ln0 = call void @MADS_Pipeline_VITIS_LOOP_17_1, i32 %initialCost_V_0_1_load, i32 %initialCost_V_1_1_load, i32 %pollMatrix, i32 %p_read_15, i32 %p_read14, i32 %lastD_read, i18 %par_vIn_read, i32 %p_read27, i32 %arrayidx4179_load_0_i20_loc, i32 %p_loc, i31 %optimum_V_0, i31 %optimum_V_1, i1 %success
+
+]]></Node>
+<StgValue><ssdm name="call_ln0"/></StgValue>
+</operation>
+</state>
+
+<state id="10" st_id="10">
+
+<operation id="60" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="52" bw="0" op_0_bw="0" op_1_bw="0">
+<![CDATA[
+.split4:6 %specloopname_ln26 = specloopname void @_ssdm_op_SpecLoopName, void @empty_14
+
+]]></Node>
+<StgValue><ssdm name="specloopname_ln26"/></StgValue>
+</operation>
+
+<operation id="61" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="58" bw="32" op_0_bw="32" op_1_bw="0">
+<![CDATA[
+.split4:12 %arrayidx4179_load = load i32 %arrayidx4179_load_0_i20_loc
+
+]]></Node>
+<StgValue><ssdm name="arrayidx4179_load"/></StgValue>
+</operation>
+
+<operation id="62" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="59" bw="32" op_0_bw="32" op_1_bw="0">
+<![CDATA[
+.split4:13 %p_loc_load = load i32 %p_loc
+
+]]></Node>
+<StgValue><ssdm name="p_loc_load"/></StgValue>
+</operation>
+
+<operation id="63" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="60" bw="1" op_0_bw="1" op_1_bw="0">
+<![CDATA[
+.split4:14 %success_load = load i1 %success
+
+]]></Node>
+<StgValue><ssdm name="success_load"/></StgValue>
+</operation>
+
+<operation id="64" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="61" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<![CDATA[
+.split4:15 %br_ln61 = br i1 %success_load, void, void
+
+]]></Node>
+<StgValue><ssdm name="br_ln61"/></StgValue>
+</operation>
+
+<operation id="65" st_id="10" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="63" bw="6" op_0_bw="6" op_1_bw="6">
+<![CDATA[
+:0 %frameIdx_V_0_3 = add i6 %frameIdx_V_0_2_load, i6 63
+
+]]></Node>
+<StgValue><ssdm name="frameIdx_V_0_3"/></StgValue>
+</operation>
+
+<operation id="66" st_id="10" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="64" bw="6" op_0_bw="6" op_1_bw="6">
+<![CDATA[
+:1 %frameIdx_V_1_3 = add i6 %frameIdx_V_1_2_load, i6 63
+
+]]></Node>
+<StgValue><ssdm name="frameIdx_V_1_3"/></StgValue>
+</operation>
+
+<operation id="67" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="65" bw="0" op_0_bw="6" op_1_bw="6" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+:2 %store_ln70 = store i6 %frameIdx_V_1_3, i6 %frameIdx_V_1_2
+
+]]></Node>
+<StgValue><ssdm name="store_ln70"/></StgValue>
+</operation>
+
+<operation id="68" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="66" bw="0" op_0_bw="6" op_1_bw="6" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+:3 %store_ln70 = store i6 %frameIdx_V_0_3, i6 %frameIdx_V_0_2
+
+]]></Node>
+<StgValue><ssdm name="store_ln70"/></StgValue>
+</operation>
+
+<operation id="69" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="67" bw="0" op_0_bw="0">
+<![CDATA[
+:4 %br_ln0 = br void %_Z25progressiveBarrierPollingP9ap_ufixedILi32ELi10EL9ap_q_mode5EL9ap_o_mode3ELi0EEP8ap_fixedILi32ELi1ELS0_5ELS1_3ELi0EEPA4_S5_P6ap_intILi6EEPS4_ILi32ELi7ELS0_5ELS1_3ELi0EES5_5s_parSD_.exit
+
+]]></Node>
+<StgValue><ssdm name="br_ln0"/></StgValue>
+</operation>
+
+<operation id="70" st_id="10" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="69" bw="6" op_0_bw="6" op_1_bw="6">
+<![CDATA[
+:0 %frameIdx_V_0 = add i6 %frameIdx_V_0_2_load, i6 1
+
+]]></Node>
+<StgValue><ssdm name="frameIdx_V_0"/></StgValue>
+</operation>
+
+<operation id="71" st_id="10" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="70" bw="6" op_0_bw="6" op_1_bw="6">
+<![CDATA[
+:1 %frameIdx_V_1 = add i6 %frameIdx_V_1_2_load, i6 1
+
+]]></Node>
+<StgValue><ssdm name="frameIdx_V_1"/></StgValue>
+</operation>
+
+<operation id="72" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="71" bw="0" op_0_bw="1" op_1_bw="1" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+:2 %store_ln66 = store i1 0, i1 %success
+
+]]></Node>
+<StgValue><ssdm name="store_ln66"/></StgValue>
+</operation>
+
+<operation id="73" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="72" bw="0" op_0_bw="6" op_1_bw="6" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+:3 %store_ln67 = store i6 %frameIdx_V_1, i6 %frameIdx_V_1_2
+
+]]></Node>
+<StgValue><ssdm name="store_ln67"/></StgValue>
+</operation>
+
+<operation id="74" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="73" bw="0" op_0_bw="6" op_1_bw="6" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+:4 %store_ln67 = store i6 %frameIdx_V_0, i6 %frameIdx_V_0_2
+
+]]></Node>
+<StgValue><ssdm name="store_ln67"/></StgValue>
+</operation>
+
+<operation id="75" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="success_load" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="74" bw="0" op_0_bw="0">
+<![CDATA[
+:5 %br_ln67 = br void %_Z25progressiveBarrierPollingP9ap_ufixedILi32ELi10EL9ap_q_mode5EL9ap_o_mode3ELi0EEP8ap_fixedILi32ELi1ELS0_5ELS1_3ELi0EEPA4_S5_P6ap_intILi6EEPS4_ILi32ELi7ELS0_5ELS1_3ELi0EES5_5s_parSD_.exit
+
+]]></Node>
+<StgValue><ssdm name="br_ln67"/></StgValue>
+</operation>
+
+<operation id="76" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="76" bw="0" op_0_bw="6" op_1_bw="6" op_2_bw="0">
+<![CDATA[
+_Z25progressiveBarrierPollingP9ap_ufixedILi32ELi10EL9ap_q_mode5EL9ap_o_mode3ELi0EEP8ap_fixedILi32ELi1ELS0_5ELS1_3ELi0EEPA4_S5_P6ap_intILi6EEPS4_ILi32ELi7ELS0_5ELS1_3ELi0EES5_5s_parSD_.exit:0 %store_ln0 = store i6 %meshIdx_V_1_1_loc_load, i6 %meshIdx_V_1_061
+
+]]></Node>
+<StgValue><ssdm name="store_ln0"/></StgValue>
+</operation>
+
+<operation id="77" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="77" bw="0" op_0_bw="6" op_1_bw="6" op_2_bw="0">
+<![CDATA[
+_Z25progressiveBarrierPollingP9ap_ufixedILi32ELi10EL9ap_q_mode5EL9ap_o_mode3ELi0EEP8ap_fixedILi32ELi1ELS0_5ELS1_3ELi0EEPA4_S5_P6ap_intILi6EEPS4_ILi32ELi7ELS0_5ELS1_3ELi0EES5_5s_parSD_.exit:1 %store_ln0 = store i6 %meshIdx_V_0_1_loc_load, i6 %meshIdx_V_0_060
+
+]]></Node>
+<StgValue><ssdm name="store_ln0"/></StgValue>
+</operation>
+
+<operation id="78" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="78" bw="0" op_0_bw="32" op_1_bw="32" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+_Z25progressiveBarrierPollingP9ap_ufixedILi32ELi10EL9ap_q_mode5EL9ap_o_mode3ELi0EEP8ap_fixedILi32ELi1ELS0_5ELS1_3ELi0EEPA4_S5_P6ap_intILi6EEPS4_ILi32ELi7ELS0_5ELS1_3ELi0EES5_5s_parSD_.exit:2 %store_ln0 = store i32 %arrayidx4179_load, i32 %initialCost_V_0_1
+
+]]></Node>
+<StgValue><ssdm name="store_ln0"/></StgValue>
+</operation>
+
+<operation id="79" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="79" bw="0" op_0_bw="32" op_1_bw="32" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+_Z25progressiveBarrierPollingP9ap_ufixedILi32ELi10EL9ap_q_mode5EL9ap_o_mode3ELi0EEP8ap_fixedILi32ELi1ELS0_5ELS1_3ELi0EEPA4_S5_P6ap_intILi6EEPS4_ILi32ELi7ELS0_5ELS1_3ELi0EES5_5s_parSD_.exit:3 %store_ln0 = store i32 %p_loc_load, i32 %initialCost_V_1_1
+
+]]></Node>
+<StgValue><ssdm name="store_ln0"/></StgValue>
+</operation>
+
+<operation id="80" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="80" bw="0" op_0_bw="4" op_1_bw="4" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+_Z25progressiveBarrierPollingP9ap_ufixedILi32ELi10EL9ap_q_mode5EL9ap_o_mode3ELi0EEP8ap_fixedILi32ELi1ELS0_5ELS1_3ELi0EEPA4_S5_P6ap_intILi6EEPS4_ILi32ELi7ELS0_5ELS1_3ELi0EES5_5s_parSD_.exit:4 %store_ln26 = store i4 %i_12, i4 %i
+
+]]></Node>
+<StgValue><ssdm name="store_ln26"/></StgValue>
+</operation>
+
+<operation id="81" st_id="10" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="81" bw="0" op_0_bw="0">
+<![CDATA[
+_Z25progressiveBarrierPollingP9ap_ufixedILi32ELi10EL9ap_q_mode5EL9ap_o_mode3ELi0EEP8ap_fixedILi32ELi1ELS0_5ELS1_3ELi0EEPA4_S5_P6ap_intILi6EEPS4_ILi32ELi7ELS0_5ELS1_3ELi0EES5_5s_parSD_.exit:5 %br_ln0 = br void
+
+]]></Node>
+<StgValue><ssdm name="br_ln0"/></StgValue>
+</operation>
+</state>
+</state_list>
+
+
+<ports>
+</ports>
+
+
+<dataflows>
+</dataflows>
+
+
+</stg>

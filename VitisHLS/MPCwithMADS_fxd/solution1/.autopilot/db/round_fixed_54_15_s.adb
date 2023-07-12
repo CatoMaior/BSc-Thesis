@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 <!DOCTYPE boost_serialization>
-<boost_serialization signature="serialization::archive" version="15">
+<boost_serialization signature="serialization::archive" version="17">
   <syndb class_id="0" tracking_level="0" version="0">
     <userIPLatency>-1</userIPLatency>
     <userIPName/>
     <cdfg class_id="1" tracking_level="1" version="0" object_id="_0">
       <name>round_fixed_54_15_s</name>
+      <module_structure>Pipeline</module_structure>
       <ret_bitwidth>54</ret_bitwidth>
       <ports class_id="2" tracking_level="0" version="0">
         <count>1</count>
@@ -31,7 +32,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>539767593</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>1718968176</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>51</bitwidth>
           </Value>
@@ -68,7 +72,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>891905380</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>741619260</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>51</bitwidth>
           </Value>
@@ -108,7 +115,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>1701080941</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>741487420</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>54</bitwidth>
           </Value>
@@ -132,25 +142,25 @@
               <type>0</type>
               <id>5</id>
               <name>p_Val2_s</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</fileName>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</fileName>
               <fileDirectory>..</fileDirectory>
-              <lineNumber>703</lineNumber>
+              <lineNumber>712</lineNumber>
               <contextFuncName>operator=&amp;lt;55, 16, true, AP_TRN, AP_WRAP, 0&amp;gt;</contextFuncName>
               <contextNormFuncName>operator_assign_55_16_true_AP_TRN_AP_WRAP_0</contextNormFuncName>
               <inlineStackInfo>
                 <count>1</count>
                 <item_version>0</item_version>
                 <item class_id="11" tracking_level="0" version="0">
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second class_id="12" tracking_level="0" version="0">
                     <count>1</count>
                     <item_version>0</item_version>
                     <item class_id="13" tracking_level="0" version="0">
                       <first class_id="14" tracking_level="0" version="0">
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</first>
                         <second>operator=&amp;lt;55, 16, true, AP_TRN, AP_WRAP, 0&amp;gt;</second>
                       </first>
-                      <second>703</second>
+                      <second>712</second>
                     </item>
                   </second>
                 </item>
@@ -161,7 +171,10 @@
               <opType>sub</opType>
               <implIndex>fabric</implIndex>
               <coreName>Adder</coreName>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
               <coreId>1</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>51</bitwidth>
           </Value>
@@ -186,7 +199,7 @@
               <type>0</type>
               <id>6</id>
               <name>sext_ln104</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_ref.h</fileName>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_ref.h</fileName>
               <fileDirectory>..</fileDirectory>
               <lineNumber>104</lineNumber>
               <contextFuncName>operator=</contextFuncName>
@@ -195,13 +208,13 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_ref.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_ref.h</first>
                         <second>operator=</second>
                       </first>
                       <second>104</second>
@@ -215,7 +228,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>1701080941</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>741744684</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>54</bitwidth>
           </Value>
@@ -238,8 +254,8 @@
             <Obj>
               <type>0</type>
               <id>7</id>
-              <name>p_Result_s</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_ref.h</fileName>
+              <name>p_Result_3</name>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_ref.h</fileName>
               <fileDirectory>..</fileDirectory>
               <lineNumber>104</lineNumber>
               <contextFuncName>operator=</contextFuncName>
@@ -248,13 +264,13 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_ref.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_ref.h</first>
                         <second>operator=</second>
                       </first>
                       <second>104</second>
@@ -263,12 +279,15 @@
                 </item>
               </inlineStackInfo>
               <originalName>__Result__</originalName>
-              <rtlName>p_Result_s_fu_54_p4</rtlName>
+              <rtlName>p_Result_3_fu_54_p4</rtlName>
               <control/>
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>1701080941</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>741875756</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>54</bitwidth>
           </Value>
@@ -294,8 +313,8 @@
             <Obj>
               <type>0</type>
               <id>8</id>
-              <name>p_Result_1</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_ref.h</fileName>
+              <name>p_Result_s</name>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_ref.h</fileName>
               <fileDirectory>..</fileDirectory>
               <lineNumber>99</lineNumber>
               <contextFuncName>operator bool</contextFuncName>
@@ -304,13 +323,13 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_ref.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_ref.h</first>
                         <second>operator bool</second>
                       </first>
                       <second>99</second>
@@ -319,12 +338,15 @@
                 </item>
               </inlineStackInfo>
               <originalName>__Result__</originalName>
-              <rtlName>p_Result_1_reg_117</rtlName>
+              <rtlName>p_Result_s_reg_117</rtlName>
               <control/>
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>1701080941</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>741417004</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>1</bitwidth>
           </Value>
@@ -350,7 +372,7 @@
               <type>0</type>
               <id>9</id>
               <name>x_pos</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h</fileName>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h</fileName>
               <fileDirectory>..</fileDirectory>
               <lineNumber>180</lineNumber>
               <contextFuncName>fabs_fixed&amp;lt;54, 15&amp;gt;</contextFuncName>
@@ -359,13 +381,13 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h</first>
                         <second>fabs_fixed&amp;lt;54, 15&amp;gt;</second>
                       </first>
                       <second>180</second>
@@ -379,7 +401,10 @@
               <opType>select</opType>
               <implIndex>auto_sel</implIndex>
               <coreName>Sel</coreName>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
               <coreId>73</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>54</bitwidth>
           </Value>
@@ -404,37 +429,40 @@
             <Obj>
               <type>0</type>
               <id>10</id>
-              <name>zext_ln703</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</fileName>
+              <name>zext_ln712</name>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</fileName>
               <fileDirectory>..</fileDirectory>
-              <lineNumber>703</lineNumber>
+              <lineNumber>712</lineNumber>
               <contextFuncName>operator=&amp;lt;54, 15, false, AP_TRN, AP_WRAP, 0&amp;gt;</contextFuncName>
               <contextNormFuncName>operator_assign_54_15_false_AP_TRN_AP_WRAP_0</contextNormFuncName>
               <inlineStackInfo>
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</first>
                         <second>operator=&amp;lt;54, 15, false, AP_TRN, AP_WRAP, 0&amp;gt;</second>
                       </first>
-                      <second>703</second>
+                      <second>712</second>
                     </item>
                   </second>
                 </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>zext_ln703_fu_80_p1</rtlName>
+              <rtlName>zext_ln712_fu_80_p1</rtlName>
               <control/>
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>1701080941</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>925966380</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>55</bitwidth>
           </Value>
@@ -458,25 +486,25 @@
               <type>0</type>
               <id>11</id>
               <name>ret_V</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</fileName>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</fileName>
               <fileDirectory>..</fileDirectory>
-              <lineNumber>1192</lineNumber>
+              <lineNumber>1245</lineNumber>
               <contextFuncName>operator+&amp;lt;1, 0, false, AP_TRN, AP_WRAP, 0&amp;gt;</contextFuncName>
               <contextNormFuncName>operator_add_1_0_false_AP_TRN_AP_WRAP_0</contextNormFuncName>
               <inlineStackInfo>
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</first>
                         <second>operator+&amp;lt;1, 0, false, AP_TRN, AP_WRAP, 0&amp;gt;</second>
                       </first>
-                      <second>1192</second>
+                      <second>1245</second>
                     </item>
                   </second>
                 </item>
@@ -487,7 +515,10 @@
               <opType>add</opType>
               <implIndex>fabric</implIndex>
               <coreName>Adder</coreName>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
               <coreId>1</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>55</bitwidth>
           </Value>
@@ -511,8 +542,8 @@
             <Obj>
               <type>0</type>
               <id>12</id>
-              <name>p_Result_3</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_ref.h</fileName>
+              <name>p_Result_4</name>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_ref.h</fileName>
               <fileDirectory>..</fileDirectory>
               <lineNumber>318</lineNumber>
               <contextFuncName>operator=</contextFuncName>
@@ -521,13 +552,13 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_ref.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_ref.h</first>
                         <second>operator=</second>
                       </first>
                       <second>318</second>
@@ -536,12 +567,15 @@
                 </item>
               </inlineStackInfo>
               <originalName>__Result__</originalName>
-              <rtlName>p_Result_3_fu_90_p5</rtlName>
+              <rtlName>p_Result_4_fu_90_p5</rtlName>
               <control/>
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>891905380</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>741875756</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>55</bitwidth>
           </Value>
@@ -568,37 +602,40 @@
             <Obj>
               <type>0</type>
               <id>13</id>
-              <name>trunc_ln703</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</fileName>
+              <name>trunc_ln712</name>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</fileName>
               <fileDirectory>..</fileDirectory>
-              <lineNumber>703</lineNumber>
+              <lineNumber>712</lineNumber>
               <contextFuncName>operator=&amp;lt;56, 17, true, AP_TRN, AP_WRAP, 0&amp;gt;</contextFuncName>
               <contextNormFuncName>operator_assign_56_17_true_AP_TRN_AP_WRAP_0</contextNormFuncName>
               <inlineStackInfo>
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</first>
                         <second>operator=&amp;lt;56, 17, true, AP_TRN, AP_WRAP, 0&amp;gt;</second>
                       </first>
-                      <second>703</second>
+                      <second>712</second>
                     </item>
                   </second>
                 </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>trunc_ln703_fu_102_p1</rtlName>
+              <rtlName>trunc_ln712_fu_102_p1</rtlName>
               <control/>
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>1701080941</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>909193532</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>54</bitwidth>
           </Value>
@@ -621,37 +658,40 @@
             <Obj>
               <type>0</type>
               <id>14</id>
-              <name>sub_ln703</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</fileName>
+              <name>sub_ln712</name>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</fileName>
               <fileDirectory>..</fileDirectory>
-              <lineNumber>703</lineNumber>
+              <lineNumber>712</lineNumber>
               <contextFuncName>operator=&amp;lt;56, 17, true, AP_TRN, AP_WRAP, 0&amp;gt;</contextFuncName>
               <contextNormFuncName>operator_assign_56_17_true_AP_TRN_AP_WRAP_0</contextNormFuncName>
               <inlineStackInfo>
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot\ap_fixed_base.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h</first>
                         <second>operator=&amp;lt;56, 17, true, AP_TRN, AP_WRAP, 0&amp;gt;</second>
                       </first>
-                      <second>703</second>
+                      <second>712</second>
                     </item>
                   </second>
                 </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>sub_ln703_fu_106_p2</rtlName>
+              <rtlName>sub_ln712_fu_106_p2</rtlName>
               <control>auto</control>
               <opType>sub</opType>
               <implIndex>fabric</implIndex>
               <coreName>Adder</coreName>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
               <coreId>1</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>54</bitwidth>
           </Value>
@@ -676,7 +716,7 @@
               <type>0</type>
               <id>15</id>
               <name>select_ln214</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h</fileName>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h</fileName>
               <fileDirectory>..</fileDirectory>
               <lineNumber>214</lineNumber>
               <contextFuncName>round_fixed&amp;lt;54, 15&amp;gt;</contextFuncName>
@@ -685,13 +725,13 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h</first>
                         <second>round_fixed&amp;lt;54, 15&amp;gt;</second>
                       </first>
                       <second>214</second>
@@ -705,7 +745,10 @@
               <opType>select</opType>
               <implIndex>auto_sel</implIndex>
               <coreName>Sel</coreName>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
               <coreId>73</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>54</bitwidth>
           </Value>
@@ -731,7 +774,7 @@
               <type>0</type>
               <id>16</id>
               <name>_ln218</name>
-              <fileName>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h</fileName>
+              <fileName>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h</fileName>
               <fileDirectory>..</fileDirectory>
               <lineNumber>218</lineNumber>
               <contextFuncName>round_fixed&amp;lt;54, 15&amp;gt;</contextFuncName>
@@ -740,13 +783,13 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>C:\Users\aless\Documents\NonlinearMPCwithMADS\boost</first>
+                  <first>C:\Users\aless\Documents\Firpo\Tesi\VitisHLS</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
                     <item>
                       <first>
-                        <first>C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h</first>
+                        <first>C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h</first>
                         <second>round_fixed&amp;lt;54, 15&amp;gt;</second>
                       </first>
                       <second>218</second>
@@ -760,7 +803,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>1701080941</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>741880124</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>0</bitwidth>
           </Value>
@@ -803,7 +849,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>539767593</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>793988168</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>51</bitwidth>
           </Value>
@@ -831,7 +880,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>808595283</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>1445951598</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>32</bitwidth>
           </Value>
@@ -859,7 +911,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>539767593</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>2020173429</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>1</bitwidth>
           </Value>
@@ -887,7 +942,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>808595283</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>1397508191</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>32</bitwidth>
           </Value>
@@ -915,7 +973,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>539767593</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>1768712536</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>55</bitwidth>
           </Value>
@@ -943,7 +1004,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>539767593</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>1685024095</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>39</bitwidth>
           </Value>
@@ -971,7 +1035,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>539767593</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>1953060399</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>32</bitwidth>
           </Value>
@@ -999,7 +1066,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>539767593</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>1868525665</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>32</bitwidth>
           </Value>
@@ -1027,7 +1097,10 @@
               <opType/>
               <implIndex/>
               <coreName/>
-              <coreId>539767593</coreId>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>1397508191</coreId>
+              <rtlModuleName/>
             </Obj>
             <bitwidth>54</bitwidth>
           </Value>
@@ -1058,7 +1131,10 @@
             <opType/>
             <implIndex/>
             <coreName/>
-            <coreId>1702060386</coreId>
+            <isStorage>0</isStorage>
+            <storageDepth>0</storageDepth>
+            <coreId>825110834</coreId>
+            <rtlModuleName/>
           </Obj>
           <node_objs>
             <count>14</count>
@@ -1497,7 +1573,7 @@
           </second>
         </item>
         <item>
-          <first>sub_ln703_fu_106_p2 ( - ) </first>
+          <first>sub_ln712_fu_106_p2 ( - ) </first>
           <second>
             <count>4</count>
             <item_version>0</item_version>
@@ -1563,7 +1639,7 @@
         <count>2</count>
         <item_version>0</item_version>
         <item>
-          <first>p_Result_1_reg_117</first>
+          <first>p_Result_s_reg_117</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -1582,7 +1658,7 @@
           </second>
         </item>
         <item>
-          <first>trunc_ln703_reg_122</first>
+          <first>trunc_ln712_reg_122</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -1637,7 +1713,7 @@
           </second>
         </item>
         <item>
-          <first>sub_ln703_fu_106_p2 ( - ) </first>
+          <first>sub_ln712_fu_106_p2 ( - ) </first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
@@ -1793,12 +1869,16 @@
         <region_type>8</region_type>
         <interval>1</interval>
         <pipe_depth>2</pipe_depth>
+        <mDBIIViolationVec class_id="49" tracking_level="0" version="0">
+          <count>0</count>
+          <item_version>0</item_version>
+        </mDBIIViolationVec>
       </item>
     </regions>
-    <dp_fu_nodes class_id="49" tracking_level="0" version="0">
+    <dp_fu_nodes class_id="50" tracking_level="0" version="0">
       <count>13</count>
       <item_version>0</item_version>
-      <item class_id="50" tracking_level="0" version="0">
+      <item class_id="51" tracking_level="0" version="0">
         <first>34</first>
         <second>
           <count>1</count>
@@ -1903,19 +1983,19 @@
         </second>
       </item>
     </dp_fu_nodes>
-    <dp_fu_nodes_expression class_id="52" tracking_level="0" version="0">
+    <dp_fu_nodes_expression class_id="53" tracking_level="0" version="0">
       <count>12</count>
       <item_version>0</item_version>
-      <item class_id="53" tracking_level="0" version="0">
-        <first>p_Result_1_fu_64</first>
+      <item class_id="54" tracking_level="0" version="0">
+        <first>p_Result_3_fu_54</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>8</item>
+          <item>7</item>
         </second>
       </item>
       <item>
-        <first>p_Result_3_fu_90</first>
+        <first>p_Result_4_fu_90</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -1923,11 +2003,11 @@
         </second>
       </item>
       <item>
-        <first>p_Result_s_fu_54</first>
+        <first>p_Result_s_fu_64</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>7</item>
+          <item>8</item>
         </second>
       </item>
       <item>
@@ -1963,7 +2043,7 @@
         </second>
       </item>
       <item>
-        <first>sub_ln703_fu_106</first>
+        <first>sub_ln712_fu_106</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -1971,7 +2051,7 @@
         </second>
       </item>
       <item>
-        <first>trunc_ln703_fu_102</first>
+        <first>trunc_ln712_fu_102</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -1995,7 +2075,7 @@
         </second>
       </item>
       <item>
-        <first>zext_ln703_fu_80</first>
+        <first>zext_ln712_fu_80</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -2031,7 +2111,7 @@
         </second>
       </item>
     </return_ports>
-    <dp_mem_port_nodes class_id="54" tracking_level="0" version="0">
+    <dp_mem_port_nodes class_id="55" tracking_level="0" version="0">
       <count>0</count>
       <item_version>0</item_version>
     </dp_mem_port_nodes>
@@ -2059,7 +2139,7 @@
       <count>2</count>
       <item_version>0</item_version>
       <item>
-        <first>p_Result_1_reg_117</first>
+        <first>p_Result_s_reg_117</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -2067,7 +2147,7 @@
         </second>
       </item>
       <item>
-        <first>trunc_ln703_reg_122</first>
+        <first>trunc_ln712_reg_122</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -2083,10 +2163,10 @@
       <count>0</count>
       <item_version>0</item_version>
     </dp_regname_phi>
-    <dp_port_io_nodes class_id="55" tracking_level="0" version="0">
+    <dp_port_io_nodes class_id="56" tracking_level="0" version="0">
       <count>1</count>
       <item_version>0</item_version>
-      <item class_id="56" tracking_level="0" version="0">
+      <item class_id="57" tracking_level="0" version="0">
         <first>x</first>
         <second>
           <count>1</count>

@@ -21,10 +21,18 @@ void progressiveBarrierPolling(data_cost cost[2], data_u currentPoint[N], data_u
 		for (int j = 0; j < N; j++) {
 			#pragma HLS UNROLL
 			testPoint[j] = pollMatrix[j][i];
+
+			if (testPoint[j] > DMAX)
+				testPoint[j] = DMAX;
+			if (testPoint[j] < DMIN)
+				testPoint[j] = DMIN;
+
 		}
 
 		// compute the cost function and the constraints violation in a test point
 		costFunction(costTest, testPoint, x, lastD, par, ref);
+
+//		printf("\t %f %f %f %f \n", testPoint[0].to_float(), testPoint[1].to_float(), costTest[0].to_float(), costTest[1].to_float());
 
 		// if the constraints are violated "more" in the test point than
 		// the current point, skip to the next test point

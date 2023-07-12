@@ -1,7 +1,7 @@
 <profile>
 
 <ReportVersion>
-<Version>2020.2</Version>
+<Version>2021.1</Version>
 </ReportVersion>
 
 <UserAssignments>
@@ -15,56 +15,56 @@
 </UserAssignments>
 
 <PerformanceEstimates>
-<PipelineType>none</PipelineType>
+<PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
 <EstimatedClockPeriod>7.195</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>117</Best-caseLatency>
-<Average-caseLatency>117</Average-caseLatency>
-<Worst-caseLatency>117</Worst-caseLatency>
-<Best-caseRealTimeLatency>1.170 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>1.170 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>1.170 us</Worst-caseRealTimeLatency>
-<Interval-min>117</Interval-min>
-<Interval-max>117</Interval-max>
+<Best-caseLatency>133</Best-caseLatency>
+<Average-caseLatency>133</Average-caseLatency>
+<Worst-caseLatency>133</Worst-caseLatency>
+<Best-caseRealTimeLatency>1.330 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>1.330 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>1.330 us</Worst-caseRealTimeLatency>
+<Interval-min>133</Interval-min>
+<Interval-max>133</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
-<VITIS_LOOP_19_1>
+<VITIS_LOOP_18_1>
 <TripCount>2</TripCount>
 <Latency>4</Latency>
 <AbsoluteTimeLatency>40</AbsoluteTimeLatency>
 <IterationLatency>2</IterationLatency>
-</VITIS_LOOP_19_1>
-<VITIS_LOOP_42_1>
+</VITIS_LOOP_18_1>
+<VITIS_LOOP_27_1>
 <TripCount>2</TripCount>
 <Latency>2</Latency>
 <AbsoluteTimeLatency>20</AbsoluteTimeLatency>
 <IterationLatency>1</IterationLatency>
-</VITIS_LOOP_42_1>
-<VITIS_LOOP_44_2>
+</VITIS_LOOP_27_1>
+<VITIS_LOOP_37_2>
 <TripCount>2</TripCount>
-<Latency>36</Latency>
-<AbsoluteTimeLatency>360</AbsoluteTimeLatency>
-<IterationLatency>18</IterationLatency>
-<VITIS_LOOP_45_3>
+<Latency>52</Latency>
+<AbsoluteTimeLatency>520</AbsoluteTimeLatency>
+<IterationLatency>26</IterationLatency>
+<VITIS_LOOP_38_3>
 <TripCount>4</TripCount>
-<Latency>16</Latency>
-<AbsoluteTimeLatency>160</AbsoluteTimeLatency>
-<IterationLatency>4</IterationLatency>
-</VITIS_LOOP_45_3>
-</VITIS_LOOP_44_2>
+<Latency>24</Latency>
+<AbsoluteTimeLatency>240</AbsoluteTimeLatency>
+<IterationLatency>6</IterationLatency>
+</VITIS_LOOP_38_3>
+</VITIS_LOOP_37_2>
 </SummaryOfLoopLatency>
 </PerformanceEstimates>
 
 <AreaEstimates>
 <Resources>
 <BRAM_18K>0</BRAM_18K>
-<DSP>5</DSP>
-<FF>1290</FF>
-<LUT>3006</LUT>
+<DSP>6</DSP>
+<FF>1385</FF>
+<LUT>3010</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>
@@ -228,7 +228,7 @@
 <IOProtocol>ap_memory</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>out</Dir>
-<Bits>18</Bits>
+<Bits>32</Bits>
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
@@ -239,7 +239,7 @@
 <IOProtocol>ap_none</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>in</Dir>
-<Bits>18</Bits>
+<Bits>31</Bits>
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
@@ -250,7 +250,7 @@
 <IOProtocol>ap_none</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>in</Dir>
-<Bits>18</Bits>
+<Bits>31</Bits>
 <Attribute>data</Attribute>
 </RtlPorts>
 </InterfaceSummary>

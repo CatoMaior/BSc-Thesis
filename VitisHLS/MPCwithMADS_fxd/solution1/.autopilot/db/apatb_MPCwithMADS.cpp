@@ -24,11 +24,11 @@ using namespace sc_dt;
 #define AUTOTB_TVIN_x_1 "../tv/cdatafile/c.MPCwithMADS.autotvin_x_1.dat"
 #define AUTOTB_TVOUT_x_1 "../tv/cdatafile/c.MPCwithMADS.autotvout_x_1.dat"
 // wrapc file define:
-#define AUTOTB_TVIN_par_0 "../tv/cdatafile/c.MPCwithMADS.autotvin_par_0.dat"
-#define AUTOTB_TVOUT_par_0 "../tv/cdatafile/c.MPCwithMADS.autotvout_par_0.dat"
+#define AUTOTB_TVIN_lastD "../tv/cdatafile/c.MPCwithMADS.autotvin_lastD.dat"
+#define AUTOTB_TVOUT_lastD "../tv/cdatafile/c.MPCwithMADS.autotvout_lastD.dat"
 // wrapc file define:
-#define AUTOTB_TVIN_par_1 "../tv/cdatafile/c.MPCwithMADS.autotvin_par_1.dat"
-#define AUTOTB_TVOUT_par_1 "../tv/cdatafile/c.MPCwithMADS.autotvout_par_1.dat"
+#define AUTOTB_TVIN_par "../tv/cdatafile/c.MPCwithMADS.autotvin_par.dat"
+#define AUTOTB_TVOUT_par "../tv/cdatafile/c.MPCwithMADS.autotvout_par.dat"
 // wrapc file define:
 #define AUTOTB_TVIN_ref "../tv/cdatafile/c.MPCwithMADS.autotvin_ref.dat"
 #define AUTOTB_TVOUT_ref "../tv/cdatafile/c.MPCwithMADS.autotvout_ref.dat"
@@ -43,9 +43,9 @@ using namespace sc_dt;
 // tvout file define:
 #define AUTOTB_TVOUT_PC_x_1 "../tv/rtldatafile/rtl.MPCwithMADS.autotvout_x_1.dat"
 // tvout file define:
-#define AUTOTB_TVOUT_PC_par_0 "../tv/rtldatafile/rtl.MPCwithMADS.autotvout_par_0.dat"
+#define AUTOTB_TVOUT_PC_lastD "../tv/rtldatafile/rtl.MPCwithMADS.autotvout_lastD.dat"
 // tvout file define:
-#define AUTOTB_TVOUT_PC_par_1 "../tv/rtldatafile/rtl.MPCwithMADS.autotvout_par_1.dat"
+#define AUTOTB_TVOUT_PC_par "../tv/rtldatafile/rtl.MPCwithMADS.autotvout_par.dat"
 // tvout file define:
 #define AUTOTB_TVOUT_PC_ref "../tv/rtldatafile/rtl.MPCwithMADS.autotvout_ref.dat"
 // tvout file define:
@@ -57,8 +57,8 @@ INTER_TCL_FILE(const char* name) {
   mName = name; 
   x_0_depth = 0;
   x_1_depth = 0;
-  par_0_depth = 0;
-  par_1_depth = 0;
+  lastD_depth = 0;
+  par_depth = 0;
   ref_depth = 0;
   uOpt_depth = 0;
   trans_num =0;
@@ -80,8 +80,8 @@ string get_depth_list () {
   stringstream total_list;
   total_list << "{x_0 " << x_0_depth << "}\n";
   total_list << "{x_1 " << x_1_depth << "}\n";
-  total_list << "{par_0 " << par_0_depth << "}\n";
-  total_list << "{par_1 " << par_1_depth << "}\n";
+  total_list << "{lastD " << lastD_depth << "}\n";
+  total_list << "{par " << par_depth << "}\n";
   total_list << "{ref " << ref_depth << "}\n";
   total_list << "{uOpt " << uOpt_depth << "}\n";
   return total_list.str();
@@ -95,8 +95,8 @@ void set_string(std::string list, std::string* class_list) {
   public:
     int x_0_depth;
     int x_1_depth;
-    int par_0_depth;
-    int par_1_depth;
+    int lastD_depth;
+    int par_depth;
     int ref_depth;
     int uOpt_depth;
     int trans_num;
@@ -140,9 +140,11 @@ static void RTLOutputCheckAndReplacement(std::string &AESL_token, std::string Po
       no_x = true;
   }
 }
-extern "C" void MPCwithMADS_hw_stub_wrapper(volatile void *, volatile void *, volatile void *, volatile void *, volatile void *, volatile void *);
+struct __cosim_s4__ { char data[4]; };
+struct __cosim_s8__ { char data[8]; };
+extern "C" void MPCwithMADS_hw_stub_wrapper(volatile void *, volatile void *, __cosim_s4__*, __cosim_s8__*, volatile void *, volatile void *);
 
-extern "C" void apatb_MPCwithMADS_hw(volatile void * __xlx_apatb_param_x_0, volatile void * __xlx_apatb_param_x_1, volatile void * __xlx_apatb_param_par_0, volatile void * __xlx_apatb_param_par_1, volatile void * __xlx_apatb_param_ref, volatile void * __xlx_apatb_param_uOpt) {
+extern "C" void apatb_MPCwithMADS_hw(volatile void * __xlx_apatb_param_x_0, volatile void * __xlx_apatb_param_x_1, __cosim_s4__* __xlx_apatb_param_lastD, __cosim_s8__* __xlx_apatb_param_par, volatile void * __xlx_apatb_param_ref, volatile void * __xlx_apatb_param_uOpt) {
   refine_signal_handler();
   fstream wrapc_switch_file_token;
   wrapc_switch_file_token.open(".hls_cosim_wrapc_switch.log");
@@ -172,7 +174,7 @@ extern "C" void apatb_MPCwithMADS_hw(volatile void * __xlx_apatb_param_x_0, vola
           exit(1);
         }
         if (atoi(AESL_num.c_str()) == AESL_transaction_pc) {
-          std::vector<sc_bv<12> > uOpt_pc_buffer(1);
+          std::vector<sc_bv<32> > uOpt_pc_buffer(1);
           int i = 0;
 
           rtl_tv_out_file >> AESL_token; //data
@@ -190,9 +192,13 @@ extern "C" void apatb_MPCwithMADS_hw(volatile void * __xlx_apatb_param_x_0, vola
             if (AESL_token == "[[[/runtime]]]" || rtl_tv_out_file.eof())
               exit(1);
           }
-          if (i > 0) {
-            ((short*)__xlx_apatb_param_uOpt)[0] = uOpt_pc_buffer[0].to_int64();
-          }
+          if (i > 0) {{
+            int i = 0;
+            for (int j = 0, e = 1; j < e; j += 1, ++i) {((char*)__xlx_apatb_param_uOpt)[j*4+0] = uOpt_pc_buffer[i].range(7, 0).to_int64();
+((char*)__xlx_apatb_param_uOpt)[j*4+1] = uOpt_pc_buffer[i].range(15, 8).to_int64();
+((char*)__xlx_apatb_param_uOpt)[j*4+2] = uOpt_pc_buffer[i].range(23, 16).to_int64();
+((char*)__xlx_apatb_param_uOpt)[j*4+3] = uOpt_pc_buffer[i].range(31, 24).to_int64();
+}}}
         } // end transaction
       } // end file is good
     } // end post check logic bolck
@@ -211,12 +217,12 @@ aesl_fh.touch(AUTOTB_TVOUT_x_0);
 //x_1
 aesl_fh.touch(AUTOTB_TVIN_x_1);
 aesl_fh.touch(AUTOTB_TVOUT_x_1);
-//par_0
-aesl_fh.touch(AUTOTB_TVIN_par_0);
-aesl_fh.touch(AUTOTB_TVOUT_par_0);
-//par_1
-aesl_fh.touch(AUTOTB_TVIN_par_1);
-aesl_fh.touch(AUTOTB_TVOUT_par_1);
+//lastD
+aesl_fh.touch(AUTOTB_TVIN_lastD);
+aesl_fh.touch(AUTOTB_TVOUT_lastD);
+//par
+aesl_fh.touch(AUTOTB_TVIN_par);
+aesl_fh.touch(AUTOTB_TVOUT_par);
 //ref
 aesl_fh.touch(AUTOTB_TVIN_ref);
 aesl_fh.touch(AUTOTB_TVOUT_ref);
@@ -229,10 +235,10 @@ CodeState = DUMP_INPUTS;
   sprintf(__xlx_sprintf_buffer.data(), "[[transaction]] %d\n", AESL_transaction);
   aesl_fh.write(AUTOTB_TVIN_x_0, __xlx_sprintf_buffer.data());
   {
-    sc_bv<12> __xlx_tmp_lv = *((short*)__xlx_apatb_param_x_0);
+    sc_bv<32> __xlx_tmp_lv = *((int*)__xlx_apatb_param_x_0);
 
-    sprintf(__xlx_sprintf_buffer.data(), "%s\n", __xlx_tmp_lv.to_string(SC_HEX).c_str());
-    aesl_fh.write(AUTOTB_TVIN_x_0, __xlx_sprintf_buffer.data()); 
+    std::string s(__xlx_tmp_lv.to_string(SC_HEX));
+    aesl_fh.write(AUTOTB_TVIN_x_0, s.append("\n")); 
   }
   tcl_file.set_num(1, &tcl_file.x_0_depth);
   sprintf(__xlx_sprintf_buffer.data(), "[[/transaction]] \n");
@@ -243,84 +249,98 @@ CodeState = DUMP_INPUTS;
   sprintf(__xlx_sprintf_buffer.data(), "[[transaction]] %d\n", AESL_transaction);
   aesl_fh.write(AUTOTB_TVIN_x_1, __xlx_sprintf_buffer.data());
   {
-    sc_bv<12> __xlx_tmp_lv = *((short*)__xlx_apatb_param_x_1);
+    sc_bv<32> __xlx_tmp_lv = *((int*)__xlx_apatb_param_x_1);
 
-    sprintf(__xlx_sprintf_buffer.data(), "%s\n", __xlx_tmp_lv.to_string(SC_HEX).c_str());
-    aesl_fh.write(AUTOTB_TVIN_x_1, __xlx_sprintf_buffer.data()); 
+    std::string s(__xlx_tmp_lv.to_string(SC_HEX));
+    aesl_fh.write(AUTOTB_TVIN_x_1, s.append("\n")); 
   }
   tcl_file.set_num(1, &tcl_file.x_1_depth);
   sprintf(__xlx_sprintf_buffer.data(), "[[/transaction]] \n");
   aesl_fh.write(AUTOTB_TVIN_x_1, __xlx_sprintf_buffer.data());
 }
-// print par_0 Transactions
+// print lastD Transactions
 {
   sprintf(__xlx_sprintf_buffer.data(), "[[transaction]] %d\n", AESL_transaction);
-  aesl_fh.write(AUTOTB_TVIN_par_0, __xlx_sprintf_buffer.data());
+  aesl_fh.write(AUTOTB_TVIN_lastD, __xlx_sprintf_buffer.data());
   {
-    sc_bv<12> __xlx_tmp_lv = *((short*)__xlx_apatb_param_par_0);
+    sc_bv<32> __xlx_tmp_lv = *((int*)__xlx_apatb_param_lastD);
 
-    sprintf(__xlx_sprintf_buffer.data(), "%s\n", __xlx_tmp_lv.to_string(SC_HEX).c_str());
-    aesl_fh.write(AUTOTB_TVIN_par_0, __xlx_sprintf_buffer.data()); 
+    std::string s(__xlx_tmp_lv.to_string(SC_HEX));
+    aesl_fh.write(AUTOTB_TVIN_lastD, s.append("\n")); 
   }
-  tcl_file.set_num(1, &tcl_file.par_0_depth);
+  tcl_file.set_num(1, &tcl_file.lastD_depth);
   sprintf(__xlx_sprintf_buffer.data(), "[[/transaction]] \n");
-  aesl_fh.write(AUTOTB_TVIN_par_0, __xlx_sprintf_buffer.data());
+  aesl_fh.write(AUTOTB_TVIN_lastD, __xlx_sprintf_buffer.data());
 }
-// print par_1 Transactions
+// print par Transactions
 {
   sprintf(__xlx_sprintf_buffer.data(), "[[transaction]] %d\n", AESL_transaction);
-  aesl_fh.write(AUTOTB_TVIN_par_1, __xlx_sprintf_buffer.data());
+  aesl_fh.write(AUTOTB_TVIN_par, __xlx_sprintf_buffer.data());
   {
-    sc_bv<12> __xlx_tmp_lv = *((short*)__xlx_apatb_param_par_1);
+    sc_bv<64> __xlx_tmp_lv = *((long long*)__xlx_apatb_param_par);
 
-    sprintf(__xlx_sprintf_buffer.data(), "%s\n", __xlx_tmp_lv.to_string(SC_HEX).c_str());
-    aesl_fh.write(AUTOTB_TVIN_par_1, __xlx_sprintf_buffer.data()); 
+    std::string s(__xlx_tmp_lv.to_string(SC_HEX));
+    aesl_fh.write(AUTOTB_TVIN_par, s.append("\n")); 
   }
-  tcl_file.set_num(1, &tcl_file.par_1_depth);
+  tcl_file.set_num(1, &tcl_file.par_depth);
   sprintf(__xlx_sprintf_buffer.data(), "[[/transaction]] \n");
-  aesl_fh.write(AUTOTB_TVIN_par_1, __xlx_sprintf_buffer.data());
+  aesl_fh.write(AUTOTB_TVIN_par, __xlx_sprintf_buffer.data());
 }
+unsigned __xlx_offset_byte_param_ref = 0;
 // print ref Transactions
 {
   sprintf(__xlx_sprintf_buffer.data(), "[[transaction]] %d\n", AESL_transaction);
   aesl_fh.write(AUTOTB_TVIN_ref, __xlx_sprintf_buffer.data());
-  {
-    sc_bv<12> __xlx_tmp_lv = *((short*)__xlx_apatb_param_ref);
+  {  __xlx_offset_byte_param_ref = 0*4;
+  if (__xlx_apatb_param_ref) {
+    for (int j = 0  - 0, e = 1 - 0; j != e; ++j) {
+sc_bv<32> __xlx_tmp_lv = ((int*)__xlx_apatb_param_ref)[j];
 
-    sprintf(__xlx_sprintf_buffer.data(), "%s\n", __xlx_tmp_lv.to_string(SC_HEX).c_str());
-    aesl_fh.write(AUTOTB_TVIN_ref, __xlx_sprintf_buffer.data()); 
+    std::string s(__xlx_tmp_lv.to_string(SC_HEX));
+    aesl_fh.write(AUTOTB_TVIN_ref, s.append("\n")); 
+      }
   }
+}
   tcl_file.set_num(1, &tcl_file.ref_depth);
   sprintf(__xlx_sprintf_buffer.data(), "[[/transaction]] \n");
   aesl_fh.write(AUTOTB_TVIN_ref, __xlx_sprintf_buffer.data());
 }
+unsigned __xlx_offset_byte_param_uOpt = 0;
 // print uOpt Transactions
 {
   sprintf(__xlx_sprintf_buffer.data(), "[[transaction]] %d\n", AESL_transaction);
   aesl_fh.write(AUTOTB_TVIN_uOpt, __xlx_sprintf_buffer.data());
-  {
-    sc_bv<12> __xlx_tmp_lv = *((short*)__xlx_apatb_param_uOpt);
+  {  __xlx_offset_byte_param_uOpt = 0*4;
+  if (__xlx_apatb_param_uOpt) {
+    for (int j = 0  - 0, e = 1 - 0; j != e; ++j) {
+sc_bv<32> __xlx_tmp_lv = ((int*)__xlx_apatb_param_uOpt)[j];
 
-    sprintf(__xlx_sprintf_buffer.data(), "%s\n", __xlx_tmp_lv.to_string(SC_HEX).c_str());
-    aesl_fh.write(AUTOTB_TVIN_uOpt, __xlx_sprintf_buffer.data()); 
+    std::string s(__xlx_tmp_lv.to_string(SC_HEX));
+    aesl_fh.write(AUTOTB_TVIN_uOpt, s.append("\n")); 
+      }
   }
+}
   tcl_file.set_num(1, &tcl_file.uOpt_depth);
   sprintf(__xlx_sprintf_buffer.data(), "[[/transaction]] \n");
   aesl_fh.write(AUTOTB_TVIN_uOpt, __xlx_sprintf_buffer.data());
 }
 CodeState = CALL_C_DUT;
-MPCwithMADS_hw_stub_wrapper(__xlx_apatb_param_x_0, __xlx_apatb_param_x_1, __xlx_apatb_param_par_0, __xlx_apatb_param_par_1, __xlx_apatb_param_ref, __xlx_apatb_param_uOpt);
+MPCwithMADS_hw_stub_wrapper(__xlx_apatb_param_x_0, __xlx_apatb_param_x_1, __xlx_apatb_param_lastD, __xlx_apatb_param_par, __xlx_apatb_param_ref, __xlx_apatb_param_uOpt);
 CodeState = DUMP_OUTPUTS;
 // print uOpt Transactions
 {
   sprintf(__xlx_sprintf_buffer.data(), "[[transaction]] %d\n", AESL_transaction);
   aesl_fh.write(AUTOTB_TVOUT_uOpt, __xlx_sprintf_buffer.data());
-  {
-    sc_bv<12> __xlx_tmp_lv = *((short*)__xlx_apatb_param_uOpt);
+  {  __xlx_offset_byte_param_uOpt = 0*4;
+  if (__xlx_apatb_param_uOpt) {
+    for (int j = 0  - 0, e = 1 - 0; j != e; ++j) {
+sc_bv<32> __xlx_tmp_lv = ((int*)__xlx_apatb_param_uOpt)[j];
 
-    sprintf(__xlx_sprintf_buffer.data(), "%s\n", __xlx_tmp_lv.to_string(SC_HEX).c_str());
-    aesl_fh.write(AUTOTB_TVOUT_uOpt, __xlx_sprintf_buffer.data()); 
+    std::string s(__xlx_tmp_lv.to_string(SC_HEX));
+    aesl_fh.write(AUTOTB_TVOUT_uOpt, s.append("\n")); 
+      }
   }
+}
   tcl_file.set_num(1, &tcl_file.uOpt_depth);
   sprintf(__xlx_sprintf_buffer.data(), "[[/transaction]] \n");
   aesl_fh.write(AUTOTB_TVOUT_uOpt, __xlx_sprintf_buffer.data());

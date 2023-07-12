@@ -1,4 +1,4 @@
-close all;
+% close all;
 f = 50e3;
 seqs = [ 
     "vSeq.dat", "v_{out}";
@@ -9,7 +9,7 @@ seqs = [
 ];
 
 % location = "../seq/";
-location = "../solution1/csim/build/seq/";
+location = "../solution1/csim/build/";
 dSeq = readtable(strcat(location, seqs(3, 1)),...
         'HeaderLines', 0, 'Delimiter','\n','ReadVariableNames',false).Var1;
 time = zeros(1, 2*length(dSeq));
@@ -22,11 +22,11 @@ time = time * 1/f;
 figure;
 
 for i = 1:length(seqs) - 1
-    seq = readtable(strcat('../seq/', seqs(i, 1)),...
+    seq = readtable(strcat(location, seqs(i, 1)),...
         'HeaderLines', 0, 'Delimiter','\n','ReadVariableNames',false).Var1;
     subplot(4, 1, i);
     if (i ~= 3)
-        plot(time, seq);
+        plot(time, seq(1:end-1));
     else
         stairs(time(1:2:end), seq);
     end
@@ -34,16 +34,16 @@ for i = 1:length(seqs) - 1
     title(seqs(i, 2));
 end
 
-figure;
-cseq = readtable(strcat('../seq/', seqs(5, 1)),...
-        'HeaderLines', 0, 'Delimiter','\t','ReadVariableNames',false).Var1;
-violseq = readtable(strcat('../seq/', seqs(5, 1)),...
-        'HeaderLines', 0, 'Delimiter','\t','ReadVariableNames',false).Var2;
-subplot(2, 1, 1);
-plot(time(1:2:end), cseq);
-axis padded;
-title('Cost')
-subplot(2, 1, 2);
-plot(time(1:2:end), violseq);
-axis padded;
-title('Violation');
+% figure;
+% cseq = readtable(strcat(location, seqs(5, 1)),...
+%         'HeaderLines', 0, 'Delimiter','\n','ReadVariableNames',false).Var1;
+% violseq = readtable(strcat(location, seqs(5, 1)),...
+%         'HeaderLines', 0, 'Delimiter','\n','ReadVariableNames',false).Var2;
+% subplot(2, 1, 1);
+% plot(time(1:2:end), cseq);
+% axis padded;
+% title('Cost')
+% subplot(2, 1, 2);
+% plot(time(1:2:end), violseq);
+% axis padded;
+% title('Violation');

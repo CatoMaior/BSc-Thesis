@@ -1,7 +1,7 @@
 
 `timescale 1 ns / 1 ps
 
-  module MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_16(clk, rst, ce, a, b, p);
+  module MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_1(clk, rst, ce, a, b, p);
 input clk;
 input rst;
 input ce;
@@ -20,7 +20,7 @@ always @ (posedge clk) begin
     if (ce) begin
         a_reg <= a;
         b_reg <= b;
-        p_reg_tmp <= $signed (a_reg) * $signed (b_reg);
+        p_reg_tmp <= a_reg * b_reg;
         p_reg <= p_reg_tmp;
     end
 end
@@ -51,7 +51,7 @@ output[dout_WIDTH - 1:0] dout;
 
 
 
-MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_16 MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_16_U(
+MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_1 MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_1_U(
     .clk( clk ),
     .rst( reset ),
     .ce( ce ),

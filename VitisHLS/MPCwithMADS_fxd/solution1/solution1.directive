@@ -5,6 +5,61 @@
                 <option name="name" value="MPCwithMADS"/>
             </pragma>
         </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
+        <directive functionName="MPCwithMADS" label="" functionLabel="">
+            <pragma name="TOP">
+                <option name="name" value="MPCwithMADS"/>
+            </pragma>
+        </directive>
     </sourceFile>
 </AutoPilot:ProjectResources>
 

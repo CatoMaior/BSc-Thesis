@@ -3,7 +3,7 @@ library IEEE;
 use IEEE.std_logic_1164.all;
 use IEEE.numeric_std.all;
 
-entity MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_16 is
+entity MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_1 is
 port (
     clk: in std_logic;
     rst: in std_logic;
@@ -14,7 +14,7 @@ port (
 
 end entity;
 
-architecture behav of MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_16 is
+architecture behav of MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_1 is
     signal a_cvt: signed(20 - 1 downto 0);
     signal b_cvt: signed(18 - 1 downto 0);
     signal p_cvt: signed(33 - 1 downto 0);
@@ -41,7 +41,7 @@ begin
         end if;
     end process;
 
-    p_cvt <= signed (resize(unsigned (signed (a_reg) * signed (b_reg)), 33));
+    p_cvt <= signed (resize(unsigned (a_reg * b_reg), 33));
     p <= std_logic_vector(p_reg);
 
 end architecture;
@@ -65,7 +65,7 @@ entity MPCwithMADS_mul_mul_20s_18s_33_4_1 is
 end entity;
 
 architecture arch of MPCwithMADS_mul_mul_20s_18s_33_4_1 is
-    component MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_16 is
+    component MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_1 is
         port (
             clk : IN STD_LOGIC;
             rst : IN STD_LOGIC;
@@ -78,7 +78,7 @@ architecture arch of MPCwithMADS_mul_mul_20s_18s_33_4_1 is
 
 
 begin
-    MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_16_U :  component MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_16
+    MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_1_U :  component MPCwithMADS_mul_mul_20s_18s_33_4_1_DSP48_1
     port map (
         clk => clk,
         rst => reset,

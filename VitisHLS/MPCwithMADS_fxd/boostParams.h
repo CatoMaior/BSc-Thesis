@@ -8,14 +8,14 @@
 
 // DATA TYPES:
 
-typedef ap_fixed<18, 7, AP_TRN, AP_WRAP> data_x;
-typedef ap_ufixed<18, 0, AP_TRN, AP_WRAP> data_u;
+typedef ap_fixed<32, 7, AP_TRN, AP_WRAP> data_x;
+typedef ap_fixed<32, 1, AP_TRN, AP_WRAP> data_u;
 typedef ap_ufixed<36, 12, AP_TRN, AP_WRAP> data_meshSize;
 typedef ap_int<6> data_meshExp;
 typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_rand;
-typedef ap_ufixed<32, 9, AP_TRN, AP_WRAP> data_cost;
+typedef ap_ufixed<32, 10, AP_TRN, AP_WRAP> data_cost;
 typedef ap_int<12> data_dir;
-typedef ap_fixed<18, 3, AP_TRN, AP_WRAP> data_mat;
+typedef ap_fixed<32, 8, AP_TRN, AP_WRAP> data_mat;
 
 typedef struct s_par {
     ap_ufixed<18, 2, AP_TRN, AP_WRAP> vIn;
@@ -65,7 +65,7 @@ static const ap_uint<1> R = 1;
 #define K 10
 
 // number of integration points per period
-#define N_POINTS 20
+static const ap_uint<5> N_POINTS = 20;
 
 // initial frame size
 static const data_meshExp D[N] = {-8, -8};
@@ -82,15 +82,27 @@ static const data_u startingPoint[N] = {0.5, 0.5};
 // BOOST CONVERTER PARAMETERS:
 
 // inductance
-static const ap_ufixed<34, 0, AP_TRN, AP_WRAP> Lnom = 35.9848e-6;
-static const ap_ufixed<34, 0, AP_TRN, AP_WRAP> Lsat = 0.5340e-6;
+static const ap_ufixed<32, 6, AP_TRN, AP_WRAP> Lnom = 35.9848;
+static const ap_ufixed<32, 0, AP_TRN, AP_WRAP> Lsat = 0.5340;
 static const ap_ufixed<19, 1, AP_TRN, AP_WRAP> sigmaL = 1.1704;
 static const ap_ufixed<18, 2, AP_TRN, AP_WRAP> IL = 2.0973;
 static const ap_ufixed<16, 0, AP_TRN, AP_WRAP> Rs = 0.0462;
 static const ap_ufixed<16, 11, AP_TRN, AP_WRAP> Rp = 1.7722e3;
 
+static const ap_ufixed<16, 11> Rtot = 1.7722962e+03; // Rp + Rs + Rmos
+static const ap_ufixed<16, 10> Rprod = 5.248664e+02; // Rp * (Rs + Rmos)
+static const ap_ufixed<16, 0> R1 = 0.296150496739766; // Rprod / Rtot
+static const ap_ufixed<16, 0> R2 = 0.999832872180169; // Rp / Rtot
+static const ap_ufixed<16, 0> R3 = 0.999973928444981; // Rp / (Rs + Rp)
+static const ap_ufixed<16, 0> R4 = 0.046198795494158; // Rs * R3
+static const ap_ufixed<16, 0> Rpar = 5.643193727116144e-04; // 1 / (Rs + Rp)
+
+static const ap_ufixed<16, 0> iC = 1.515151515151515e-03; // IOUT / C
+static const ap_ufixed<32, 0> RC1 = 1.710058705186710e-06; // 1 / (C * (Rs + Rp))
+static const ap_ufixed<16, 0> RC2 = 0.003030224025591; // Rp * RC1
+
 // capacitance
-static const ap_ufixed<19, 0, AP_TRN, AP_WRAP> invC = 330e-6;
+static const ap_ufixed<9, 9, AP_TRN, AP_WRAP> invC = 330;
 
 // MOS
 static const ap_ufixed<2, 0, AP_TRN, AP_WRAP> Rmos = 250e-3;
@@ -99,7 +111,7 @@ static const ap_ufixed<2, 0, AP_TRN, AP_WRAP> Rmos = 250e-3;
 static const ap_ufixed<7, 0, AP_TRN, AP_WRAP> vD = 0.7;
 
 // PWM period (1/f, with f = 50 kHz)
-static const ap_ufixed<30, 0, AP_TRN, AP_WRAP> T = 2e-5;
+static const ap_ufixed<5, 5, AP_TRN, AP_WRAP> T = 20;
 
 // duty cycle constraints
 static const data_u DMIN = 0.2;

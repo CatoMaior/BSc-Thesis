@@ -20,7 +20,7 @@ Rs = 0.0462; % ohm
 Rp = 1.7722e3; % ohm
 RL = [Rs, Rp];
 
-tc = 1e-3;
+tc = 1.2e-3;
 
 %% Simulation parameters
 ts = 1.5e-2;
