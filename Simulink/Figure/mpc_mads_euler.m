@@ -39,7 +39,7 @@ for i=1:4
         hold;
     end
     if i == 2
-        stairs([0, 8e-3, 15e-3], [5, 7, 7], '--', 'LineWidth', 1.5, 'Color', 'black');
+        stairs([0, 7e-3, 15e-3], [5, 7, 7], '--', 'LineWidth', 1.5, 'Color', 'black');
         hold;
     end
     if i == 3
@@ -57,7 +57,7 @@ for i=1:4
     ylabel(ylabels(plots(i)), "Interpreter", "latex");
     box on;
     grid on;
-    text(0.96, y(i), letters(i), 'Units', 'Normalized', 'VerticalAlignment', 'Top', 'FontSize', 6);
+    text(0.975, y(i), letters(i), 'Units', 'Normalized', 'VerticalAlignment', 'Top', 'FontSize', 6);
 end
 
 xticklabels([0 5 10 15]);

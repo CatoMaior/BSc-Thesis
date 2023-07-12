@@ -27,7 +27,6 @@ function [opt, frameSize, currCost, violation] = MPCwithMADS(startingPoint, x, p
         % polling
         [currentPoint, frameSize, violation] = progressiveBarrierPoll(currentPoint, P, frameSize, x, par, ref, refIdx, f, Np, Nc, tau, Lparams, boostParams);
         
-        
     end
 
     currCost = costFunction(currentPoint, x, par, ref, refIdx, f, Np, Nc, Lparams, boostParams);
