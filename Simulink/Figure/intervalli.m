@@ -41,8 +41,8 @@ xticklabels(xlabels);
 xtickangle(30);
 ylabels = [
     "$$i_{0, k + j|k}$$"
-    "$$i_{n_{s}, k + j|k}$$"
-    "$$i_{n_{on, k+j|k}, k + j|k}$$"
+    "$$i_{n_{s} - 1, k + j|k}$$"
+    "$$i_{n_{on, k+j|k} - 1, k + j|k}$$"
 ];
 yticklabels(ylabels);
 ytickangle(0);
