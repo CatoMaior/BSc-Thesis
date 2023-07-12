@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cdfg:DBCdfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cdfg="http://www.autoesl.com/DBCdfg" timeStamp="1689158119078">
+  <ports id="1" name="optimum_V_0" type="PortType" coreId="1397508191" bitwidth="31" direction="DirOut">
+    <dataInputObjs>store</dataInputObjs>
+  </ports>
+  <ports id="2" name="optimum_V_1" type="PortType" coreId="1768322399" bitwidth="31" direction="DirOut">
+    <dataInputObjs>store</dataInputObjs>
+  </ports>
+  <edges id="33" source_obj="//@blocks.0/@node_objs.0" sink_obj="//@blocks.0/@node_objs.1"/>
+  <edges id="34" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.0" sink_obj="//@blocks.0/@node_objs.2"/>
+  <edges id="35" source_obj="//@blocks.0/@node_objs.0" sink_obj="//@regions.0/@basic_blocks.0/@node_objs.0"/>
+  <edges id="36" source_obj="//@regions.0/@basic_blocks.0/@node_objs.0" sink_obj="//@regions.0/@basic_blocks.0/@node_objs.1"/>
+  <edges id="39" source_obj="//@regions.0/@basic_blocks.0/@node_objs.0" sink_obj="//@regions.0/@basic_blocks.0/@node_objs.2"/>
+  <edges id="42" source_obj="//@regions.0/@basic_blocks.0/@node_objs.1" sink_obj="//@regions.0/@basic_blocks.0/@node_objs.3"/>
+  <edges id="43" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.1" sink_obj="//@regions.0/@basic_blocks.0/@node_objs.3"/>
+  <edges id="44" edge_type="CtrlEdge" source_obj="//@blocks.1" sink_obj="//@regions.0/@basic_blocks.0/@node_objs.3"/>
+  <edges id="45" source_obj="//@regions.0/@basic_blocks.0/@node_objs.2" sink_obj="//@regions.0/@basic_blocks.4/@node_objs.0"/>
+  <edges id="46" source_obj="//@blocks.0/@node_objs.0" sink_obj="//@regions.0/@basic_blocks.4/@node_objs.0"/>
+  <edges id="47" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.0" sink_obj="//@regions.0/@basic_blocks.4/@node_objs.1"/>
+  <edges id="50" source_obj="//@regions.0/@basic_blocks.2/@node_objs.0" sink_obj="//@ports.0"/>
+  <edges id="51" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.4" sink_obj="//@regions.0/@basic_blocks.2/@node_objs.1"/>
+  <edges id="52" source_obj="//@regions.0/@basic_blocks.0/@node_objs.0" sink_obj="//@regions.0/@basic_blocks.1/@node_objs.0"/>
+  <edges id="53" source_obj="//@regions.0/@basic_blocks.1/@node_objs.0" sink_obj="//@regions.0/@basic_blocks.1/@node_objs.1"/>
+  <edges id="54" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.2" sink_obj="//@regions.0/@basic_blocks.1/@node_objs.1"/>
+  <edges id="55" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.3" sink_obj="//@regions.0/@basic_blocks.1/@node_objs.1"/>
+  <edges id="57" source_obj="//@regions.0/@basic_blocks.3/@node_objs.0" sink_obj="//@ports.1"/>
+  <edges id="58" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.4" sink_obj="//@regions.0/@basic_blocks.3/@node_objs.1"/>
+  <edges id="79" edge_type="CtrlEdge" source_obj="//@blocks.0" sink_obj="//@regions.0/@basic_blocks.0"/>
+  <edges id="80" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.0" sink_obj="//@blocks.1"/>
+  <edges id="81" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.0" sink_obj="//@regions.0/@basic_blocks.1"/>
+  <edges id="82" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.1" sink_obj="//@regions.0/@basic_blocks.3"/>
+  <edges id="83" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.1" sink_obj="//@regions.0/@basic_blocks.2"/>
+  <edges id="84" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.2" sink_obj="//@regions.0/@basic_blocks.4"/>
+  <edges id="85" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.3" sink_obj="//@regions.0/@basic_blocks.4"/>
+  <edges id="86" edge_type="CtrlEdge" source_obj="//@regions.0/@basic_blocks.4" sink_obj="//@regions.0/@basic_blocks.0" is_back_edge="1"/>
+  <edges id="87" edge_type="VirtEdge" source_obj="//@blocks.0/@node_objs.1" sink_obj="//@regions.0/@basic_blocks.0/@node_objs.0"/>
+  <edges id="88" edge_type="VirtEdge" source_obj="//@blocks.0/@node_objs.1" sink_obj="//@regions.0/@basic_blocks.4/@node_objs.0"/>
+  <edges id="89" edge_type="VirtEdge" source_obj="//@regions.0/@basic_blocks.0/@node_objs.0" sink_obj="//@regions.0/@basic_blocks.4/@node_objs.0"/>
+  <blocks id="6" name="newFuncRoot" type="BlockType">
+    <controlOutputObjs>.preheader</controlOutputObjs>
+    <node_objs xsi:type="cdfg:CdfgNode" id="3" name="i" originalName="i" coreId="858988588" bitwidth="2" opcode="alloca" m_display="0" m_topoIndex="1" m_clusterGroupNumber="-1">
+      <dataOutputObjs>store</dataOutputObjs>
+      <dataOutputObjs>load</dataOutputObjs>
+      <dataOutputObjs>store</dataOutputObjs>
+      <constName>empty</constName>
+    </node_objs>
+    <node_objs xsi:type="cdfg:CdfgNode" id="4" name="i_write_ln0" coreId="925966380" opcode="store" m_display="0" m_delay="1.58" m_topoIndex="2" m_clusterGroupNumber="-1">
+      <dataInputObjs>alloca</dataInputObjs>
+      <constName>empty</constName>
+    </node_objs>
+    <node_objs xsi:type="cdfg:CdfgNode" id="5" name="br_ln0" coreId="741946428" opcode="br" m_display="0" m_topoIndex="3" m_clusterGroupNumber="-1">
+      <controlInputObjs>.preheader</controlInputObjs>
+    </node_objs>
+  </blocks>
+  <blocks id="28" name=".exitStub" type="BlockType">
+    <controlInputObjs>.preheader</controlInputObjs>
+    <controlOutputObjs>br</controlOutputObjs>
+    <node_objs xsi:type="cdfg:CdfgNode" id="27" name="_ln0" coreId="741487420" opcode="ret" m_display="0" m_topoIndex="16" m_clusterGroupNumber="-1"/>
+  </blocks>
+  <regions anchor_node="-1" region_type="8" interval="1" typeName="Pipeline" iiViolation="" id="93" pipe_depth="1" RegionName="VITIS_LOOP_39_2">
+    <basic_blocks id="13" name=".preheader" type="BlockType">
+      <controlInputObjs>newFuncRoot</controlInputObjs>
+      <controlInputObjs>.split1016</controlInputObjs>
+      <controlOutputObjs>br</controlOutputObjs>
+      <controlOutputObjs>br</controlOutputObjs>
+      <controlOutputObjs>.exitStub</controlOutputObjs>
+      <controlOutputObjs>.split</controlOutputObjs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="7" name="i_10" lineNumber="40" originalName="i" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." coreId="875700268" contextFuncName="MPCwithMADS" bitwidth="2" opcode="load" m_display="0" m_topoIndex="4" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="40" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataInputObjs>alloca</dataInputObjs>
+        <dataOutputObjs>icmp</dataOutputObjs>
+        <dataOutputObjs>add</dataOutputObjs>
+        <dataOutputObjs>trunc</dataOutputObjs>
+      </node_objs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="9" name="icmp_ln39" lineNumber="39" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." rtlName="icmp_ln39_fu_42_p2" coreName="Cmp" implIndex="auto" control="no" opType="icmp" coreId="9" contextFuncName="MPCwithMADS" bitwidth="1" opcode="icmp" m_display="0" m_delay="0.95" m_topoIndex="5" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="39" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataInputObjs>load</dataInputObjs>
+        <dataOutputObjs>br</dataOutputObjs>
+        <constName>empty</constName>
+      </node_objs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="11" name="add_ln39" lineNumber="39" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." rtlName="add_ln39_fu_48_p2" coreName="Adder" implIndex="fabric" control="no" opType="add" coreId="1" contextFuncName="MPCwithMADS" bitwidth="2" opcode="add" m_display="0" m_delay="1.56" m_topoIndex="6" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="39" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataInputObjs>load</dataInputObjs>
+        <dataOutputObjs>store</dataOutputObjs>
+        <constName>empty</constName>
+      </node_objs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="12" name="br_ln39" lineNumber="39" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." coreId="741880124" contextFuncName="MPCwithMADS" opcode="br" m_display="0" m_topoIndex="7" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="39" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataInputObjs>icmp</dataInputObjs>
+        <controlInputObjs>.split</controlInputObjs>
+        <controlInputObjs>.exitStub</controlInputObjs>
+      </node_objs>
+      <fileValidLineNumbers fileName="MPCwithMADS_fxd/MPCwithMADS.cpp">
+        <validLinenumbers>40</validLinenumbers>
+        <validLinenumbers>39</validLinenumbers>
+      </fileValidLineNumbers>
+    </basic_blocks>
+    <basic_blocks id="17" name=".split" type="BlockType">
+      <controlInputObjs>.preheader</controlInputObjs>
+      <controlOutputObjs>br</controlOutputObjs>
+      <controlOutputObjs>branch3</controlOutputObjs>
+      <controlOutputObjs>branch2</controlOutputObjs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="15" name="trunc_ln40" lineNumber="40" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." rtlName="trunc_ln40_fu_54_p1" coreId="741744684" contextFuncName="MPCwithMADS" bitwidth="1" opcode="trunc" m_display="0" m_topoIndex="8" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="40" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataInputObjs>load</dataInputObjs>
+        <dataOutputObjs>br</dataOutputObjs>
+      </node_objs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="16" name="br_ln40" lineNumber="40" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." coreId="741482540" contextFuncName="MPCwithMADS" opcode="br" m_display="0" m_topoIndex="9" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="40" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataInputObjs>trunc</dataInputObjs>
+        <controlInputObjs>branch2</controlInputObjs>
+        <controlInputObjs>branch3</controlInputObjs>
+      </node_objs>
+      <fileValidLineNumbers fileName="MPCwithMADS_fxd/MPCwithMADS.cpp">
+        <validLinenumbers>40</validLinenumbers>
+      </fileValidLineNumbers>
+    </basic_blocks>
+    <basic_blocks id="20" name="branch2" type="BlockType">
+      <controlInputObjs>.split</controlInputObjs>
+      <controlOutputObjs>br</controlOutputObjs>
+      <controlOutputObjs>.split1016</controlOutputObjs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="18" name="optimum_V_0_write_ln40" lineNumber="40" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." coreId="1013281633" contextFuncName="MPCwithMADS" opcode="store" m_display="0" m_topoIndex="10" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="40" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataOutputObjs>optimum_V_0</dataOutputObjs>
+        <constName>empty</constName>
+      </node_objs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="19" name="br_ln40" lineNumber="40" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." coreId="893150579" contextFuncName="MPCwithMADS" opcode="br" m_display="0" m_topoIndex="11" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="40" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <controlInputObjs>.split1016</controlInputObjs>
+      </node_objs>
+      <fileValidLineNumbers fileName="MPCwithMADS_fxd/MPCwithMADS.cpp">
+        <validLinenumbers>40</validLinenumbers>
+      </fileValidLineNumbers>
+    </basic_blocks>
+    <basic_blocks id="23" name="branch3" type="BlockType">
+      <controlInputObjs>.split</controlInputObjs>
+      <controlOutputObjs>br</controlOutputObjs>
+      <controlOutputObjs>.split1016</controlOutputObjs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="21" name="optimum_V_1_write_ln40" lineNumber="40" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." coreId="741487420" contextFuncName="MPCwithMADS" opcode="store" m_display="0" m_topoIndex="12" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="40" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataOutputObjs>optimum_V_1</dataOutputObjs>
+        <constName>empty</constName>
+      </node_objs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="22" name="br_ln40" lineNumber="40" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." coreId="741881148" contextFuncName="MPCwithMADS" opcode="br" m_display="0" m_topoIndex="13" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="40" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <controlInputObjs>.split1016</controlInputObjs>
+      </node_objs>
+      <fileValidLineNumbers fileName="MPCwithMADS_fxd/MPCwithMADS.cpp">
+        <validLinenumbers>40</validLinenumbers>
+      </fileValidLineNumbers>
+    </basic_blocks>
+    <basic_blocks id="26" name=".split1016" type="BlockType">
+      <controlInputObjs>branch2</controlInputObjs>
+      <controlInputObjs>branch3</controlInputObjs>
+      <controlOutputObjs>br</controlOutputObjs>
+      <controlOutputObjs>br</controlOutputObjs>
+      <controlOutputObjs>.preheader</controlOutputObjs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="24" name="i_write_ln39" lineNumber="39" fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" fileDirectory=".." coreId="1013281633" contextFuncName="MPCwithMADS" opcode="store" m_display="0" m_delay="1.58" m_topoIndex="14" m_clusterGroupNumber="-1">
+        <inlineStackInfo fileName="MPCwithMADS_fxd/MPCwithMADS.cpp" linenumber="39" fileDirectory="C:\Users\aless\Documents\Firpo\Tesi\VitisHLS" functionName="MPCwithMADS"/>
+        <dataInputObjs>add</dataInputObjs>
+        <dataInputObjs>alloca</dataInputObjs>
+      </node_objs>
+      <node_objs xsi:type="cdfg:CdfgNode" id="25" name="br_ln0" coreId="741487420" opcode="br" m_display="0" m_topoIndex="15" m_clusterGroupNumber="-1">
+        <controlInputObjs>.preheader</controlInputObjs>
+      </node_objs>
+      <fileValidLineNumbers fileName="MPCwithMADS_fxd/MPCwithMADS.cpp">
+        <validLinenumbers>39</validLinenumbers>
+      </fileValidLineNumbers>
+    </basic_blocks>
+  </regions>
+  <ScheduleInfo time="0"/>
+  <regnodes realName="i_reg_75">
+    <nodeIds>3</nodeIds>
+  </regnodes>
+  <expressionNodes realName="trunc_ln40_fu_54">
+    <nodeIds>15</nodeIds>
+  </expressionNodes>
+  <expressionNodes realName="add_ln39_fu_48">
+    <nodeIds>11</nodeIds>
+  </expressionNodes>
+  <expressionNodes realName="i_fu_30">
+    <nodeIds>3</nodeIds>
+  </expressionNodes>
+  <expressionNodes realName="icmp_ln39_fu_42">
+    <nodeIds>9</nodeIds>
+  </expressionNodes>
+  <ioNodes realName="i_10_load_fu_39">
+    <nodeIds>7</nodeIds>
+  </ioNodes>
+  <ioNodes realName="store_ln40_store_fu_64">
+    <nodeIds>21</nodeIds>
+  </ioNodes>
+  <ioNodes realName="store_ln0_store_fu_34">
+    <nodeIds>4</nodeIds>
+  </ioNodes>
+  <ioNodes realName="store_ln39_store_fu_70">
+    <nodeIds>24</nodeIds>
+  </ioNodes>
+  <ioNodes realName="store_ln40_store_fu_58">
+    <nodeIds>18</nodeIds>
+  </ioNodes>
+  <ioPorts name="optimum_V_0"/>
+  <ioPorts name="optimum_V_1"/>
+  <fsm>
+    <states id="1">
+      <operations id="3" stage="1" latency="1"/>
+      <operations id="4" stage="1" latency="1"/>
+      <operations id="5" stage="1" latency="1"/>
+      <operations id="7" stage="1" latency="1"/>
+      <operations id="8" stage="1" latency="1"/>
+      <operations id="9" stage="1" latency="1"/>
+      <operations id="10" stage="1" latency="1"/>
+      <operations id="11" stage="1" latency="1"/>
+      <operations id="12" stage="1" latency="1"/>
+      <operations id="14" stage="1" latency="1"/>
+      <operations id="15" stage="1" latency="1"/>
+      <operations id="16" stage="1" latency="1"/>
+      <operations id="18" stage="1" latency="1"/>
+      <operations id="19" stage="1" latency="1"/>
+      <operations id="21" stage="1" latency="1"/>
+      <operations id="22" stage="1" latency="1"/>
+      <operations id="24" stage="1" latency="1"/>
+      <operations id="25" stage="1" latency="1"/>
+      <operations id="27" stage="1" latency="1"/>
+    </states>
+  </fsm>
+  <CFGRegionsRoot>
+    <cfgRegions mId="1" mTag="MPCwithMADS_Pipeline_VITIS_LOOP_39_2" mII="-1" mDepth="-1" mMinTripCount="-1" mMaxTripCount="-1" mMinLatency="4" mMaxLatency="4">
+      <subRegions>2</subRegions>
+      <subRegions>3</subRegions>
+      <subRegions>4</subRegions>
+      <mDfPipe/>
+    </cfgRegions>
+    <cfgRegions mId="2" mTag="Entry" mII="-1" mDepth="-1" mMinTripCount="-1" mMaxTripCount="-1">
+      <basicBlocks>6</basicBlocks>
+      <mDfPipe/>
+    </cfgRegions>
+    <cfgRegions mId="3" mTag="VITIS_LOOP_39_2" mII="1" mDepth="1" mMinTripCount="2" mMaxTripCount="2" mMinLatency="2" mMaxLatency="2" mType="1">
+      <basicBlocks>13</basicBlocks>
+      <basicBlocks>17</basicBlocks>
+      <basicBlocks>20</basicBlocks>
+      <basicBlocks>23</basicBlocks>
+      <basicBlocks>26</basicBlocks>
+      <mDfPipe/>
+    </cfgRegions>
+    <cfgRegions mId="4" mTag="Return" mII="-1" mDepth="-1" mMinTripCount="-1" mMaxTripCount="-1">
+      <basicBlocks>28</basicBlocks>
+      <mDfPipe/>
+    </cfgRegions>
+  </CFGRegionsRoot>
+</cdfg:DBCdfg>

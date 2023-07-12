@@ -6,36 +6,44 @@
       <simLog/>
       <mgLog/>
       <packageLog/>
-      <csimLog>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: nonzero return value." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-06-17T12:42:40.725+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim failed with errors." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-06-17T12:12:56.743+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:26:09.864+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:23:16.864+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:18:06.879+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:14:14.676+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:12:05.134+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T15:08:00.931+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T14:43:45.556+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T14:15:24.541+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T13:49:53.513+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:50:01.573+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:41:59.589+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:39:53.652+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim failed with errors." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:33:25.698+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim failed with errors." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:31:00.011+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim failed with errors." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:27:42.698+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim file generation failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:18:25.719+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim file generation failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:16:19.454+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim failed with errors." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:11:59.704+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim failed with errors." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:10:08.641+0200"/>
-        <logs message="ERROR: [SIM 211-100] CSim failed with errors." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T11:01:13.360+0200"/>
-        <logs message="ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s)." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-05-31T10:55:14.782+0200"/>
-      </csimLog>
+      <csimLog/>
     </logs>
   </errorLogs>
   <warningLogs>
     <logs>
-      <synLog/>
+      <synLog>
+        <logs message="WARNING: [RTGEN 206-101] Register 'optimum_V_1' is power-on initialization." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:36:16.638+0200" type="Warning"/>
+        <logs message="WARNING: [RTGEN 206-101] Register 'optimum_V_0' is power-on initialization." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:36:16.557+0200" type="Warning"/>
+        <logs message="WARNING: [RTGEN 206-101] Register 'firstCall' is power-on initialization." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:36:16.485+0200" type="Warning"/>
+        <logs message="WARNING: [RTGEN 206-101] Register 'success' is power-on initialization." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:36:08.984+0200" type="Warning"/>
+        <logs message="WARNING: [RTGEN 206-101] Register 'R2_V' is power-on initialization." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:36:03.391+0200" type="Warning"/>
+        <logs message="WARNING: [RTGEN 206-101] Register 'R1_V' is power-on initialization." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:36:03.320+0200" type="Warning"/>
+        <logs message="WARNING: [SCHED 204-67] Unable to satisfy pipeline directive for loop 'VITIS_LOOP_17_1': contains subfunction 'costFunction' which is not pipelined." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:54.944+0200" type="Warning"/>
+        <logs message="WARNING: [SCHED 204-65] Unable to satisfy pipeline directive for function 'costFunction': contains subloop(s) that are not unrolled." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:22.920+0200" type="Warning"/>
+        <logs message="WARNING: [SYN 201-103] Legalizing function name 'round_fixed&lt;54, 15>' to 'round_fixed_54_15_s'." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:10.324+0200" type="Warning"/>
+        <logs message="WARNING: [SYN 201-103] Legalizing function name 'generic_atan&lt;32, 8>' to 'generic_atan_32_8_s'." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:10.221+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_26_2' (MPCwithMADS_fxd/MADS.cpp:26:28) in function 'MADS' more than one sub loop.&#xD;&#xA;Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-960.html" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:08.712+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 200-936] Cannot unroll loop 'VITIS_LOOP_150_5' (MPCwithMADS_fxd/costFunction.cpp:44) in function 'costFunction': cannot completely unroll a loop with a variable trip count.&#xD;&#xA;Resolution: For help on HLS 200-936 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-936.html" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:03.943+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 200-936] Cannot unroll loop 'VITIS_LOOP_106_4' (MPCwithMADS_fxd/costFunction.cpp:44) in function 'costFunction': cannot completely unroll a loop with a variable trip count.&#xD;&#xA;Resolution: For help on HLS 200-936 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-936.html" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:03.775+0200" type="Warning"/>
+        <logs message="WARNING: [XFORM 203-505] Ignored pipeline directive for loop 'VITIS_LOOP_87_1' (C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_cordic_apfixed.h:87) because its parent loop or function is pipelined." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:03.458+0200" type="Warning"/>
+        <logs message="WARNING: [SYNCHK 200-23] C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h:950: variable-indexed range selection may cause suboptimal QoR." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:02.549+0200" type="Warning"/>
+        <logs message="WARNING: [SYNCHK 200-120] C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_fixed_base.h:1171: multiplication is assumed not to overflow by default, otherwise, please add option '-fwrapv'." projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:02.499+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 214-281] Estimating pipelined loop 'VITIS_LOOP_17_1' (MPCwithMADS_fxd/progressiveBarrierPolling.cpp:17:19) in function 'MADS' with estimated II increased from II=1 to II=+infinity because of sub function call 'call' (MPCwithMADS_fxd/progressiveBarrierPolling.cpp:17:19)" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:00.122+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 214-281] Estimating pipelined function 'costFunction' with estimated II increased from II=1 to II=+infinity because of sub function call 'call' (MPCwithMADS_fxd/costFunction.cpp:6:0)" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:00.059+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 214-281] Estimating pipelined function 'varL' with estimated II increased from II=1 to II=+infinity because of sub function call 'call' (MPCwithMADS_fxd/varL.cpp:7:0)" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:34:00.000+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:33:03.919+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:32:52.778+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:32:42.565+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:32:33.041+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:32:21.821+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:31:26.010+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:30:36.017+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:30:26.009+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:30:16.219+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:30:06.359+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 207-5301] unused parameter 'print': C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:29:57.070+0200" type="Warning"/>
+        <logs message="WARNING: [HLS 200-40] Cannot find test bench file 'oldTest.cpp'" projectName="MPCwithMADS_fxd" solutionName="solution1" date="2023-07-12T12:29:01.296+0200" type="Warning"/>
+      </synLog>
       <simLog/>
       <mgLog/>
       <packageLog/>

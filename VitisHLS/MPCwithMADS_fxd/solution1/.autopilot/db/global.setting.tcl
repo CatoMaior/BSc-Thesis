@@ -8,7 +8,7 @@ set PipelineFlag 0
 set DataflowTaskPipelineFlag 1
 set TrivialPipelineFlag 0
 set noPortSwitchingFlag 0
-set FloatingPointFlag 0
+set FloatingPointFlag 1
 set FftOrFirFlag 0
 set NbRWValue 0
 set intNbAccess 0
@@ -42,18 +42,18 @@ set SCTraceFileName mytrace
 set SCTraceFileFormat vcd
 set SCTraceOption all
 set TargetInfo xc7z020:-clg484:-1
-set SourceFiles {sc {} c {../shiftOpt.cpp ../pseudoRand.cpp ../progressiveBarrierPolling.cpp ../generatePollMatrix.cpp ../generatePollDirections.cpp ../costFunction.cpp ../MPCwithMADS.cpp ../MADS.cpp}}
-set SourceFlags {sc {} c {{} {} {} {} {} {} {} {}}}
-set DirectiveFile C:/Users/aless/Documents/NonlinearMPCwithMADS/boost/MPCwithMADS_fxd/solution1/solution1.directive
-set TBFiles {verilog ../testMain.cpp bc ../testMain.cpp vhdl ../testMain.cpp sc ../testMain.cpp cas ../testMain.cpp c {}}
+set SourceFiles {sc {} c {../varL.cpp ../shiftOpt.cpp ../pseudoRand.cpp ../progressiveBarrierPolling.cpp ../generatePollMatrix.cpp ../generatePollDirections.cpp ../costFunction.cpp ../MPCwithMADS.cpp ../MADS.cpp ../G1.cpp ../G0.cpp}}
+set SourceFlags {sc {} c {{} {} {} {} {} {} {} {} {} {} {}}}
+set DirectiveFile C:/Users/aless/Documents/Firpo/Tesi/VitisHLS/MPCwithMADS_fxd/solution1/solution1.directive
+set TBFiles {verilog {../tests.h ../testMain.cpp ../newTest.cpp} bc {../tests.h ../testMain.cpp ../newTest.cpp} sc {../tests.h ../testMain.cpp ../newTest.cpp} vhdl {../tests.h ../testMain.cpp ../newTest.cpp} c {} cas {../tests.h ../testMain.cpp ../newTest.cpp}}
 set SpecLanguage C
 set TVInFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
 set TVOutFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
-set TBTops {verilog {} bc {} vhdl {} sc {} cas {} c {}}
-set TBInstNames {verilog {} bc {} vhdl {} sc {} cas {} c {}}
+set TBTops {verilog {} bc {} sc {} vhdl {} c {} cas {}}
+set TBInstNames {verilog {} bc {} sc {} vhdl {} c {} cas {}}
 set XDCFiles {}
 set ExtraGlobalOptions {"area_timing" 1 "clock_gate" 1 "impl_flow" map "power_gate" 0}
-set TBTVFileNotFound {}
+set TBTVFileNotFound ../../oldTest.cpp
 set AppFile ../hls.app
 set ApsFile solution1.aps
 set AvePath ../..
@@ -61,5 +61,5 @@ set DefaultPlatform DefaultPlatform
 set multiClockList {}
 set SCPortClockMap {}
 set intNbAccess 0
-set PlatformFiles {{DefaultPlatform {xilinx/zynq/zynq xilinx/zynq/zynq_fpv6}}}
+set PlatformFiles {{DefaultPlatform {xilinx/zynq/zynq}}}
 set HPFPO 0

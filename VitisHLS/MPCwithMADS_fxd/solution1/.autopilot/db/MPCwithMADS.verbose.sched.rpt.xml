@@ -1,9 +1,9 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'MPCwithMADS'" level="0">
-<item name = "Date">Wed Oct 19 10:42:23 2022
+<item name = "Date">Wed Jul 12 12:35:09 2023
 </item>
-<item name = "Version">2020.2 (Build 3064766 on Wed Nov 18 09:12:45 MST 2020)</item>
+<item name = "Version">2021.1 (Build 3247384 on Thu Jun 10 19:36:33 MDT 2021)</item>
 <item name = "Project">MPCwithMADS_fxd</item>
 <item name = "Solution">solution1 (Vivado IP Flow Target)</item>
 <item name = "Product family">zynq</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">10.00 ns, 7.300 ns, 2.70 ns</column>
+<column name="ap_clk">10.00 ns, 7.391 ns, 2.70 ns</column>
 </table>
 </item>
 </section>
@@ -24,7 +24,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">1488, 1498, 14.880 us, 14.980 us, 1489, 1499, none</column>
+<column name="">11043, 2077172, 0.110 ms, 20.772 ms, 11044, 2077173, no</column>
 </table>
 </item>
 <item name = "Detail">
@@ -35,12 +35,6 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- VITIS_LOOP_21_1">2, 2, 1, 1, 1, 2, yes</column>
-<column name="- VITIS_LOOP_26_2">2, 2, 1, 1, 1, 2, yes</column>
-<column name="- VITIS_LOOP_37_4">2, 2, 1, 1, 1, 2, yes</column>
-<column name="- VITIS_LOOP_25_2">1407, 1414, 201 ~ 202, -, -, 7, no</column>
-<column name=" + VITIS_LOOP_28_3">1, 2, 1, 1, 1, 1 ~ 2, yes</column>
-<column name=" + VITIS_LOOP_17_1">77, 77, 75, 1, 1, 4, yes</column>
 </table>
 </item>
 </section>

@@ -3,9 +3,9 @@
 ================================================================
 == Vitis HLS Report for 'round_fixed_54_15_s'
 ================================================================
-* Date:           Wed Oct 19 10:42:18 2022
+* Date:           Wed Jul 12 12:34:50 2023
 
-* Version:        2020.2 (Build 3064766 on Wed Nov 18 09:12:45 MST 2020)
+* Version:        2021.1 (Build 3247384 on Thu Jun 10 19:36:33 MDT 2021)
 * Project:        MPCwithMADS_fxd
 * Solution:       solution1 (Vivado IP Flow Target)
 * Product family: zynq
@@ -84,19 +84,19 @@ ST_1 : Operation 3 [1/1] (0.00ns)   --->   "%x_read = read i51 @_ssdm_op_Read.ap
 ST_1 : Operation 4 [1/1] (0.00ns) (grouped into LUT with out node ret_V)   --->   "%x_cast = sext i51 %x_read"   --->   Operation 4 'sext' 'x_cast' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 5 [1/1] (3.18ns)   --->   "%p_Val2_s = sub i51 0, i51 %x_read"   --->   Operation 5 'sub' 'p_Val2_s' <Predicate = true> <Delay = 3.18> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 3.26> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
 ST_1 : Operation 6 [1/1] (0.00ns) (grouped into LUT with out node ret_V)   --->   "%sext_ln104 = sext i51 %p_Val2_s"   --->   Operation 6 'sext' 'sext_ln104' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 7 [1/1] (0.00ns) (grouped into LUT with out node ret_V)   --->   "%p_Result_s = bitset i54 @_ssdm_op_BitSet.i54.i54.i32.i1, i54 %sext_ln104, i32 53, i1 0"   --->   Operation 7 'bitset' 'p_Result_s' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%p_Result_1 = bitselect i1 @_ssdm_op_BitSelect.i1.i51.i32, i51 %x_read, i32 50"   --->   Operation 8 'bitselect' 'p_Result_1' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 9 [1/1] (0.00ns) (grouped into LUT with out node ret_V)   --->   "%x_pos = select i1 %p_Result_1, i54 %p_Result_s, i54 %x_cast" [C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h:180]   --->   Operation 9 'select' 'x_pos' <Predicate = true> <Delay = 0.00> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.94> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
-ST_1 : Operation 10 [1/1] (0.00ns) (grouped into LUT with out node ret_V)   --->   "%zext_ln703 = zext i54 %x_pos"   --->   Operation 10 'zext' 'zext_ln703' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 11 [1/1] (3.26ns) (out node of the LUT)   --->   "%ret_V = add i55 %zext_ln703, i55 274877906944"   --->   Operation 11 'add' 'ret_V' <Predicate = true> <Delay = 3.26> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 3.26> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
-ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%p_Result_3 = partset i55 @llvm.part.set.i55.i39, i55 %ret_V, i39 0, i32 0, i32 38"   --->   Operation 12 'partset' 'p_Result_3' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%trunc_ln703 = trunc i55 %p_Result_3"   --->   Operation 13 'trunc' 'trunc_ln703' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns) (grouped into LUT with out node ret_V)   --->   "%p_Result_3 = bitset i54 @_ssdm_op_BitSet.i54.i54.i32.i1, i54 %sext_ln104, i32 53, i1 0"   --->   Operation 7 'bitset' 'p_Result_3' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%p_Result_s = bitselect i1 @_ssdm_op_BitSelect.i1.i51.i32, i51 %x_read, i32 50"   --->   Operation 8 'bitselect' 'p_Result_s' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns) (grouped into LUT with out node ret_V)   --->   "%x_pos = select i1 %p_Result_s, i54 %p_Result_3, i54 %x_cast" [C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h:180]   --->   Operation 9 'select' 'x_pos' <Predicate = true> <Delay = 0.00> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.94> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_1 : Operation 10 [1/1] (0.00ns) (grouped into LUT with out node ret_V)   --->   "%zext_ln712 = zext i54 %x_pos"   --->   Operation 10 'zext' 'zext_ln712' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (3.26ns) (out node of the LUT)   --->   "%ret_V = add i55 %zext_ln712, i55 274877906944"   --->   Operation 11 'add' 'ret_V' <Predicate = true> <Delay = 3.26> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 3.26> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%p_Result_4 = partset i55 @llvm.part.set.i55.i39, i55 %ret_V, i39 0, i32 0, i32 38"   --->   Operation 12 'partset' 'p_Result_4' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%trunc_ln712 = trunc i55 %p_Result_4"   --->   Operation 13 'trunc' 'trunc_ln712' <Predicate = true> <Delay = 0.00>
 
 State 2 <SV = 1> <Delay = 4.21>
-ST_2 : Operation 14 [1/1] (0.00ns)   --->   "%specpipeline_ln201 = specpipeline void @_ssdm_op_SpecPipeline, i32 4294967295, i32 0, i32 0, i32 0, void @empty_12" [C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h:201]   --->   Operation 14 'specpipeline' 'specpipeline_ln201' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 15 [1/1] (3.26ns)   --->   "%sub_ln703 = sub i54 0, i54 %trunc_ln703"   --->   Operation 15 'sub' 'sub_ln703' <Predicate = (p_Result_1)> <Delay = 3.26> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 3.26> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
-ST_2 : Operation 16 [1/1] (0.94ns)   --->   "%select_ln214 = select i1 %p_Result_1, i54 %sub_ln703, i54 %trunc_ln703" [C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h:214]   --->   Operation 16 'select' 'select_ln214' <Predicate = true> <Delay = 0.94> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.94> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
-ST_2 : Operation 17 [1/1] (0.00ns)   --->   "%ret_ln218 = ret i54 %select_ln214" [C:/Xilinx/Vitis_HLS/2020.2/common/technology/autopilot/hls_round_copysign_apfixed.h:218]   --->   Operation 17 'ret' 'ret_ln218' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 14 [1/1] (0.00ns)   --->   "%specpipeline_ln201 = specpipeline void @_ssdm_op_SpecPipeline, i32 4294967295, i32 0, i32 0, i32 0, void @empty_0" [C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h:201]   --->   Operation 14 'specpipeline' 'specpipeline_ln201' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 15 [1/1] (3.26ns)   --->   "%sub_ln712 = sub i54 0, i54 %trunc_ln712"   --->   Operation 15 'sub' 'sub_ln712' <Predicate = (p_Result_s)> <Delay = 3.26> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 3.26> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 16 [1/1] (0.94ns)   --->   "%select_ln214 = select i1 %p_Result_s, i54 %sub_ln712, i54 %trunc_ln712" [C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h:214]   --->   Operation 16 'select' 'select_ln214' <Predicate = true> <Delay = 0.94> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.94> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_2 : Operation 17 [1/1] (0.00ns)   --->   "%ret_ln218 = ret i54 %select_ln214" [C:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot/hls_round_copysign_apfixed.h:218]   --->   Operation 17 'ret' 'ret_ln218' <Predicate = true> <Delay = 0.00>
 
 
 ============================================================
@@ -121,15 +121,15 @@ x_read             (read        ) [ 000]
 x_cast             (sext        ) [ 000]
 p_Val2_s           (sub         ) [ 000]
 sext_ln104         (sext        ) [ 000]
-p_Result_s         (bitset      ) [ 000]
-p_Result_1         (bitselect   ) [ 011]
+p_Result_3         (bitset      ) [ 000]
+p_Result_s         (bitselect   ) [ 011]
 x_pos              (select      ) [ 000]
-zext_ln703         (zext        ) [ 000]
+zext_ln712         (zext        ) [ 000]
 ret_V              (add         ) [ 000]
-p_Result_3         (partset     ) [ 000]
-trunc_ln703        (trunc       ) [ 011]
+p_Result_4         (partset     ) [ 000]
+trunc_ln712        (trunc       ) [ 011]
 specpipeline_ln201 (specpipeline) [ 000]
-sub_ln703          (sub         ) [ 000]
+sub_ln712          (sub         ) [ 000]
 select_ln214       (select      ) [ 000]
 ret_ln218          (ret         ) [ 000]
 </LifeTime>
@@ -277,7 +277,7 @@ ret_ln218          (ret         ) [ 000]
 <pin id="31" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_12"/></StgValue>
+<StgValue><ssdm name="empty_0"/></StgValue>
 </bind>
 </comp>
 
@@ -336,7 +336,7 @@ ret_ln218          (ret         ) [ 000]
 </bind>
 </comp>
 
-<comp id="54" class="1004" name="p_Result_s_fu_54">
+<comp id="54" class="1004" name="p_Result_3_fu_54">
 <pin_list>
 <pin id="55" dir="0" index="0" bw="54" slack="0"/>
 <pin id="56" dir="0" index="1" bw="51" slack="0"/>
@@ -346,11 +346,11 @@ ret_ln218          (ret         ) [ 000]
 </pin_list>
 <bind>
 <opcode="bitset(1001) " fcode="bitset"/>
-<opset="p_Result_s/1 "/>
+<opset="p_Result_3/1 "/>
 </bind>
 </comp>
 
-<comp id="64" class="1004" name="p_Result_1_fu_64">
+<comp id="64" class="1004" name="p_Result_s_fu_64">
 <pin_list>
 <pin id="65" dir="0" index="0" bw="1" slack="0"/>
 <pin id="66" dir="0" index="1" bw="51" slack="0"/>
@@ -359,7 +359,7 @@ ret_ln218          (ret         ) [ 000]
 </pin_list>
 <bind>
 <opcode="bitselect(1000) " fcode="bitselect"/>
-<opset="p_Result_1/1 "/>
+<opset="p_Result_s/1 "/>
 </bind>
 </comp>
 
@@ -376,14 +376,14 @@ ret_ln218          (ret         ) [ 000]
 </bind>
 </comp>
 
-<comp id="80" class="1004" name="zext_ln703_fu_80">
+<comp id="80" class="1004" name="zext_ln712_fu_80">
 <pin_list>
 <pin id="81" dir="0" index="0" bw="54" slack="0"/>
 <pin id="82" dir="1" index="1" bw="55" slack="0"/>
 </pin_list>
 <bind>
 <opcode="zext(34) " fcode="zext"/>
-<opset="zext_ln703/1 "/>
+<opset="zext_ln712/1 "/>
 </bind>
 </comp>
 
@@ -399,7 +399,7 @@ ret_ln218          (ret         ) [ 000]
 </bind>
 </comp>
 
-<comp id="90" class="1004" name="p_Result_3_fu_90">
+<comp id="90" class="1004" name="p_Result_4_fu_90">
 <pin_list>
 <pin id="91" dir="0" index="0" bw="55" slack="0"/>
 <pin id="92" dir="0" index="1" bw="55" slack="0"/>
@@ -410,22 +410,22 @@ ret_ln218          (ret         ) [ 000]
 </pin_list>
 <bind>
 <opcode="partset(1003) " fcode="partset"/>
-<opset="p_Result_3/1 "/>
+<opset="p_Result_4/1 "/>
 </bind>
 </comp>
 
-<comp id="102" class="1004" name="trunc_ln703_fu_102">
+<comp id="102" class="1004" name="trunc_ln712_fu_102">
 <pin_list>
 <pin id="103" dir="0" index="0" bw="55" slack="0"/>
 <pin id="104" dir="1" index="1" bw="54" slack="1"/>
 </pin_list>
 <bind>
 <opcode="trunc(33) " fcode="trunc"/>
-<opset="trunc_ln703/1 "/>
+<opset="trunc_ln712/1 "/>
 </bind>
 </comp>
 
-<comp id="106" class="1004" name="sub_ln703_fu_106">
+<comp id="106" class="1004" name="sub_ln712_fu_106">
 <pin_list>
 <pin id="107" dir="0" index="0" bw="1" slack="0"/>
 <pin id="108" dir="0" index="1" bw="54" slack="1"/>
@@ -433,7 +433,7 @@ ret_ln218          (ret         ) [ 000]
 </pin_list>
 <bind>
 <opcode="sub(10) " fcode="sub"/>
-<opset="sub_ln703/2 "/>
+<opset="sub_ln712/2 "/>
 </bind>
 </comp>
 
@@ -450,23 +450,23 @@ ret_ln218          (ret         ) [ 000]
 </bind>
 </comp>
 
-<comp id="117" class="1005" name="p_Result_1_reg_117">
+<comp id="117" class="1005" name="p_Result_s_reg_117">
 <pin_list>
 <pin id="118" dir="0" index="0" bw="1" slack="1"/>
 <pin id="119" dir="1" index="1" bw="1" slack="1"/>
 </pin_list>
 <bind>
-<opset="p_Result_1 "/>
+<opset="p_Result_s "/>
 </bind>
 </comp>
 
-<comp id="122" class="1005" name="trunc_ln703_reg_122">
+<comp id="122" class="1005" name="trunc_ln712_reg_122">
 <pin_list>
 <pin id="123" dir="0" index="0" bw="54" slack="1"/>
 <pin id="124" dir="1" index="1" bw="54" slack="1"/>
 </pin_list>
 <bind>
-<opset="trunc_ln703 "/>
+<opset="trunc_ln712 "/>
 </bind>
 </comp>
 
@@ -549,12 +549,12 @@ ret_ln218          (ret         ) [ 000]
   - Chain level:
 	State 1
 		sext_ln104 : 1
-		p_Result_s : 2
+		p_Result_3 : 2
 		x_pos : 3
-		zext_ln703 : 4
+		zext_ln712 : 4
 		ret_V : 5
-		p_Result_3 : 6
-		trunc_ln703 : 7
+		p_Result_4 : 6
+		trunc_ln712 : 7
 	State 2
 		select_ln214 : 1
 		ret_ln218 : 2
@@ -569,7 +569,7 @@ ret_ln218          (ret         ) [ 000]
 | Operation|   Functional Unit   |    FF   |   LUT   |
 |----------|---------------------|---------|---------|
 |    sub   |    p_Val2_s_fu_44   |    0    |    58   |
-|          |   sub_ln703_fu_106  |    0    |    61   |
+|          |   sub_ln712_fu_106  |    0    |    61   |
 |----------|---------------------|---------|---------|
 |  select  |     x_pos_fu_72     |    0    |    54   |
 |          | select_ln214_fu_111 |    0    |    54   |
@@ -581,15 +581,15 @@ ret_ln218          (ret         ) [ 000]
 |   sext   |     x_cast_fu_40    |    0    |    0    |
 |          |   sext_ln104_fu_50  |    0    |    0    |
 |----------|---------------------|---------|---------|
-|  bitset  |   p_Result_s_fu_54  |    0    |    0    |
+|  bitset  |   p_Result_3_fu_54  |    0    |    0    |
 |----------|---------------------|---------|---------|
-| bitselect|   p_Result_1_fu_64  |    0    |    0    |
+| bitselect|   p_Result_s_fu_64  |    0    |    0    |
 |----------|---------------------|---------|---------|
-|   zext   |   zext_ln703_fu_80  |    0    |    0    |
+|   zext   |   zext_ln712_fu_80  |    0    |    0    |
 |----------|---------------------|---------|---------|
-|  partset |   p_Result_3_fu_90  |    0    |    0    |
+|  partset |   p_Result_4_fu_90  |    0    |    0    |
 |----------|---------------------|---------|---------|
-|   trunc  |  trunc_ln703_fu_102 |    0    |    0    |
+|   trunc  |  trunc_ln712_fu_102 |    0    |    0    |
 |----------|---------------------|---------|---------|
 |   Total  |                     |    0    |   288   |
 |----------|---------------------|---------|---------|
@@ -601,8 +601,8 @@ N/A
 +-------------------+--------+
 |                   |   FF   |
 +-------------------+--------+
-| p_Result_1_reg_117|    1   |
-|trunc_ln703_reg_122|   54   |
+| p_Result_s_reg_117|    1   |
+|trunc_ln712_reg_122|   54   |
 +-------------------+--------+
 |       Total       |   55   |
 +-------------------+--------+

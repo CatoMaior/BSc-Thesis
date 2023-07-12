@@ -1,9 +1,9 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'round_fixed_54_15_s'" level="0">
-<item name = "Date">Wed Oct 19 10:42:30 2022
+<item name = "Date">Wed Jul 12 12:36:00 2023
 </item>
-<item name = "Version">2020.2 (Build 3064766 on Wed Nov 18 09:12:45 MST 2020)</item>
+<item name = "Version">2021.1 (Build 3247384 on Thu Jun 10 19:36:33 MDT 2021)</item>
 <item name = "Project">MPCwithMADS_fxd</item>
 <item name = "Solution">solution1 (Vivado IP Flow Target)</item>
 <item name = "Product family">zynq</item>
@@ -79,7 +79,7 @@
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
 <column name="ret_V_fu_84_p2">+, 0, 0, 62, 55, 39</column>
 <column name="p_Val2_s_fu_44_p2">-, 0, 0, 58, 1, 51</column>
-<column name="sub_ln703_fu_106_p2">-, 0, 0, 61, 1, 54</column>
+<column name="sub_ln712_fu_106_p2">-, 0, 0, 61, 1, 54</column>
 <column name="ap_return">select, 0, 0, 54, 1, 54</column>
 <column name="x_pos_fu_72_p3">select, 0, 0, 54, 1, 54</column>
 </table>
@@ -90,8 +90,8 @@
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
-<column name="p_Result_1_reg_117">1, 0, 1, 0</column>
-<column name="trunc_ln703_reg_122">54, 0, 54, 0</column>
+<column name="p_Result_s_reg_117">1, 0, 1, 0</column>
+<column name="trunc_ln712_reg_122">54, 0, 54, 0</column>
 </table>
 </item>
 </section>
