@@ -35,20 +35,20 @@ t = tiledlayout(4, 1, "TileSpacing", "tight");
 for i=1:4
     nexttile;
     if i == 1
-        yline(2.53, '--', 'LineWidth', 1.5, 'Color', 'black', 'Alpha', 0.3);
+        yline(2.53, '--', 'LineWidth', 1, 'Color', 'black', 'Alpha', 0.3);
         hold;
     end
     if i == 2
-        stairs([0, 7e-3, 15e-3], [5, 7, 7], '--', 'LineWidth', 1.5, 'Color', 'black');
+        stairs([0, 7e-3, 15e-3], [5, 7, 7], '--', 'LineWidth', 1, 'Color', 'black');
         hold;
     end
     if i == 3
-        yline(0.2, '--', 'LineWidth', 1.5, 'Color', 'black', 'Alpha', 0.3);
+        yline(0.2, '--', 'LineWidth', 1, 'Color', 'black', 'Alpha', 0.3);
         hold;
-        yline(0.8, '--', 'LineWidth', 1.5, 'Color', 'black', 'Alpha', 0.3);
+        yline(0.8, '--', 'LineWidth', 1, 'Color', 'black', 'Alpha', 0.3);
     end
     plot(out.tout, out.ScopeData1.signals(plots(i)).values, ...
-        'LineWidth', 2, ...
+        'LineWidth', 1, ...
         'Color', 'blue' ...
     );    
     xticklabels([]);
@@ -65,5 +65,5 @@ yticklabels([10 20 30]);
 
 xlabel("t [ms]", "Interpreter", "latex");
 
-fontsize(t,scale=3);
+% fontsize(t,scale=3);
 

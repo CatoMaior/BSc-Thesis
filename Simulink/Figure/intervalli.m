@@ -20,21 +20,24 @@ for i = 1:n_off
 end
 
 offset = 1;
+a = 0.03;
 
 i = 0;
 for j = 1:n_on
-    i = [i, offset + j^2];
+    i = [i, offset + a*j^2];
 end
 for j = 1:n_off
-    i = [i, offset + 0.5*(j - n_s)^2];
+    i = [i, offset + a/2*(j - n_s)^2];
 end
+
+i(1) = 0.9;
 
 fs = 14;
 
 f = figure;
 plot(t, i, '-o', "MarkerFaceColor", "blue", "LineWidth", 1);
 xlim([-0.065, 1.065]);
-ylim([-35, 45]);
+ylim([-1, 3]);
 xticks(t);
 yticks([i(1), i(n_s + 1), i(n_on + 1)]);
 xlabels = strings(size(t));
@@ -66,7 +69,7 @@ yline(i(1), "Color", [0.15, 0.15, 0.15], "Alpha", 0.20);
 yline(i(n_on + 1), "Color", [0.15, 0.15, 0.15], "Alpha", 0.20);
 yline(i(end), "Color", [0.15, 0.15, 0.15], "Alpha", 0.20);
 
-txt_offs = 3;
+txt_offs = 0.13;
 yl = ylim;
 
 I_kj = annotation('doublearrow');
