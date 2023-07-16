@@ -1,0 +1,75 @@
+\documentclass[a4paper, 10pt, oneside]{article}
+
+\usepackage[square, numbers, comma, sort&compress]{natbib}  % Use the "Natbib" style for the references in the Bibliography
+\usepackage{verbatim}
+\usepackage{lineno}
+\usepackage{mathtools}
+\usepackage{empheq}
+\usepackage[italian]{babel}
+% \usepackage[utf8x]{inputenc}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{cases}
+\usepackage{changepage}
+\usepackage{hyperref}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{xspace}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{epstopdf}
+\usepackage{setspace}
+\singlespacing % interlinea singola
+\linespread{0.97}
+\usepackage{color}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[margin=1cm]{caption}
+\setlength{\parindent}{0pt}
+
+\newcommand{\matlab}{\textsc{Matlab}\xspace}
+\newcommand{\simulink}{\textsc{Simulink}\xspace}
+
+\newcommand{\smalloff}{\textit{\textrm{off}}}
+\newcommand{\smallon}{\textit{\textrm{on}}}
+
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+
+\begin{document}
+
+\begin{subequations}
+	\begin{align}	
+		v &= \frac{v_{IN}}{1-d} \\[4pt]
+		\Delta v_C &= \frac{d T v_{IN}}{2RC} \\[4pt]
+		\Delta i_L &= \frac{d T (v_{IN} - v_C)}{2L} \\[4pt]
+		L(i) &= L_{nom} + \frac{L_{nom} + L_{sat}}{2} \left\{ 1 - \frac{2}{\pi} \tan^{-1}[\sigma (|i| - I)] \right\}
+	\end{align}
+\end{subequations}
+
+\begin{equation}
+	\frac{dx}{dt} = F(x, u, p, t)
+\end{equation}
+
+\begin{equation}
+	i_L = G(x, u, p, t)
+\end{equation}
+
+\begin{equation}
+	x^{(m + 1)} = x^{(m)} + h^{(m)} f^{(m)} \left(x^{(m)}\right)
+\end{equation}
+
+\begin{subequations}
+	\begin{align}
+		\min_{z} \phantom{a}     & \zeta(z)          \\
+		& \lambda(z) \leq 0
+	\end{align}
+\end{subequations}
+
+\begin{equation}
+	\nu(z) = \sum_{j = 1}^{n_v} \max\left\{ \nu_j\lambda^{(j)}(z), 0 \right\}
+\end{equation}
+
+\end{document}
+

@@ -13,8 +13,12 @@
 			"name": "Latex"
 		},
 		{
-			"path": "pwp_formulas",
-			"name": "Slide figures"
+			"path": "Formule_presentazione",
+			"name": "Formule presentazione"
+		},
+		{
+			"path": "Figure_presentazione",
+            "name": "Figure presentazione"
 		},
 		{
 			"path": ".gitignore",

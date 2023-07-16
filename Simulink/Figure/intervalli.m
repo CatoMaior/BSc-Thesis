@@ -1,4 +1,3 @@
-close all;
 clear;
 
 set(groot, 'defaultAxesTickLabelInterpreter','latex');
@@ -42,19 +41,20 @@ xticks(t);
 yticks([i(1), i(n_s + 1), i(n_on + 1)]);
 xlabels = strings(size(t));
 xlabels([1, n_on + 1, n_s + 1]) = [
-    "$$(k + j)T$$"
-    "$$(k + j + u_{k+j|k})T$$"
-    "$$(k + j + 1)T$$"
+    "$$kT$$"
+    "$$(k + u_{k|k})T$$"
+    "$$(k + 1)T$$"
 ];
 xticklabels(xlabels);
 xtickangle(30);
 ylabels = [
-    "$$i_{j|k}^{(0)}$$"
-    "$$i^{(n_s)}_{j|k}$$"
-    "$$i_{j|k}^{(n^{on})}$$"
+    "$$i^{(0)}$$"
+    "$$i^{(n_s)}$$"
+    "$$i^{(n_{on})}$$"
 ];
 yticklabels(ylabels);
 ytickangle(0);
+xtickangle(0);
 box("off");
 grid("on");
 ax = gca;
@@ -81,29 +81,29 @@ label_Ikj.Parent = ax;
 label_Ikj.Position = [0.5, 2*yl(1)/3 + txt_offs, 0, 0];
 label_Ikj.HorizontalAlignment = "center";
 label_Ikj.VerticalAlignment = "middle";
-label_Ikj.String = "$$I_{j|k}$$";
+label_Ikj.String = "$$I$$";
 
 I_onkj = annotation('doublearrow');
 I_onkj.Parent = ax;
-I_onkj.Position = [0, yl(1)/3, t(n_on), 0];
+I_onkj.Position = [0, yl(1)/3, t(n_on + 1), 0];
 label_Ionkj = annotation('textbox', 'FontSize', fs);
 label_Ionkj.Interpreter = "latex";
 label_Ionkj.Parent = ax;
-label_Ionkj.Position = [t(n_on)/2, yl(1)/3 + txt_offs, 0, 0];
+label_Ionkj.Position = [t(n_on + 1)/2, yl(1)/3 + txt_offs, 0, 0];
 label_Ionkj.HorizontalAlignment = "center";
 label_Ionkj.VerticalAlignment = "middle";
-label_Ionkj.String = "$$I_{j|k}^{on}$$";
+label_Ionkj.String = "$$I_{on}$$";
 
 I_offkj = annotation('doublearrow');
 I_offkj.Parent = ax;
-I_offkj.Position = [t(n_on), yl(1)/3, t(end) - t(n_on), 0];
+I_offkj.Position = [t(n_on + 1), yl(1)/3, t(end) - t(n_on + 1), 0];
 label_Ioffkj = annotation('textbox', 'FontSize', fs);
 label_Ioffkj.Interpreter = "latex";
 label_Ioffkj.Parent = ax;
-label_Ioffkj.Position = [t(n_on) + (t(end) - t(n_on))/2, yl(1)/3 + txt_offs, 0, 0];
+label_Ioffkj.Position = [t(n_on + 1) + (t(end) - t(n_on + 1))/2, yl(1)/3 + txt_offs, 0, 0];
 label_Ioffkj.HorizontalAlignment = "center";
 label_Ioffkj.VerticalAlignment = "middle";
-label_Ioffkj.String = "$$I_{j|k}^{off}$$";
+label_Ioffkj.String = "$$I_{off}$$";
 
 h_onkj = annotation('doublearrow');
 h_onkj.Parent = ax;
@@ -114,7 +114,7 @@ label_honkj.Parent = ax;
 label_honkj.Position = [t(n_on) + h_on/2, txt_offs, 0, 0];
 label_honkj.HorizontalAlignment = "center";
 label_honkj.VerticalAlignment = "middle";
-label_honkj.String = "$$h_{j|k}^{on}$$";
+label_honkj.String = "$$h_{on}$$";
 
 h_offkj = annotation('doublearrow');
 h_offkj.Parent = ax;
@@ -125,6 +125,8 @@ label_hoffkj.Parent = ax;
 label_hoffkj.Position = [t(n_on + 1) + h_off/2, txt_offs, 0, 0];
 label_hoffkj.HorizontalAlignment = "center";
 label_hoffkj.VerticalAlignment = "middle";
-label_hoffkj.String = "$$h_{j|k}^{off}$$";
+label_hoffkj.String = "$$h_{off}$$";
+
+ax.FontSize = fs;
 
 %exportgraphics(f, "untitled.pdf")
