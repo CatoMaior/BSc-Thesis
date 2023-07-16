@@ -13,6 +13,10 @@
 			"name": "Latex"
 		},
 		{
+			"path": "pwp_formulas",
+			"name": "Slide figures"
+		},
+		{
 			"path": ".gitignore",
 			"name": "gitignore"
 		}
