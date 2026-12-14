@@ -1,17 +1,46 @@
-Codice_originale
+# MATLAB / Simulink
 *.asv
 *.slxc
 *.autosave
-Originali
-Test
-slprj
-*_R2023a.slx
+*.slx.r*
+slprj/
 simResult*
-.vscode
-VitisHLS/MPCwithMADS_fxd/MPCwithMADS_fxd.code-workspace
-*.bk
-csim.exe
-test
 *.dat
 seq
+
+# Vitis HLS
+vitis_hls.log
+.vitis_hls_log_all.xml
+.apc/
+.cproject
+.project
+.settings/
+hls.app
+csim.exe
+solution*/.autopilot/
+solution*/csim/
+solution*/.debug/
+solution*/impl/
+solution*/sim/
+solution*/syn/
+solution*/*.aps
+solution*/*_data.json
+solution*/*.directive
+solution*/*.funcunit
+solution*/*.log
+
+# LaTeX
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+build/
+
+# Editors & OS
+.vscode/
+*.code-workspace
+*.bk
 *.odp#
+.DS_Store
