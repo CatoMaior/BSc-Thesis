@@ -4,7 +4,9 @@ This repository contains the simulation models, fixed-point C/C++ implementation
 
 The project investigates **Nonlinear Model Predictive Control (NMPC)** solved via **Mesh Adaptive Direct Search (MADS)** with progressive barrier constraint handling for a DC–DC boost converter employing a **partially saturating ferrite-core inductor**. The controller is first validated in MATLAB/Simulink and then implemented in fixed-point arithmetic (`ap_fixed`) for FPGA synthesis using **Xilinx Vitis HLS** targeting a Zynq-7000 (`xc7z020-clg484-1`).
 
-> **Note:** The thesis defense presentation and formula slides in [`presentation/`](presentation/) are in Italian.
+> **Notes:**
+> - The Vitis HLS implementation in [`VitisHLS/MPCwithMADS_fxd/`](VitisHLS/MPCwithMADS_fxd/) is an **early-stage prototype** intended as a starting point for hardware synthesis rather than a finalized, resource-optimized FPGA design.
+> - The thesis defense presentation and formula slides in [`presentation/`](presentation/) are in Italian.
 
 ## Repository Structure
 
